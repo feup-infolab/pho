@@ -1,0 +1,112 @@
+@base <http://example.org/core/>.
+@prefix pho: <http://example.org/core/>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix mod: <https://w3id.org/mod#>.
+
+<> rdf:type owl:Ontology;
+  rdfs:label "Personal Health Ontology"@en, "Ontologia Pessoal de Saúde"@pt;
+  mod:createdWith <https://chowlk.linkeddata.es/>;
+  dcterms:language <http://publications.europa.eu/resource/authority/language/ENG>, <http://publications.europa.eu/resource/authority/language/POR>;
+  owl:versionInfo "0.1.0";
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/>.
+
+#################################
+#    Object Properties
+#################################
+## fhir:gender
+fhir:gender rdf:type owl:ObjectProperty;
+  rdfs:comment "Administrative gender."@en, "Sexo administrativo."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Gender"@en, "Sexo"@pt.
+
+#################################
+#    Data Properties
+#################################
+## pho:birthDate
+pho:birthDate rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Person;
+  rdfs:range xsd:date;
+  rdfs:comment "Data de nascimento do indivíduo"@pt,
+    "The date a person was born"@en;
+  rdfs:label "Birth date"@en, "Data de nascimento"@pt.
+
+## pho:humanName
+pho:humanName rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Person;
+  rdfs:range xsd:string;
+  rdfs:comment "A string that represents a person's legal or preferred name."@en,
+    "Uma sequência de caracteres que representa o nome legal ou preferido de uma pessoa."@pt;
+  rdfs:label "Human name"@en, "Nome humano"@pt.
+
+## pho:id
+pho:id rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Patient;
+  rdfs:range xsd:string;
+  rdfs:comment "Any combination of letters, numerals, \"-\" and \".\", with a length limit of 64 characters.  (This might be an integer, an unprefixed OID, UUID or any other identifier pattern that meets these constraints.)  Ids are case-insensitive."@en,
+    "Qualquer combinação de letras, algarismos, \"-\" e \".\", com um limite de 64 caracteres. (Pode tratar-se de um número inteiro, de um OID sem prefixo, de um UUID ou de qualquer outro padrão de identificador que cumpra estas restrições). Os identificadores não distinguem maiúsculas de minúsculas."@pt;
+  rdfs:label "Identificador"@pt, "Identifier"@en.
+
+#################################
+#    Classes
+#################################
+## pho:Gender
+pho:Gender rdf:type owl:Class;
+  rdfs:comment "O género que se considera que o utente tem para efeitos administrativos e de registo."@pt,
+    "The gender that the patient is considered to have for administration and record keeping purposes."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Administrative gender"@en, "Sexo administrativo"@pt.
+
+## fhir:Person
+fhir:Person rdf:type owl:Class;
+  rdfs:comment "Demographics and administrative information about a person independent of a specific health-related context."@en,
+    "Informações demográficas e administrativas sobre uma pessoa, indepentes de um contexto específico relacionado com a saúde."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Person"@en, "Pessoa"@pt;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:gender;
+    owl:allValuesFrom pho:Gender;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:gender;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:birthDate;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:humanName;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ].
+
+## fhir:Patient
+fhir:Patient rdf:type owl:Class;
+  rdfs:comment "Dados demográficos e outras informações administrativas sobre uma pessoa ou um animal que receba cuidados ou outros serviços relacionados com a saúde."@pt,
+    "Demographics and other administrative information about an individual or animal receiving care or other health-related services."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Patient"@en, "Utente"@pt;
+  rdfs:subClassOf fhir:Person;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  owl:equivalentClass [
+    rdf:type owl:Class;
+    owl:oneOf ( pho:self );
+  ].
+
+#################################
+#    Instances
+#################################
+## pho:self
+pho:self rdf:type owl:NamedIndividual.
+
