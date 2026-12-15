@@ -252,7 +252,7 @@
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#comment> "A pessoa a quem esta história diz respeito."@pt .
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#comment> "The person who this history concerns."@en .
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
-<http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#label> "Paciente"@pt .
+<http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#label> "Utente"@pt .
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#label> "Patient"@en .
 # 
 # http://hl7.org/fhir/performer
@@ -740,16 +740,6 @@ _:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/pho/country> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
 <https://w3id.org/pho/country> <http://www.w3.org/2000/01/rdf-schema#label> "Country"@en .
 <https://w3id.org/pho/country> <http://www.w3.org/2000/01/rdf-schema#label> "País"@pt .
-# 
-# https://w3id.org/pho/date
-<https://w3id.org/pho/date> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/pho/date> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#generatedAtTime> .
-<https://w3id.org/pho/date> <http://www.w3.org/2000/01/rdf-schema#domain> <http://hl7.org/fhir/FamilyMemberHistory> .
-<https://w3id.org/pho/date> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
-<https://w3id.org/pho/date> <http://www.w3.org/2000/01/rdf-schema#comment> "A data (e, eventualmente, a hora) em que o historial do membro da família foi registado ou atualizado pela última vez."@pt .
-<https://w3id.org/pho/date> <http://www.w3.org/2000/01/rdf-schema#comment> "The date (and possibly time) when the family member history was recorded or last updated."@en .
-<https://w3id.org/pho/date> <http://www.w3.org/2000/01/rdf-schema#label> "Data"@pt .
-<https://w3id.org/pho/date> <http://www.w3.org/2000/01/rdf-schema#label> "Date"@en .
 # 
 # https://w3id.org/pho/description
 <https://w3id.org/pho/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
@@ -1278,7 +1268,7 @@ _:genid91 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 _:genid92 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
 _:genid92 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid92 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#comment> "Os resultados e a interpretação dos exames de diagnóstico realizados em doentes, grupos de doentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."@pt .
+<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#comment> "Os resultados e a interpretação dos exames de diagnóstico realizados em utentes, grupos de utentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."@pt .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#comment> "The findings and interpretation of diagnostic tests performed on patients, groups of patients, products, substances, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports."@en .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#label> "Diagnostic report"@en .
@@ -1411,7 +1401,7 @@ _:genid118 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/sex> 
 _:genid118 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid119 .
 _:genid119 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid119 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/date> .
+_:genid119 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#generatedAtTime> .
 _:genid119 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#comment> "Condições de saúde significativas de uma pessoa ligada ao utente, relevantes no contexto dos cuidados prestados ao utente."@pt .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#comment> "Significant health conditions for a person related to the patient relevant in the context of care for the patient."@en .
@@ -1659,7 +1649,7 @@ _:genid169 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.or
 _:genid169 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid169 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#comment> "Measurements and simple assertions made about a patient, device or other subject."@en .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#comment> "Medidas e afirmaçoes simples relativas a um paciente, dispositivo ou outro sujeito."@pt .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#comment> "Medidas e afirmaçoes simples relativas a um utente, dispositivo ou outro sujeito."@pt .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#label> "Observation"@en .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#label> "Observação"@pt .
@@ -1779,7 +1769,7 @@ _:genid188 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.or
 _:genid188 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid188 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#comment> "An action that is or was performed on or for a patient, practitioner, device, organization, or location. For example, this can be a physical intervention on a patient like an operation, or less invasive like long term services, counseling, or hypnotherapy.  This can be a quality or safety inspection for a location, organization, or device.  This can be an accreditation procedure on a practitioner for licensing."@en .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma ação que é ou foi realizada num ou para um doente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num doente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."@pt .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma ação que é ou foi realizada num ou para um utente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num utente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."@pt .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#label> "Procedimento"@pt .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#label> "Procedure"@en .
@@ -1966,13 +1956,13 @@ _:genid207 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#label> "Association"@en .
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#label> "Associação"@pt .
 # 
-# http://www.w3.org/ns/prov#ClinicalActivity
-<http://www.w3.org/ns/prov#ClinicalActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/ns/prov#ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
-<http://www.w3.org/ns/prov#ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations."@en .
-<http://www.w3.org/ns/prov#ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos."@pt .
-<http://www.w3.org/ns/prov#ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Atividade clínica"@pt .
-<http://www.w3.org/ns/prov#ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Clinical activity"@en .
+# https://w3id.org/pho/ClinicalActivity
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations."@en .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos."@pt .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Atividade clínica"@pt .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Clinical activity"@en .
 # 
 # http://www.w3.org/ns/prov#Entity
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -1982,13 +1972,13 @@ _:genid207 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entidade"@pt .
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entity"@en .
 # 
-# http://www.w3.org/ns/prov#HealthEntity
-<http://www.w3.org/ns/prov#HealthEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/ns/prov#HealthEntity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
-<http://www.w3.org/ns/prov#HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions."@en .
-<http://www.w3.org/ns/prov#HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas."@pt .
-<http://www.w3.org/ns/prov#HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Entidade de saúde"@pt .
-<http://www.w3.org/ns/prov#HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Health entity"@en .
+# https://w3id.org/pho/HealthEntity
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions."@en .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas."@pt .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Entidade de saúde"@pt .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Health entity"@en .
 # 
 # http://www.w3.org/ns/prov#Influence
 <http://www.w3.org/ns/prov#Influence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .

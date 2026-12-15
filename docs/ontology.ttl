@@ -275,7 +275,7 @@ xsd:date rdf:type rdfs:Datatype .
                               rdfs:comment "A pessoa a quem esta história diz respeito."@pt ,
                                            "The person who this history concerns."@en ;
                               rdfs:isDefinedBy <http://hl7.org/fhir/> ;
-                              rdfs:label "Paciente"@pt ,
+                              rdfs:label "Utente"@pt ,
                                          "Patient"@en .
 
 
@@ -784,17 +784,6 @@ xsd:date rdf:type rdfs:Datatype .
          rdfs:isDefinedBy <http://hl7.org/fhir/> ;
          rdfs:label "Country"@en ,
                     "País"@pt .
-
-
-###  https://w3id.org/pho/date
-:date rdf:type owl:DatatypeProperty ;
-      rdfs:subPropertyOf <http://www.w3.org/ns/prov#generatedAtTime> ;
-      rdfs:domain <http://hl7.org/fhir/FamilyMemberHistory> ;
-      rdfs:range xsd:dateTime ;
-      rdfs:comment "A data (e, eventualmente, a hora) em que o historial do membro da família foi registado ou atualizado pela última vez."@pt ,
-                   "The date (and possibly time) when the family member history was recorded or last updated."@en ;
-      rdfs:label "Data"@pt ,
-                 "Date"@en .
 
 
 ###  https://w3id.org/pho/description
@@ -1314,7 +1303,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                                                          owl:onProperty :id ;
                                                          owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                                        ] ;
-                                       rdfs:comment "Os resultados e a interpretação dos exames de diagnóstico realizados em doentes, grupos de doentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."@pt ,
+                                       rdfs:comment "Os resultados e a interpretação dos exames de diagnóstico realizados em utentes, grupos de utentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."@pt ,
                                                     "The findings and interpretation of diagnostic tests performed on patients, groups of patients, products, substances, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports."@en ;
                                        rdfs:isDefinedBy <http://hl7.org/fhir/> ;
                                        rdfs:label "Diagnostic report"@en ,
@@ -1449,7 +1438,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                                                             owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                                           ] ,
                                                           [ rdf:type owl:Restriction ;
-                                                            owl:onProperty :date ;
+                                                            owl:onProperty <http://www.w3.org/ns/prov#generatedAtTime> ;
                                                             owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                                           ] ;
                                           rdfs:comment "Condições de saúde significativas de uma pessoa ligada ao utente, relevantes no contexto dos cuidados prestados ao utente."@pt ,
@@ -1703,7 +1692,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                                                     owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                                   ] ;
                                   rdfs:comment "Measurements and simple assertions made about a patient, device or other subject."@en ,
-                                               "Medidas e afirmaçoes simples relativas a um paciente, dispositivo ou outro sujeito."@pt ;
+                                               "Medidas e afirmaçoes simples relativas a um utente, dispositivo ou outro sujeito."@pt ;
                                   rdfs:isDefinedBy <http://hl7.org/fhir/> ;
                                   rdfs:label "Observation"@en ,
                                              "Observação"@pt .
@@ -1826,7 +1815,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                                                   owl:maxCardinality "1"^^xsd:nonNegativeInteger
                                                 ] ;
                                 rdfs:comment "An action that is or was performed on or for a patient, practitioner, device, organization, or location. For example, this can be a physical intervention on a patient like an operation, or less invasive like long term services, counseling, or hypnotherapy.  This can be a quality or safety inspection for a location, organization, or device.  This can be an accreditation procedure on a practitioner for licensing."@en ,
-                                             "Uma ação que é ou foi realizada num ou para um doente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num doente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."@pt ;
+                                             "Uma ação que é ou foi realizada num ou para um utente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num utente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."@pt ;
                                 rdfs:isDefinedBy <http://hl7.org/fhir/> ;
                                 rdfs:label "Procedimento"@pt ,
                                            "Procedure"@en .
@@ -2022,13 +2011,13 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                                                    "Associação"@pt .
 
 
-###  http://www.w3.org/ns/prov#ClinicalActivity
-<http://www.w3.org/ns/prov#ClinicalActivity> rdf:type owl:Class ;
-                                             rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ;
-                                             rdfs:comment "An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations."@en ,
-                                                          "Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos."@pt ;
-                                             rdfs:label "Atividade clínica"@pt ,
-                                                        "Clinical activity"@en .
+###  https://w3id.org/pho/ClinicalActivity
+:ClinicalActivity rdf:type owl:Class ;
+                  rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ;
+                  rdfs:comment "An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations."@en ,
+                               "Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos."@pt ;
+                  rdfs:label "Atividade clínica"@pt ,
+                             "Clinical activity"@en .
 
 
 ###  http://www.w3.org/ns/prov#Entity
@@ -2040,13 +2029,13 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                                               "Entity"@en .
 
 
-###  http://www.w3.org/ns/prov#HealthEntity
-<http://www.w3.org/ns/prov#HealthEntity> rdf:type owl:Class ;
-                                         rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
-                                         rdfs:comment "An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions."@en ,
-                                                      "Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas."@pt ;
-                                         rdfs:label "Entidade de saúde"@pt ,
-                                                    "Health entity"@en .
+###  https://w3id.org/pho/HealthEntity
+:HealthEntity rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+              rdfs:comment "An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions."@en ,
+                           "Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas."@pt ;
+              rdfs:label "Entidade de saúde"@pt ,
+                         "Health entity"@en .
 
 
 ###  http://www.w3.org/ns/prov#Influence

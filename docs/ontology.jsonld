@@ -198,7 +198,7 @@
     "@value" : "1"
   } ],
   "http://www.w3.org/2002/07/owl#onProperty" : [ {
-    "@id" : "https://w3id.org/pho/date"
+    "@id" : "http://www.w3.org/ns/prov#generatedAtTime"
   } ]
 }, {
   "@id" : "_:genid120",
@@ -2121,7 +2121,7 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "pt",
-    "@value" : "Os resultados e a interpretação dos exames de diagnóstico realizados em doentes, grupos de doentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."
+    "@value" : "Os resultados e a interpretação dos exames de diagnóstico realizados em utentes, grupos de utentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."
   }, {
     "@language" : "en",
     "@value" : "The findings and interpretation of diagnostic tests performed on patients, groups of patients, products, substances, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports."
@@ -2625,7 +2625,7 @@
     "@value" : "An action that is or was performed on or for a patient, practitioner, device, organization, or location. For example, this can be a physical intervention on a patient like an operation, or less invasive like long term services, counseling, or hypnotherapy.  This can be a quality or safety inspection for a location, organization, or device.  This can be an accreditation procedure on a practitioner for licensing."
   }, {
     "@language" : "pt",
-    "@value" : "Uma ação que é ou foi realizada num ou para um doente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num doente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."
+    "@value" : "Uma ação que é ou foi realizada num ou para um utente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num utente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
     "@id" : "http://hl7.org/fhir/"
@@ -3303,7 +3303,7 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "pt",
-    "@value" : "Paciente"
+    "@value" : "Utente"
   }, {
     "@language" : "en",
     "@value" : "Patient"
@@ -4104,7 +4104,7 @@
     "@id" : "_:genid207"
   } ]
 }, {
-  "@id" : "http://www.w3.org/ns/prov#ClinicalActivity",
+  "@id" : "https://w3id.org/pho/ClinicalActivity",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
@@ -4144,7 +4144,7 @@
     "@value" : "Entity"
   } ]
 }, {
-  "@id" : "http://www.w3.org/ns/prov#HealthEntity",
+  "@id" : "https://w3id.org/pho/HealthEntity",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
@@ -5362,32 +5362,6 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "http://www.w3.org/2001/XMLSchema#string"
-  } ]
-}, {
-  "@id" : "https://w3id.org/pho/date",
-  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "pt",
-    "@value" : "A data (e, eventualmente, a hora) em que o historial do membro da família foi registado ou atualizado pela última vez."
-  }, {
-    "@language" : "en",
-    "@value" : "The date (and possibly time) when the family member history was recorded or last updated."
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "http://hl7.org/fhir/FamilyMemberHistory"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
-    "@language" : "pt",
-    "@value" : "Data"
-  }, {
-    "@language" : "en",
-    "@value" : "Date"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "http://www.w3.org/2001/XMLSchema#dateTime"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
-    "@id" : "http://www.w3.org/ns/prov#generatedAtTime"
   } ]
 }, {
   "@id" : "https://w3id.org/pho/description",
