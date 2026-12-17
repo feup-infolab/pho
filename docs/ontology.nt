@@ -1,9 +1,10 @@
 <https://w3id.org/pho/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/pho/> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/pho/1.0.0> .
 <https://w3id.org/pho/> <http://purl.org/dc/terms/language> <http://publications.europa.eu/resource/authority/language/ENG> .
 <https://w3id.org/pho/> <http://purl.org/dc/terms/language> <http://publications.europa.eu/resource/authority/language/POR> .
 <https://w3id.org/pho/> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
-<https://w3id.org/pho/> <http://www.w3.org/2000/01/rdf-schema#label> "Modelo de Base de Ontologia Pessoal de Saúde"@pt .
-<https://w3id.org/pho/> <http://www.w3.org/2000/01/rdf-schema#label> "Personal Health Ontology Core Model"@en .
+<https://w3id.org/pho/> <http://www.w3.org/2000/01/rdf-schema#label> "Ontologia Pessoal de Saúde"@pt .
+<https://w3id.org/pho/> <http://www.w3.org/2000/01/rdf-schema#label> "Personal Health Ontology"@en .
 <https://w3id.org/pho/> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0" .
 <https://w3id.org/pho/> <https://w3id.org/mod#createdWith> <https://chowlk.linkeddata.es/> .
 # 
@@ -138,7 +139,7 @@
 <http://hl7.org/fhir/dosageInstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Instruções específicas sobre como o medicamento deve ser tomado."@pt .
 <http://hl7.org/fhir/dosageInstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Specific instructions for how the medication should be taken."@en .
 <http://hl7.org/fhir/dosageInstruction> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
-<http://hl7.org/fhir/dosageInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Dose instruction"@en .
+<http://hl7.org/fhir/dosageInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Dosage instruction"@en .
 <http://hl7.org/fhir/dosageInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Instrução de dose"@pt .
 # 
 # http://hl7.org/fhir/doseAndRate
@@ -180,14 +181,6 @@
 <http://hl7.org/fhir/gender> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
 <http://hl7.org/fhir/gender> <http://www.w3.org/2000/01/rdf-schema#label> "Gender"@en .
 <http://hl7.org/fhir/gender> <http://www.w3.org/2000/01/rdf-schema#label> "Sexo"@pt .
-# 
-# http://hl7.org/fhir/issued
-<http://hl7.org/fhir/issued> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://hl7.org/fhir/issued> <http://www.w3.org/2000/01/rdf-schema#comment> "Data e hora em que esta versão foi criada."@pt .
-<http://hl7.org/fhir/issued> <http://www.w3.org/2000/01/rdf-schema#comment> "DateTime this version was made."@en .
-<http://hl7.org/fhir/issued> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
-<http://hl7.org/fhir/issued> <http://www.w3.org/2000/01/rdf-schema#label> "Issued"@en .
-<http://hl7.org/fhir/issued> <http://www.w3.org/2000/01/rdf-schema#label> "Publicado"@pt .
 # 
 # http://hl7.org/fhir/location
 <http://hl7.org/fhir/location> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -252,16 +245,8 @@
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#comment> "A pessoa a quem esta história diz respeito."@pt .
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#comment> "The person who this history concerns."@en .
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
-<http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#label> "Utente"@pt .
 <http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#label> "Patient"@en .
-# 
-# http://hl7.org/fhir/performer
-<http://hl7.org/fhir/performer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<http://hl7.org/fhir/performer> <http://www.w3.org/2000/01/rdf-schema#comment> "Responsible Diagnostic Service."@en .
-<http://hl7.org/fhir/performer> <http://www.w3.org/2000/01/rdf-schema#comment> "Serviço de diagnóstico responsável"@pt .
-<http://hl7.org/fhir/performer> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
-<http://hl7.org/fhir/performer> <http://www.w3.org/2000/01/rdf-schema#label> "Performer"@en .
-<http://hl7.org/fhir/performer> <http://www.w3.org/2000/01/rdf-schema#label> "Executante" .
+<http://hl7.org/fhir/patient> <http://www.w3.org/2000/01/rdf-schema#label> "Utente"@pt .
 # 
 # http://hl7.org/fhir/periodUnit
 <http://hl7.org/fhir/periodUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -634,22 +619,21 @@ _:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/pho/aboutPerson
 <https://w3id.org/pho/aboutPerson> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/pho/hasActivity> .
-<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#wasInfluencedBy> .
+<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid17 .
+_:genid17 <http://www.w3.org/2002/07/owl#unionOf> _:genid19 .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid18 .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Entity> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Activity> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#range> <http://hl7.org/fhir/Patient> .
-<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#comment> "Identifica o indivíduo a quem a atividade diz respeito."@pt .
-<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#comment> "Identifies the individual to whom the activity relates."@en .
+<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#comment> "Identifica o indivíduo a que uma atividade ou entidade diz respeito."@pt .
+<https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#comment> "Identifies the individual that an activity or entity concern."@en .
 <https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#label> "About the individual"@en .
 <https://w3id.org/pho/aboutPerson> <http://www.w3.org/2000/01/rdf-schema#label> "Sobre o indíviduo"@pt .
-# 
-# https://w3id.org/pho/hasActivity
-<https://w3id.org/pho/hasActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-<https://w3id.org/pho/hasActivity> <http://www.w3.org/2000/01/rdf-schema#domain> <http://hl7.org/fhir/Patient> .
-<https://w3id.org/pho/hasActivity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Activity> .
-<https://w3id.org/pho/hasActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Identifica as atividades relacionadas com o indivíduo."@pt .
-<https://w3id.org/pho/hasActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Identifies the activities related to the individual."@en .
-<https://w3id.org/pho/hasActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Has activity"@en .
-<https://w3id.org/pho/hasActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Tem atividade"@pt .
 # 
 # 
 # 
@@ -664,6 +648,10 @@ _:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <http://hl7.org/fhir/creation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#domain> <http://hl7.org/fhir/Attachment> .
 <http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#comment> "A data em que o anexo foi criado pela primeira vez."@pt .
+<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#comment> "The date that the attachment was first created."@en .
+<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#label> "Creation"@en .
+<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#label> "Criação"@pt .
 # 
 # http://www.w3.org/2006/time#inXSDDate
 <http://www.w3.org/2006/time#inXSDDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
@@ -726,6 +714,7 @@ _:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # https://w3id.org/pho/contributedToDeath
 <https://w3id.org/pho/contributedToDeath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/pho/contributedToDeath> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/pho/FamilyMemberCondition> .
+<https://w3id.org/pho/contributedToDeath> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/pho/contributedToDeath> <http://www.w3.org/2000/01/rdf-schema#comment> "Esta condição contribuiu para a causa da morte da pessoa em questão. Se o campo \"contribuiuParaAMorte\" não estiver preenchido, significa que se desconhece essa informação."@pt .
 <https://w3id.org/pho/contributedToDeath> <http://www.w3.org/2000/01/rdf-schema#comment> "This condition contributed to the cause of death of the related person. If contributedToDeath is not populated, then it is unknown."@en .
 <https://w3id.org/pho/contributedToDeath> <http://www.w3.org/2000/01/rdf-schema#label> "Contribui para a morte"@pt .
@@ -781,8 +770,11 @@ _:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # https://w3id.org/pho/id
 <https://w3id.org/pho/id> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/pho/id> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid17 .
-_:genid17 <http://www.w3.org/2002/07/owl#unionOf> _:genid28 .
+<https://w3id.org/pho/id> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid20 .
+_:genid20 <http://www.w3.org/2002/07/owl#unionOf> _:genid31 .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid30 .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid29 .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid28 .
 _:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid27 .
 _:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid26 .
 _:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid25 .
@@ -790,33 +782,30 @@ _:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid24 .
 _:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid23 .
 _:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid22 .
 _:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid21 .
-_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid20 .
-_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid19 .
-_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid18 .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Procedure> .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Practitioner> .
-_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Patient> .
-_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Organization> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Procedure> .
 _:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Observation> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Practitioner> .
 _:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/MedicationRequest> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Patient> .
 _:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/MedicationAdministration> .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Organization> .
 _:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/ImagingStudy> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Observation> .
 _:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Encounter> .
+_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/MedicationRequest> .
 _:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/DiagnosticReport> .
+_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/MedicationAdministration> .
 _:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Appointment> .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/ImagingStudy> .
 _:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Encounter> .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/DiagnosticReport> .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Appointment> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/pho/id> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/pho/id> <http://www.w3.org/2000/01/rdf-schema#comment> "Any combination of letters, numerals, \"-\" and \".\", with a length limit of 64 characters.  (This might be an integer, an unprefixed OID, UUID or any other identifier pattern that meets these constraints.)  Ids are case-insensitive."@en .
 <https://w3id.org/pho/id> <http://www.w3.org/2000/01/rdf-schema#comment> "Qualquer combinação de letras, algarismos, \"-\" e \".\", com um limite de 64 caracteres. (Pode tratar-se de um número inteiro, de um OID sem prefixo, de um UUID ou de qualquer outro padrão de identificador que cumpra estas restrições). Os identificadores não distinguem maiúsculas de minúsculas."@pt .
@@ -858,7 +847,7 @@ _:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/pho/patientInstruction> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
 <https://w3id.org/pho/patientInstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Instructions in terms that are understood by the patient or consumer."@en .
 <https://w3id.org/pho/patientInstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Instruções redigidas em termos compreensíveis para o utente."@pt .
-<https://w3id.org/pho/patientInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Instrução para  utente"@pt .
+<https://w3id.org/pho/patientInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Instrução para utente"@pt .
 <https://w3id.org/pho/patientInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Patient instruction"@en .
 # 
 # https://w3id.org/pho/period
@@ -879,25 +868,6 @@ _:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/pho/postalCode> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
 <https://w3id.org/pho/postalCode> <http://www.w3.org/2000/01/rdf-schema#label> "Código postal"@pt .
 <https://w3id.org/pho/postalCode> <http://www.w3.org/2000/01/rdf-schema#label> "Postal code"@en .
-# 
-# https://w3id.org/pho/recordedDate
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#generatedAtTime> .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#domain> _:genid29 .
-_:genid29 <http://www.w3.org/2002/07/owl#unionOf> _:genid31 .
-_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid30 .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Condition> .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/AllergyIntolerance> .
-_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#comment> "A recordedDate representa a data em que este registo específico de Condição ou Alergia foi criado no sistema, sendo frequentemente uma data gerada pelo sistema."@pt .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#comment> "The recordedDate represents when this particular Condition or AllergyIntolerance record was created in the system, which is often a system-generated date."@en .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#label> "Data registada"@pt .
-<https://w3id.org/pho/recordedDate> <http://www.w3.org/2000/01/rdf-schema#label> "Recorded date"@en .
 # 
 # https://w3id.org/pho/sequence
 <https://w3id.org/pho/sequence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
@@ -994,9 +964,17 @@ _:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <http://hl7.org/fhir/Address> <http://www.w3.org/2000/01/rdf-schema#label> "Address"@en .
 <http://hl7.org/fhir/Address> <http://www.w3.org/2000/01/rdf-schema#label> "Morada"@pt .
 # 
+# http://hl7.org/fhir/Age
+<http://hl7.org/fhir/Age> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://hl7.org/fhir/Age> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/Quantity> .
+<http://hl7.org/fhir/Age> <http://www.w3.org/2000/01/rdf-schema#comment> "A duration of time during which an organism (or a process) has existed."@en .
+<http://hl7.org/fhir/Age> <http://www.w3.org/2000/01/rdf-schema#comment> "Um período de tempo durante o qual um organismo (ou um processo) existiu."@pt .
+<http://hl7.org/fhir/Age> <http://www.w3.org/2000/01/rdf-schema#label> "Age"@en .
+<http://hl7.org/fhir/Age> <http://www.w3.org/2000/01/rdf-schema#label> "Idade"@pt .
+# 
 # http://hl7.org/fhir/AllergyIntolerance
 <http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/HealthEntity> .
 <http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid38 .
 _:genid38 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/AllergyIntoleranceCategory> .
 _:genid38 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/category> .
@@ -1033,10 +1011,6 @@ _:genid45 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 _:genid46 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
 _:genid46 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/type> .
 _:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid47 .
-_:genid47 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid47 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/recordedDate> .
-_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/2000/01/rdf-schema#comment> "Risco de uma resposta fisiológica prejudicial ou indesejável, que é específica de um indivíduo e está associada à exposição a uma substância."@pt .
 <http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/2000/01/rdf-schema#comment> "Risk of harmful or undesirable, physiological response which is unique to an individual and associated with exposure to a substance."@en .
 <http://hl7.org/fhir/AllergyIntolerance> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1045,14 +1019,18 @@ _:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # http://hl7.org/fhir/Appointment
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/ClinicalActivity> .
+<http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid47 .
+_:genid47 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/AppointmentType> .
+_:genid47 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/appointmentType> .
+_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid48 .
-_:genid48 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/AppointmentType> .
-_:genid48 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/appointmentType> .
+_:genid48 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
+_:genid48 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/end> .
 _:genid48 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid49 .
-_:genid49 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
-_:genid49 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/end> .
+_:genid49 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Location> .
+_:genid49 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/location> .
 _:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid50 .
 _:genid50 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ServiceCategory> .
@@ -1092,12 +1070,16 @@ _:genid58 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/end> .
 _:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid59 .
 _:genid59 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid59 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/start> .
+_:genid59 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/location> .
 _:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid60 .
 _:genid60 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid60 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
+_:genid60 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/start> .
 _:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid61 .
+_:genid61 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid61 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
+_:genid61 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2002/07/owl#disjointWith> <http://hl7.org/fhir/Encounter> .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#comment> "A booking of a healthcare event among patient(s), practitioner(s), related person(s) and/or device(s) for a specific date/time. This may result in one or more Encounter(s)."@en .
 <http://hl7.org/fhir/Appointment> <http://www.w3.org/2000/01/rdf-schema#comment> "Caracteriza uma \"reserva\" para determinado evento de saúde entre utente, profissional, pessoa relacionada e/ou dispositivo para uma data/hora específica. A definição transversal deste recurso permite, assim, a existência de uma visão única relativamente aos atributos que o caracterizam e que se afiguram como relevantes no âmbito da partilha de informação entre sistemas."@pt .
@@ -1107,24 +1089,15 @@ _:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # http://hl7.org/fhir/Attachment
 <http://hl7.org/fhir/Attachment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/DataType> .
-<http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid61 .
-_:genid61 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
-_:genid61 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/creation> .
-<http://hl7.org/fhir/creation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
-_:genid61 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
 <http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid62 .
 _:genid62 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid62 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/creation> .
+_:genid62 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/title> .
 _:genid62 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid63 .
 _:genid63 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid63 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/title> .
+_:genid63 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/url> .
 _:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid64 .
-_:genid64 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid64 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/url> .
-_:genid64 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#comment> "For referring to data content defined in other formats."@en .
 <http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#comment> "Para fazer referência a conteúdos de dados definidos noutros formatos."@pt .
 <http://hl7.org/fhir/Attachment> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1142,51 +1115,47 @@ _:genid64 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # http://hl7.org/fhir/Condition
 <http://hl7.org/fhir/Condition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/HealthEntity> .
+<http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid64 .
+_:genid64 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ClinicalStatus> .
+_:genid64 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/clinicalStatus> .
+_:genid64 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid65 .
-_:genid65 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ClinicalStatus> .
-_:genid65 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/clinicalStatus> .
+_:genid65 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ConditionCode> .
+_:genid65 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
 _:genid65 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid66 .
-_:genid66 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ConditionCode> .
-_:genid66 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid66 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
+_:genid66 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
 _:genid66 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid67 .
-_:genid67 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid67 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid67 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
+_:genid67 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
 _:genid67 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid68 .
-_:genid68 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
-_:genid68 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
+_:genid68 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid68 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
 _:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid69 .
-_:genid69 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid69 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid69 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid69 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/clinicalStatus> .
 _:genid69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid70 .
 _:genid70 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid70 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/clinicalStatus> .
+_:genid70 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
 _:genid70 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid71 .
-_:genid71 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid71 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid71 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid71 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
 _:genid71 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid72 .
 _:genid72 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid72 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid72 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
 _:genid72 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid73 .
 _:genid73 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid73 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid73 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
 _:genid73 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid74 .
-_:genid74 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid74 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
-_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid75 .
-_:genid75 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid75 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/recordedDate> .
-_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#comment> "A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern."@en .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma condição clínica, um problema, um diagnóstico ou outro acontecimento, situação, questão ou conceito clínico que tenha atingido um nível que suscite preocupação."@pt .
 <http://hl7.org/fhir/Condition> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1203,71 +1172,55 @@ _:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # http://hl7.org/fhir/DiagnosticReport
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/HealthEntity> .
+<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid74 .
+_:genid74 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/DiagnosticReportCode> .
+_:genid74 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid75 .
+_:genid75 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
+_:genid75 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid76 .
-_:genid76 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/DiagnosticReportCode> .
-_:genid76 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid76 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Attachment> .
+_:genid76 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/presentedForm> .
 _:genid76 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid77 .
-_:genid77 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid77 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid77 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Observation> .
+_:genid77 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/result> .
 _:genid77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid78 .
-_:genid78 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
-_:genid78 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/issued> .
+_:genid78 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Practitioner> .
+_:genid78 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/resultsInterpreter> .
 _:genid78 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid79 .
-_:genid79 <http://www.w3.org/2002/07/owl#allValuesFrom> _:genid80 .
-_:genid80 <http://www.w3.org/2002/07/owl#unionOf> _:genid82 .
-_:genid82 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid81 .
-_:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Practitioner> .
-_:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid82 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/Organization> .
-_:genid82 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid80 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-_:genid79 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/performer> .
+_:genid79 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/ImagingStudy> .
+_:genid79 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/study> .
 _:genid79 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid80 .
+_:genid80 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid80 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid80 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid81 .
+_:genid81 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid81 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid82 .
+_:genid82 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid82 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid82 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid83 .
-_:genid83 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Attachment> .
-_:genid83 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/presentedForm> .
+_:genid83 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid83 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
 _:genid83 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid84 .
-_:genid84 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Observation> .
-_:genid84 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/result> .
+_:genid84 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid84 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/conclusion> .
 _:genid84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid85 .
-_:genid85 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Practitioner> .
-_:genid85 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/resultsInterpreter> .
+_:genid85 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid85 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid86 .
-_:genid86 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/ImagingStudy> .
-_:genid86 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/study> .
-_:genid86 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid87 .
-_:genid87 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid87 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid88 .
-_:genid88 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid88 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid88 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid89 .
-_:genid89 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid89 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid89 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid90 .
-_:genid90 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid90 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/issued> .
-_:genid90 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid91 .
-_:genid91 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid91 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/conclusion> .
-_:genid91 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid92 .
-_:genid92 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid92 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid92 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#comment> "Os resultados e a interpretação dos exames de diagnóstico realizados em utentes, grupos de utentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."@pt .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#comment> "The findings and interpretation of diagnostic tests performed on patients, groups of patients, products, substances, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports."@en .
 <http://hl7.org/fhir/DiagnosticReport> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1277,26 +1230,26 @@ _:genid92 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # http://hl7.org/fhir/Dosage
 <http://hl7.org/fhir/Dosage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/DataType> .
-<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid93 .
-_:genid93 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/AdditionalDosageInstruction> .
-_:genid93 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/additionalInstruction> .
-_:genid93 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid94 .
-_:genid94 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/SimpleQuantity> .
-_:genid94 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/doseAndRate> .
-_:genid94 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid95 .
-_:genid95 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid95 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/patientInstruction> .
-_:genid95 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid96 .
-_:genid96 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid96 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/sequence> .
-_:genid96 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid97 .
-_:genid97 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid97 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/text> .
-_:genid97 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid86 .
+_:genid86 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/AdditionalDosageInstruction> .
+_:genid86 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/additionalInstruction> .
+_:genid86 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid87 .
+_:genid87 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/SimpleQuantity> .
+_:genid87 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/doseAndRate> .
+_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid88 .
+_:genid88 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid88 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/patientInstruction> .
+_:genid88 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid89 .
+_:genid89 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid89 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/sequence> .
+_:genid89 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid90 .
+_:genid90 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid90 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/text> .
+_:genid90 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#comment> "Indica como o medicamento é/foi tomado ou deve ser tomado pelo utente."@pt .
 <http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#comment> "Indicates how the medication is/was taken or should be taken by the patient."@en .
 <http://hl7.org/fhir/Dosage> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1305,55 +1258,63 @@ _:genid97 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 # 
 # http://hl7.org/fhir/Encounter
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/ClinicalActivity> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid91 .
+_:genid91 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#ProperInterval> .
+_:genid91 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/actualPeriod> .
+_:genid91 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid92 .
+_:genid92 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Appointment> .
+_:genid92 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/appointment> .
+_:genid92 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid93 .
+_:genid93 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Location> .
+_:genid93 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/location> .
+_:genid93 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid94 .
+_:genid94 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Organization> .
+_:genid94 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/serviceProvider> .
+_:genid94 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid95 .
+_:genid95 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ServiceType> .
+_:genid95 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/serviceType> .
+_:genid95 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid96 .
+_:genid96 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Specialty> .
+_:genid96 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/specialty> .
+_:genid96 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid97 .
+_:genid97 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid97 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid97 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid98 .
-_:genid98 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#ProperInterval> .
-_:genid98 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/actualPeriod> .
+_:genid98 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Class> .
+_:genid98 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/w5#class> .
 _:genid98 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid99 .
-_:genid99 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Appointment> .
-_:genid99 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/appointment> .
+_:genid99 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid99 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
 _:genid99 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid100 .
-_:genid100 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Organization> .
-_:genid100 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/serviceProvider> .
+_:genid100 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid100 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/actualPeriod> .
 _:genid100 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid101 .
-_:genid101 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ServiceType> .
-_:genid101 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/serviceType> .
+_:genid101 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid101 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/appointment> .
 _:genid101 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid102 .
-_:genid102 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Specialty> .
-_:genid102 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/specialty> .
+_:genid102 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid102 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/location> .
 _:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid103 .
-_:genid103 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid103 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid103 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid103 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/serviceProvider> .
 _:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid104 .
-_:genid104 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Class> .
-_:genid104 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/w5#class> .
+_:genid104 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid104 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid105 .
-_:genid105 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid105 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid105 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid106 .
-_:genid106 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid106 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/actualPeriod> .
-_:genid106 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid107 .
-_:genid107 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid107 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/appointment> .
-_:genid107 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid108 .
-_:genid108 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid108 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/serviceProvider> .
-_:genid108 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid109 .
-_:genid109 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid109 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid109 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#comment> "An interaction between healthcare provider(s), and/or patient(s) for the purpose of providing healthcare service(s) or assessing the health status of patient(s)."@en .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma interação entre profissionais ou entre utentes e profissionais com o objetivo de avaliar o estado de saúde de um utente. A definição transversal deste recurso permite, assim, a existência de uma visão única relativamente aos atributos que o caracterizam e que se afiguram como relevantes no âmbito da partilha de informação entre sistemas."@pt .
 <http://hl7.org/fhir/Encounter> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1362,47 +1323,47 @@ _:genid109 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://hl7.org/fhir/FamilyMemberHistory
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/HealthEntity> .
+<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid105 .
+_:genid105 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/FamilyMemberCondition> .
+_:genid105 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/condition> .
+_:genid105 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid106 .
+_:genid106 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Age> .
+_:genid106 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/deceased> .
+_:genid106 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid107 .
+_:genid107 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid107 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/patient> .
+_:genid107 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid108 .
+_:genid108 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Relationship> .
+_:genid108 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/relationship> .
+_:genid108 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid109 .
+_:genid109 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Gender> .
+_:genid109 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/sex> .
+_:genid109 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid110 .
-_:genid110 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/FamilyMemberCondition> .
-_:genid110 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/condition> .
+_:genid110 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid110 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/patient> .
 _:genid110 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid111 .
-_:genid111 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Age> .
-_:genid111 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/deceased> .
+_:genid111 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid111 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/relationship> .
 _:genid111 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid112 .
-_:genid112 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid112 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/patient> .
+_:genid112 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid112 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/deceased> .
 _:genid112 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid113 .
-_:genid113 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Relationship> .
-_:genid113 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/relationship> .
+_:genid113 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid113 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/sex> .
 _:genid113 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid114 .
-_:genid114 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Gender> .
-_:genid114 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/sex> .
+_:genid114 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid114 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#generatedAtTime> .
 _:genid114 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid115 .
-_:genid115 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid115 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/patient> .
-_:genid115 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid116 .
-_:genid116 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid116 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/relationship> .
-_:genid116 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid117 .
-_:genid117 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid117 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/deceased> .
-_:genid117 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid118 .
-_:genid118 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid118 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/sex> .
-_:genid118 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid119 .
-_:genid119 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid119 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#generatedAtTime> .
-_:genid119 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#comment> "Condições de saúde significativas de uma pessoa ligada ao utente, relevantes no contexto dos cuidados prestados ao utente."@pt .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#comment> "Significant health conditions for a person related to the patient relevant in the context of care for the patient."@en .
 <http://hl7.org/fhir/FamilyMemberHistory> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1411,55 +1372,55 @@ _:genid119 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://hl7.org/fhir/ImagingStudy
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/ClinicalActivity> .
+<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid115 .
+_:genid115 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
+_:genid115 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid115 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid116 .
+_:genid116 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Modality> .
+_:genid116 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/modality> .
+_:genid116 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid117 .
+_:genid117 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ImagingProcedure> .
+_:genid117 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/procedure> .
+_:genid117 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid118 .
+_:genid118 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Practitioner> .
+_:genid118 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/referrer> .
+_:genid118 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid119 .
+_:genid119 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
+_:genid119 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/started> .
+_:genid119 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid120 .
-_:genid120 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid120 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid120 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid120 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
 _:genid120 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid121 .
-_:genid121 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Modality> .
-_:genid121 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/modality> .
+_:genid121 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid121 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
 _:genid121 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid122 .
-_:genid122 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ImagingProcedure> .
-_:genid122 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/procedure> .
+_:genid122 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid122 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
 _:genid122 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid123 .
-_:genid123 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Practitioner> .
+_:genid123 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
 _:genid123 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/referrer> .
 _:genid123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid124 .
-_:genid124 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
+_:genid124 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
 _:genid124 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/started> .
 _:genid124 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid125 .
-_:genid125 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid125 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid125 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid125 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/description> .
 _:genid125 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid126 .
-_:genid126 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid126 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid126 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid126 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid126 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid127 .
-_:genid127 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid127 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid127 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid128 .
-_:genid128 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid128 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/referrer> .
-_:genid128 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid129 .
-_:genid129 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid129 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/started> .
-_:genid129 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid130 .
-_:genid130 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid130 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/description> .
-_:genid130 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid131 .
-_:genid131 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid131 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid131 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#comment> "Representation of the content produced in a DICOM imaging study. A study comprises a set of series, each of which includes a set of Service-Object Pair Instances (SOP Instances - images or other data) acquired or produced in a common context.  A series is of only one modality (e.g. X-ray, CT, MR, ultrasound), but a study may have multiple series of different modalities."@en .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#comment> "Representação do conteúdo produzido num estudo de imagiologia DICOM. Um estudo é composto por um conjunto de séries, cada uma incluindo um conjunto de instâncias pares de objeto-serviço (instâncias SOP - imagens ou outros dados) adquiridas ou produzidas num contexto comum. Uma série é de uma só modalidade (por exemplo, raios X, TC, RM, ecografia), mas um estudo pode ter várias séries de modalidades diferentes."@pt .
 <http://hl7.org/fhir/ImagingStudy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1469,46 +1430,34 @@ _:genid131 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://hl7.org/fhir/Location
 <http://hl7.org/fhir/Location> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Location> .
+<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid127 .
+_:genid127 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Address> .
+_:genid127 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/address> .
+_:genid127 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid128 .
+_:genid128 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/LocationType> .
+_:genid128 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/form> .
+_:genid128 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid129 .
+_:genid129 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Location> .
+_:genid129 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/partOf> .
+_:genid129 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid130 .
+_:genid130 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid130 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/address> .
+_:genid130 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid131 .
+_:genid131 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid131 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/form> .
+_:genid131 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid132 .
-_:genid132 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Address> .
-_:genid132 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/address> .
+_:genid132 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid132 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/partOf> .
 _:genid132 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid133 .
-_:genid133 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/LocationType> .
-_:genid133 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/form> .
+_:genid133 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid133 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/locationName> .
 _:genid133 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid134 .
-_:genid134 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Appointment> .
-_:genid134 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/location> .
-_:genid134 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid135 .
-_:genid135 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid135 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/location> .
-_:genid135 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid136 .
-_:genid136 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Location> .
-_:genid136 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/partOf> .
-_:genid136 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid137 .
-_:genid137 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid137 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/address> .
-_:genid137 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid138 .
-_:genid138 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid138 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/form> .
-_:genid138 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid139 .
-_:genid139 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid139 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/location> .
-_:genid139 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid140 .
-_:genid140 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid140 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/partOf> .
-_:genid140 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid141 .
-_:genid141 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid141 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/locationName> .
-_:genid141 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#comment> "Caracteriza de forma abrangente uma localização ou local, permitindo a existência de uma visão única relativamente aos atributos que o caracterizam e que se afiguram como relevantes no âmbito da partilha de informação entre sistemas. Esta caracterização possibilita a identificação do circuito do utente durante a prestação de cuidados de saúde. Em alternativa, possibilita a identificação do local em que cada cama ou dispositivo se encontram instalados."@pt .
 <http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#comment> "Details and position information for a place where services are provided and resources and participants may be stored, found, contained, or accommodated." .
 <http://hl7.org/fhir/Location> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1517,43 +1466,43 @@ _:genid141 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://hl7.org/fhir/MedicationAdministration
 <http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/ClinicalActivity> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid134 .
+_:genid134 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
+_:genid134 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid134 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid135 .
+_:genid135 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/MedicationCode> .
+_:genid135 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
+_:genid135 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid136 .
+_:genid136 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
+_:genid136 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
+_:genid136 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid137 .
+_:genid137 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid137 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid137 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid138 .
+_:genid138 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid138 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
+_:genid138 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid139 .
+_:genid139 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid139 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
+_:genid139 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid140 .
+_:genid140 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid140 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid140 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid141 .
+_:genid141 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid141 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid141 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid142 .
-_:genid142 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid142 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid142 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid142 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid142 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid143 .
-_:genid143 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/MedicationCode> .
-_:genid143 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
-_:genid143 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid144 .
-_:genid144 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
-_:genid144 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
-_:genid144 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid145 .
-_:genid145 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid145 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid145 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid146 .
-_:genid146 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid146 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
-_:genid146 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid147 .
-_:genid147 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid147 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
-_:genid147 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid148 .
-_:genid148 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid148 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid148 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid149 .
-_:genid149 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid149 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid149 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid150 .
-_:genid150 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid150 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid150 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#comment> "Quando um utente ingere efetivamente um medicamento ou este lhe é administrado de outra forma."@pt .
 <http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#comment> "When a patient actually consumes a medicine, or it is otherwise administered to them."@en .
 <http://hl7.org/fhir/MedicationAdministration> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1562,47 +1511,47 @@ _:genid150 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://hl7.org/fhir/MedicationRequest
 <http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/HealthEntity> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid143 .
+_:genid143 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Dosage> .
+_:genid143 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/dosageInstruction> .
+_:genid143 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid144 .
+_:genid144 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
+_:genid144 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid144 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid145 .
+_:genid145 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/MedicationCode> .
+_:genid145 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
+_:genid145 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid146 .
+_:genid146 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Practitioner> .
+_:genid146 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/requester> .
+_:genid146 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid147 .
+_:genid147 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid147 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid147 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid148 .
+_:genid148 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid148 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
+_:genid148 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid149 .
+_:genid149 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid149 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid149 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid150 .
+_:genid150 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid150 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid150 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid151 .
-_:genid151 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Dosage> .
-_:genid151 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/dosageInstruction> .
+_:genid151 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid151 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/requester> .
 _:genid151 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid152 .
-_:genid152 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid152 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid152 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid152 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid152 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid153 .
-_:genid153 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/MedicationCode> .
-_:genid153 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
-_:genid153 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid154 .
-_:genid154 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Practitioner> .
-_:genid154 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/requester> .
-_:genid154 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid155 .
-_:genid155 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid155 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid155 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid156 .
-_:genid156 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid156 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/medication> .
-_:genid156 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid157 .
-_:genid157 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid157 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid157 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid158 .
-_:genid158 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid158 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid158 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid159 .
-_:genid159 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid159 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/requester> .
-_:genid159 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid160 .
-_:genid160 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid160 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid160 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#comment> "An order or request for both supply of the medication and the instructions for administration of the medication to a patient. The resource is called \"MedicationRequest\" rather than \"MedicationPrescription\" or \"MedicationOrder\" to generalize the use across inpatient and outpatient settings, including care plans, etc., and to harmonize with workflow patterns."@en .
 <http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma prescrição ou pedido que abrange tanto o fornecimento do medicamento como as instruções para a sua administração a um utente. O recurso denomina-se \"MedicationRequest\" em vez de \"MedicationPrescription\" ou \"MedicationOrder\" para generalizar a sua utilização em contextos de internamento e de ambulatório, incluindo planos de cuidados, etc., e para se harmonizar com os padrões de fluxo de trabalho."@pt .
 <http://hl7.org/fhir/MedicationRequest> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1611,43 +1560,43 @@ _:genid160 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://hl7.org/fhir/Observation
 <http://hl7.org/fhir/Observation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/HealthEntity> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid153 .
+_:genid153 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ObservationCategory> .
+_:genid153 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/category> .
+_:genid153 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid154 .
+_:genid154 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
+_:genid154 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid154 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid155 .
+_:genid155 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Range> .
+_:genid155 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/referenceRange> .
+_:genid155 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid156 .
+_:genid156 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid156 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid156 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid157 .
+_:genid157 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Quantity> .
+_:genid157 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/value> .
+_:genid157 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid158 .
+_:genid158 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid158 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid158 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid159 .
+_:genid159 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid159 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid159 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid160 .
+_:genid160 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid160 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/value> .
+_:genid160 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid161 .
-_:genid161 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ObservationCategory> .
-_:genid161 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/category> .
+_:genid161 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid161 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid161 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid162 .
-_:genid162 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid162 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid162 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid163 .
-_:genid163 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Range> .
-_:genid163 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/referenceRange> .
-_:genid163 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid164 .
-_:genid164 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid164 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid164 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid165 .
-_:genid165 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Quantity> .
-_:genid165 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/value> .
-_:genid165 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid166 .
-_:genid166 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid166 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid166 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid167 .
-_:genid167 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid167 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid167 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid168 .
-_:genid168 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid168 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/value> .
-_:genid168 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid169 .
-_:genid169 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid169 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid169 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#comment> "Measurements and simple assertions made about a patient, device or other subject."@en .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#comment> "Medidas e afirmaçoes simples relativas a um utente, dispositivo ou outro sujeito."@pt .
 <http://hl7.org/fhir/Observation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1657,14 +1606,14 @@ _:genid169 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://hl7.org/fhir/Organization
 <http://hl7.org/fhir/Organization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> .
-<http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid170 .
-_:genid170 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid170 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid170 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid171 .
-_:genid171 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid171 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/name> .
-_:genid171 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid162 .
+_:genid162 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid162 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
+_:genid162 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid163 .
+_:genid163 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid163 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/name> .
+_:genid163 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#comment> "A formally or informally recognized grouping of people or organizations formed for the purpose of achieving some form of collective action.  Includes companies, institutions, corporations, departments, community groups, healthcare practice groups, payer/insurer, etc."@en .
 <http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#comment> "Um agrupamento de pessoas ou organizações, reconhecido formal ou informalmente, constituído com o objetivo de desempenhar algum tipo de ação coletiva. Inclui empresas, instituições, sociedades, departamentos, grupos comunitários, grupos de profissionais de saúde, seguradoras, etc."@pt .
 <http://hl7.org/fhir/Organization> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1673,17 +1622,17 @@ _:genid171 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://hl7.org/fhir/Patient
 <http://hl7.org/fhir/Patient> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/Patient> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid172 .
-_:genid172 <http://www.w3.org/2002/07/owl#oneOf> _:genid173 .
-_:genid173 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid173 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/self> .
-_:genid173 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid172 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://hl7.org/fhir/Patient> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid164 .
+_:genid164 <http://www.w3.org/2002/07/owl#oneOf> _:genid165 .
+_:genid165 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid165 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/self> .
+_:genid165 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid164 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Patient> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/Person> .
-<http://hl7.org/fhir/Patient> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid174 .
-_:genid174 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid174 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid174 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Patient> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid166 .
+_:genid166 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid166 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
+_:genid166 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Patient> <http://www.w3.org/2002/07/owl#disjointWith> <http://hl7.org/fhir/Practitioner> .
 <http://hl7.org/fhir/Patient> <http://www.w3.org/2000/01/rdf-schema#comment> "Dados demográficos e outras informações administrativas sobre uma pessoa ou um animal que receba cuidados ou outros serviços relacionados com a saúde."@pt .
 <http://hl7.org/fhir/Patient> <http://www.w3.org/2000/01/rdf-schema#comment> "Demographics and other administrative information about an individual or animal receiving care or other health-related services."@en .
@@ -1694,22 +1643,22 @@ _:genid174 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://hl7.org/fhir/Person
 <http://hl7.org/fhir/Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> .
-<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid175 .
-_:genid175 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Gender> .
-_:genid175 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/gender> .
-_:genid175 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid176 .
-_:genid176 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid176 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/gender> .
-_:genid176 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid177 .
-_:genid177 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid177 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/humanName> .
-_:genid177 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid178 .
-_:genid178 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid178 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/birthDate> .
-_:genid178 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid167 .
+_:genid167 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Gender> .
+_:genid167 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/gender> .
+_:genid167 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid168 .
+_:genid168 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid168 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/gender> .
+_:genid168 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid169 .
+_:genid169 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid169 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/humanName> .
+_:genid169 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid170 .
+_:genid170 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid170 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/birthDate> .
+_:genid170 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#comment> "Demographics and administrative information about a person independent of a specific health-related context."@en .
 <http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#comment> "Informações demográficas e administrativas sobre uma pessoa, indepentes de um contexto específico relacionado com a saúde."@pt .
 <http://hl7.org/fhir/Person> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1719,10 +1668,10 @@ _:genid178 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://hl7.org/fhir/Practitioner
 <http://hl7.org/fhir/Practitioner> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Practitioner> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/Person> .
-<http://hl7.org/fhir/Practitioner> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid179 .
-_:genid179 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid179 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid179 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Practitioner> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid171 .
+_:genid171 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid171 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
+_:genid171 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Practitioner> <http://www.w3.org/2000/01/rdf-schema#comment> "A person who is directly or indirectly involved in the provisioning of healthcare or related services."@en .
 <http://hl7.org/fhir/Practitioner> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma pesoa que está direta ou indiretamente envolvida na prestação de cuidados de saúde ou de serviços relacionados."@pt .
 <http://hl7.org/fhir/Practitioner> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1731,43 +1680,43 @@ _:genid179 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://hl7.org/fhir/Procedure
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/ClinicalActivity> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid172 .
+_:genid172 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ProcedureCode> .
+_:genid172 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid172 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid173 .
+_:genid173 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
+_:genid173 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid173 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid174 .
+_:genid174 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#ProperInterval> .
+_:genid174 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
+_:genid174 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid175 .
+_:genid175 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid175 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid175 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid176 .
+_:genid176 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid176 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
+_:genid176 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid177 .
+_:genid177 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid177 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid177 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid178 .
+_:genid178 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid178 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
+_:genid178 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid179 .
+_:genid179 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid179 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
+_:genid179 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid180 .
-_:genid180 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ProcedureCode> .
-_:genid180 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid180 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid180 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
 _:genid180 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid181 .
-_:genid181 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Encounter> .
-_:genid181 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid181 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid182 .
-_:genid182 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#ProperInterval> .
-_:genid182 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
-_:genid182 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid183 .
-_:genid183 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
-_:genid183 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid183 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid184 .
-_:genid184 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid184 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/subject> .
-_:genid184 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid185 .
-_:genid185 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid185 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
-_:genid185 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid186 .
-_:genid186 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid186 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/encounter> .
-_:genid186 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid187 .
-_:genid187 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid187 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/occurence> .
-_:genid187 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid188 .
-_:genid188 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid188 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/id> .
-_:genid188 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#comment> "An action that is or was performed on or for a patient, practitioner, device, organization, or location. For example, this can be a physical intervention on a patient like an operation, or less invasive like long term services, counseling, or hypnotherapy.  This can be a quality or safety inspection for a location, organization, or device.  This can be an accreditation procedure on a practitioner for licensing."@en .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma ação que é ou foi realizada num ou para um utente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num utente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."@pt .
 <http://hl7.org/fhir/Procedure> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1777,14 +1726,14 @@ _:genid188 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://hl7.org/fhir/Quantity
 <http://hl7.org/fhir/Quantity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/DataType> .
-<http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid189 .
-_:genid189 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid189 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/unit> .
-_:genid189 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid190 .
-_:genid190 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid190 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/value> .
-_:genid190 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid181 .
+_:genid181 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid181 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/unit> .
+_:genid181 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid182 .
+_:genid182 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid182 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/value> .
+_:genid182 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#comment> "A measured amount (or an amount that can potentially be measured). Note that measured amounts include amounts that are not precisely quantified, including amounts involving arbitrary units and floating currencies."@en .
 <http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma quantidade medida (ou uma quantidade que possa potencialmente ser medida). Note-se que as quantidades medidas incluem quantidades que não estão quantificadas com precisão, incluindo quantidades que envolvem unidades arbitrárias e moedas flutuantes."@pt .
 <http://hl7.org/fhir/Quantity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1803,18 +1752,18 @@ _:genid190 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://hl7.org/fhir/SimpleQuantity
 <http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/Quantity> .
-<http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid191 .
-_:genid191 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Timing> .
-_:genid191 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/timing> .
-_:genid191 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid192 .
-_:genid192 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid192 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/unit> .
-_:genid192 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid193 .
-_:genid193 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid193 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/value> .
-_:genid193 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid183 .
+_:genid183 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Timing> .
+_:genid183 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/timing> .
+_:genid183 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid184 .
+_:genid184 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid184 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/unit> .
+_:genid184 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid185 .
+_:genid185 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid185 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/value> .
+_:genid185 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "A fixed measured amount."@en .
 <http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma quantidade fixa e medida."@pt .
 <http://hl7.org/fhir/SimpleQuantity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1824,10 +1773,10 @@ _:genid193 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://hl7.org/fhir/Timing
 <http://hl7.org/fhir/Timing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://hl7.org/fhir/Timing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/DataType> .
-<http://hl7.org/fhir/Timing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid194 .
-_:genid194 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/TimingRepeat> .
-_:genid194 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/repeat> .
-_:genid194 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://hl7.org/fhir/Timing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid186 .
+_:genid186 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/TimingRepeat> .
+_:genid186 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/repeat> .
+_:genid186 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://hl7.org/fhir/Timing> <http://www.w3.org/2000/01/rdf-schema#comment> "Especifica um evento que pode ocorrer várias vezes. Os horários são utilizados para registar quando se planeia, espera ou solicita que algo ocorra. A utilização mais comum é nas instruções de dosagem de medicamentos."@pt .
 <http://hl7.org/fhir/Timing> <http://www.w3.org/2000/01/rdf-schema#comment> "Specifies an event that may occur multiple times. Timing schedules are used to record when things are planned, expected or requested to occur. The most common usage is in dosage instructions for medications."@en .
 <http://hl7.org/fhir/Timing> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -1837,14 +1786,14 @@ _:genid194 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://www.w3.org/2006/time#Instant
 <http://www.w3.org/2006/time#Instant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2006/time#TemporalEntity> .
-<http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid195 .
-_:genid195 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid195 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#inXSDDate> .
-_:genid195 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid196 .
-_:genid196 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid196 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#inXSDDateTimeStamp> .
-_:genid196 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid187 .
+_:genid187 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid187 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#inXSDDate> .
+_:genid187 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid188 .
+_:genid188 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid188 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#inXSDDateTimeStamp> .
+_:genid188 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://www.w3.org/2006/time#Instant> <http://www.w3.org/2002/07/owl#disjointWith> <http://www.w3.org/2006/time#Interval> .
 <http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#comment> "A temporal entity with zero extent or duration."@en .
 <http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma entidade temporal com extensão ou duração nula."@pt .
@@ -1864,22 +1813,22 @@ _:genid196 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://www.w3.org/2006/time#ProperInterval
 <http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2006/time#Interval> .
-<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid197 .
-_:genid197 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
-_:genid197 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasBeginning> .
-_:genid197 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid198 .
-_:genid198 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
-_:genid198 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasEnd> .
-_:genid198 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid199 .
-_:genid199 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid199 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasBeginning> .
-_:genid199 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid200 .
-_:genid200 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid200 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasEnd> .
-_:genid200 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid189 .
+_:genid189 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
+_:genid189 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasBeginning> .
+_:genid189 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid190 .
+_:genid190 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/2006/time#Instant> .
+_:genid190 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasEnd> .
+_:genid190 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid191 .
+_:genid191 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid191 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasBeginning> .
+_:genid191 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid192 .
+_:genid192 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid192 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/2006/time#hasEnd> .
+_:genid192 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#comment> "A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different."@en .
 <http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma entidade temporal com extensão ou duração diferente de zero, ou seja, para a qual os valores de início e de fim são diferentes."@pt .
 <http://www.w3.org/2006/time#ProperInterval> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time#> .
@@ -1888,15 +1837,15 @@ _:genid200 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://www.w3.org/2006/time#TemporalEntity
 <http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid201 .
-_:genid201 <http://www.w3.org/2002/07/owl#unionOf> _:genid203 .
-_:genid203 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid202 .
-_:genid202 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid202 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2006/time#Interval> .
-_:genid202 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid203 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2006/time#Instant> .
-_:genid203 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid201 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid193 .
+_:genid193 <http://www.w3.org/2002/07/owl#unionOf> _:genid195 .
+_:genid195 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid194 .
+_:genid194 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid194 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2006/time#Interval> .
+_:genid194 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid195 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2006/time#Instant> .
+_:genid195 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid193 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "A temporal interval or instant."@en .
 <http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "Um intervalo de tempo ou instante."@pt .
 <http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time#> .
@@ -1906,10 +1855,18 @@ _:genid201 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # http://www.w3.org/ns/prov#Activity
 <http://www.w3.org/ns/prov#Activity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid204 .
-_:genid204 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/ns/prov#Association> .
-_:genid204 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#qualifiedAssociation> .
-_:genid204 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid196 .
+_:genid196 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/ns/prov#Association> .
+_:genid196 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#qualifiedAssociation> .
+_:genid196 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid197 .
+_:genid197 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid197 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/aboutPerson> .
+_:genid197 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid198 .
+_:genid198 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid198 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/aboutPerson> .
+_:genid198 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#comment> "An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities."@en .
 <http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma atividade é algo que ocorre ao longo de um período de tempo e que atua sobre ou em conjunto com entidades; pode incluir o consumo, processamento, transformação, modificação, relocalização, utilização ou geração de entidades."@pt .
 <http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov#> .
@@ -1938,47 +1895,43 @@ _:genid204 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # http://www.w3.org/ns/prov#Association
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#AgentInfluence> .
-<http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid205 .
-_:genid205 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/ns/prov#Agent> .
-_:genid205 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#agent> .
-_:genid205 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid206 .
-_:genid206 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/ns/prov#Role> .
-_:genid206 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#hadRole> .
-_:genid206 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid207 .
-_:genid207 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid207 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#agent> .
-_:genid207 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid199 .
+_:genid199 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/ns/prov#Agent> .
+_:genid199 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#agent> .
+_:genid199 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid200 .
+_:genid200 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://www.w3.org/ns/prov#Role> .
+_:genid200 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#hadRole> .
+_:genid200 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid201 .
+_:genid201 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid201 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#agent> .
+_:genid201 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#comment> "An instance of prov:Association provides additional descriptions about the binary prov:wasAssociatedWith relation from an prov:Activity to some prov:Agent that had some responsiblity for it. For example, :baking prov:wasAssociatedWith :baker; prov:qualifiedAssociation [ a prov:Association; prov:agent :baker; :foo :bar ]."@en .
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma instância de prov:Association fornece descrições adicionais sobre a relação binária prov:wasAssociatedWith entre uma prov:Activity e um prov:Agent que teve alguma responsabilidade pela mesma. Por exemplo, :baking prov:wasAssociatedWith :baker; prov:qualifiedAssociation [ a prov:Association; prov:agent :baker; :foo :bar ]."@pt .
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov#> .
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#label> "Association"@en .
 <http://www.w3.org/ns/prov#Association> <http://www.w3.org/2000/01/rdf-schema#label> "Associação"@pt .
 # 
-# https://w3id.org/pho/ClinicalActivity
-<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
-<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations."@en .
-<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos."@pt .
-<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Atividade clínica"@pt .
-<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Clinical activity"@en .
-# 
 # http://www.w3.org/ns/prov#Entity
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid202 .
+_:genid202 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Patient> .
+_:genid202 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/aboutPerson> .
+_:genid202 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid203 .
+_:genid203 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid203 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/aboutPerson> .
+_:genid203 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid204 .
+_:genid204 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid204 <http://www.w3.org/2002/07/owl#onProperty> <http://www.w3.org/ns/prov#generatedAtTime> .
+_:genid204 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary."@en .
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma entidade é uma coisa física, digital, conceptual ou de outro tipo, com alguns aspetos fixos; as entidades podem ser reais ou imaginárias."@pt .
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov#> .
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entidade"@pt .
 <http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entity"@en .
-# 
-# https://w3id.org/pho/HealthEntity
-<https://w3id.org/pho/HealthEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
-<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions."@en .
-<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas."@pt .
-<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Entidade de saúde"@pt .
-<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Health entity"@en .
 # 
 # http://www.w3.org/ns/prov#Influence
 <http://www.w3.org/ns/prov#Influence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -2020,14 +1973,6 @@ _:genid207 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/pho/AdditionalDosageInstruction> <http://www.w3.org/2000/01/rdf-schema#comment> "Supplemental instruction or warnings to the patient - e.g. \"with meals\", \"may cause \"."@en .
 <https://w3id.org/pho/AdditionalDosageInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Additional dosage instruction"@en .
 <https://w3id.org/pho/AdditionalDosageInstruction> <http://www.w3.org/2000/01/rdf-schema#label> "Instrução de dosagem adicional"@pt .
-# 
-# https://w3id.org/pho/Age
-<https://w3id.org/pho/Age> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/pho/Age> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/CodeableConcept> .
-<https://w3id.org/pho/Age> <http://www.w3.org/2000/01/rdf-schema#comment> "A duration of time during which an organism (or a process) has existed."@en .
-<https://w3id.org/pho/Age> <http://www.w3.org/2000/01/rdf-schema#comment> "Um período de tempo durante o qual um organismo (ou um processo) existiu."@pt .
-<https://w3id.org/pho/Age> <http://www.w3.org/2000/01/rdf-schema#label> "Age"@en .
-<https://w3id.org/pho/Age> <http://www.w3.org/2000/01/rdf-schema#label> "Idade"@pt .
 # 
 # https://w3id.org/pho/AllergyIntoleranceCategory
 <https://w3id.org/pho/AllergyIntoleranceCategory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -2079,6 +2024,14 @@ _:genid207 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/pho/Class> <http://www.w3.org/2000/01/rdf-schema#label> "Class"@en .
 <https://w3id.org/pho/Class> <http://www.w3.org/2000/01/rdf-schema#label> "Classificação"@pt .
 # 
+# https://w3id.org/pho/ClinicalActivity
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations."@en .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos."@pt .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Atividade clínica"@pt .
+<https://w3id.org/pho/ClinicalActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Clinical activity"@en .
+# 
 # https://w3id.org/pho/ClinicalStatus
 <https://w3id.org/pho/ClinicalStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/pho/ClinicalStatus> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/CodeableConcept> .
@@ -2116,27 +2069,27 @@ _:genid207 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # https://w3id.org/pho/FamilyMemberCondition
 <https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/pho/HealthEntity> .
+<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid205 .
+_:genid205 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ConditionCode> .
+_:genid205 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid205 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid206 .
+_:genid206 <http://www.w3.org/2002/07/owl#allValuesFrom> <http://hl7.org/fhir/Age> .
+_:genid206 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
+_:genid206 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid207 .
+_:genid207 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ConditionOutcome> .
+_:genid207 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/outcome> .
+_:genid207 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid208 .
-_:genid208 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ConditionCode> .
-_:genid208 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/code> .
+_:genid208 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid208 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
 _:genid208 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid209 .
-_:genid209 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/Age> .
-_:genid209 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
+_:genid209 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid209 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/contributedToDeath> .
 _:genid209 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid210 .
-_:genid210 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/ConditionOutcome> .
-_:genid210 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/outcome> .
-_:genid210 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid211 .
-_:genid211 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid211 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/onset> .
-_:genid211 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid212 .
-_:genid212 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid212 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/contributedToDeath> .
-_:genid212 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#comment> "As doenças graves (ou doença) de que o familiar sofria."@pt .
 <https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#comment> "The significant Conditions (or condition) that the family member had."@en .
 <https://w3id.org/pho/FamilyMemberCondition> <http://www.w3.org/2000/01/rdf-schema#label> "Condição de antecedente familiar"@pt .
@@ -2150,6 +2103,14 @@ _:genid212 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/pho/Gender> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
 <https://w3id.org/pho/Gender> <http://www.w3.org/2000/01/rdf-schema#label> "Administrative gender"@en .
 <https://w3id.org/pho/Gender> <http://www.w3.org/2000/01/rdf-schema#label> "Sexo administrativo"@pt .
+# 
+# https://w3id.org/pho/HealthEntity
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions."@en .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#comment> "Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas."@pt .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Entidade de saúde"@pt .
+<https://w3id.org/pho/HealthEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Health entity"@en .
 # 
 # https://w3id.org/pho/ImagingProcedure
 <https://w3id.org/pho/ImagingProcedure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -2251,22 +2212,22 @@ _:genid212 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://w3id.org/pho/TimingRepeat
 <https://w3id.org/pho/TimingRepeat> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://hl7.org/fhir/DataType> .
+<https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid210 .
+_:genid210 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/UnitsOfTime> .
+_:genid210 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/periodUnit> .
+_:genid210 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid211 .
+_:genid211 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid211 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/periodUnit> .
+_:genid211 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid212 .
+_:genid212 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid212 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/frequency> .
+_:genid212 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid213 .
-_:genid213 <http://www.w3.org/2002/07/owl#allValuesFrom> <https://w3id.org/pho/UnitsOfTime> .
-_:genid213 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/periodUnit> .
+_:genid213 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid213 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/period> .
 _:genid213 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid214 .
-_:genid214 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid214 <http://www.w3.org/2002/07/owl#onProperty> <http://hl7.org/fhir/periodUnit> .
-_:genid214 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid215 .
-_:genid215 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid215 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/frequency> .
-_:genid215 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
-<https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid216 .
-_:genid216 <http://www.w3.org/2002/07/owl#maxCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
-_:genid216 <http://www.w3.org/2002/07/owl#onProperty> <https://w3id.org/pho/period> .
-_:genid216 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
 <https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#comment> "A set of rules that describe when the event is scheduled."@en .
 <https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#comment> "Um conjunto de regras que descrevem quando o evento está agendado."@pt .
 <https://w3id.org/pho/TimingRepeat> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://hl7.org/fhir/> .
@@ -2297,49 +2258,31 @@ _:genid216 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # 
 # #################################################################
 # #
-# #    Annotations
-# #
-# #################################################################
-# 
-# 
-<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#comment> "A data em que o anexo foi criado pela primeira vez."@pt .
-<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#comment> "The date that the attachment was first created."@en .
-<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#label> "Creation"@en .
-<http://hl7.org/fhir/creation> <http://www.w3.org/2000/01/rdf-schema#label> "Criação"@pt .
-# 
-# 
-# 
-# #################################################################
-# #
 # #    General axioms
 # #
 # #################################################################
 # 
 # 
-_:genid217 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
-_:genid217 <http://www.w3.org/2002/07/owl#members> _:genid222 .
-_:genid222 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid221 .
-_:genid221 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid220 .
-_:genid220 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid219 .
+_:genid214 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid214 <http://www.w3.org/2002/07/owl#members> _:genid219 .
 _:genid219 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid218 .
-_:genid218 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid218 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Entity> .
+_:genid218 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid217 .
+_:genid217 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid216 .
+_:genid216 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid215 .
+_:genid215 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid215 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Entity> .
+_:genid215 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid216 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Agent> .
+_:genid216 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid217 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Activity> .
+_:genid217 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid218 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2006/time#TemporalEntity> .
 _:genid218 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid219 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Agent> .
+_:genid219 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/DataType> .
 _:genid219 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid220 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/ns/prov#Activity> .
-_:genid220 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid221 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://www.w3.org/2006/time#TemporalEntity> .
-_:genid221 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid222 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://hl7.org/fhir/DataType> .
-_:genid222 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 # 
-_:genid223 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
-_:genid223 <http://www.w3.org/2002/07/owl#members> _:genid246 .
-_:genid246 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid245 .
-_:genid245 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid244 .
-_:genid244 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid243 .
-_:genid243 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid242 .
+_:genid220 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid220 <http://www.w3.org/2002/07/owl#members> _:genid242 .
 _:genid242 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid241 .
 _:genid241 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid240 .
 _:genid240 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid239 .
@@ -2358,52 +2301,53 @@ _:genid228 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid227 .
 _:genid227 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid226 .
 _:genid226 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid225 .
 _:genid225 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid224 .
-_:genid224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/UnitsOfTime> .
+_:genid224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid223 .
+_:genid223 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid222 .
+_:genid222 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid221 .
+_:genid221 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid221 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/UnitsOfTime> .
+_:genid221 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid222 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Specialty> .
+_:genid222 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid223 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ServiceType> .
+_:genid223 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ServiceCategory> .
 _:genid224 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid225 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Specialty> .
+_:genid225 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Relationship> .
 _:genid225 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid226 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ServiceType> .
+_:genid226 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ObservationCategory> .
 _:genid226 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid227 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ServiceCategory> .
+_:genid227 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Modality> .
 _:genid227 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid228 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Relationship> .
+_:genid228 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/MedicationCode> .
 _:genid228 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid229 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ObservationCategory> .
+_:genid229 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/LocationType> .
 _:genid229 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid230 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Modality> .
+_:genid230 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ImagingProcedure> .
 _:genid230 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid231 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/MedicationCode> .
+_:genid231 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Gender> .
 _:genid231 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid232 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/LocationType> .
+_:genid232 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/DiagnosticReportCode> .
 _:genid232 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid233 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ImagingProcedure> .
+_:genid233 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ConditionOutcome> .
 _:genid233 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid234 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Gender> .
+_:genid234 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ConditionCode> .
 _:genid234 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid235 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/DiagnosticReportCode> .
+_:genid235 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ClinicalStatus> .
 _:genid235 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid236 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ConditionOutcome> .
+_:genid236 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Class> .
 _:genid236 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid237 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ConditionCode> .
+_:genid237 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AppointmentType> .
 _:genid237 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid238 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/ClinicalStatus> .
+_:genid238 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceType> .
 _:genid238 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid239 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Class> .
+_:genid239 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceCriticality> .
 _:genid239 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid240 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AppointmentType> .
+_:genid240 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceCode> .
 _:genid240 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid241 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceType> .
+_:genid241 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceCategory> .
 _:genid241 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid242 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceCriticality> .
+_:genid242 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AdditionalDosageInstruction> .
 _:genid242 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid243 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceCode> .
-_:genid243 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid244 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AllergyIntoleranceCategory> .
-_:genid244 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid245 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/Age> .
-_:genid245 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid246 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://w3id.org/pho/AdditionalDosageInstruction> .
-_:genid246 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 # 
 # Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

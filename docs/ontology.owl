@@ -9,11 +9,12 @@
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:terms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/pho/">
+        <owl:versionIRI rdf:resource="https://w3id.org/pho/1.0.0"/>
         <terms:language rdf:resource="http://publications.europa.eu/resource/authority/language/ENG"/>
         <terms:language rdf:resource="http://publications.europa.eu/resource/authority/language/POR"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-        <rdfs:label xml:lang="pt">Modelo de Base de Ontologia Pessoal de Saúde</rdfs:label>
-        <rdfs:label xml:lang="en">Personal Health Ontology Core Model</rdfs:label>
+        <rdfs:label xml:lang="pt">Ontologia Pessoal de Saúde</rdfs:label>
+        <rdfs:label xml:lang="en">Personal Health Ontology</rdfs:label>
         <owl:versionInfo>1.0.0</owl:versionInfo>
         <mod:createdWith rdf:resource="https://chowlk.linkeddata.es/"/>
     </owl:Ontology>
@@ -234,7 +235,7 @@
         <rdfs:comment xml:lang="pt">Instruções específicas sobre como o medicamento deve ser tomado.</rdfs:comment>
         <rdfs:comment xml:lang="en">Specific instructions for how the medication should be taken.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
-        <rdfs:label xml:lang="en">Dose instruction</rdfs:label>
+        <rdfs:label xml:lang="en">Dosage instruction</rdfs:label>
         <rdfs:label xml:lang="pt">Instrução de dose</rdfs:label>
     </owl:ObjectProperty>
     
@@ -301,19 +302,6 @@
         <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
         <rdfs:label xml:lang="en">Gender</rdfs:label>
         <rdfs:label xml:lang="pt">Sexo</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- http://hl7.org/fhir/issued -->
-
-
-    <owl:ObjectProperty rdf:about="http://hl7.org/fhir/issued">
-        <rdfs:comment xml:lang="pt">Data e hora em que esta versão foi criada.</rdfs:comment>
-        <rdfs:comment xml:lang="en">DateTime this version was made.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
-        <rdfs:label xml:lang="en">Issued</rdfs:label>
-        <rdfs:label xml:lang="pt">Publicado</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -418,21 +406,8 @@
         <rdfs:comment xml:lang="pt">A pessoa a quem esta história diz respeito.</rdfs:comment>
         <rdfs:comment xml:lang="en">The person who this history concerns.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
-        <rdfs:label xml:lang="pt">Utente</rdfs:label>
         <rdfs:label xml:lang="en">Patient</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- http://hl7.org/fhir/performer -->
-
-
-    <owl:ObjectProperty rdf:about="http://hl7.org/fhir/performer">
-        <rdfs:comment xml:lang="en">Responsible Diagnostic Service.</rdfs:comment>
-        <rdfs:comment xml:lang="pt">Serviço de diagnóstico responsável</rdfs:comment>
-        <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
-        <rdfs:label xml:lang="en">Performer</rdfs:label>
-        <rdfs:label>Executante</rdfs:label>
+        <rdfs:label xml:lang="pt">Utente</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -988,27 +963,20 @@
 
 
     <owl:ObjectProperty rdf:about="https://w3id.org/pho/aboutPerson">
-        <owl:inverseOf rdf:resource="https://w3id.org/pho/hasActivity"/>
-        <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasInfluencedBy"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/ns/prov#Activity"/>
+                    <rdf:Description rdf:about="http://www.w3.org/ns/prov#Entity"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://hl7.org/fhir/Patient"/>
-        <rdfs:comment xml:lang="pt">Identifica o indivíduo a quem a atividade diz respeito.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Identifies the individual to whom the activity relates.</rdfs:comment>
+        <rdfs:comment xml:lang="pt">Identifica o indivíduo a que uma atividade ou entidade diz respeito.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Identifies the individual that an activity or entity concern.</rdfs:comment>
         <rdfs:label xml:lang="en">About the individual</rdfs:label>
         <rdfs:label xml:lang="pt">Sobre o indíviduo</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- https://w3id.org/pho/hasActivity -->
-
-
-    <owl:ObjectProperty rdf:about="https://w3id.org/pho/hasActivity">
-        <rdfs:domain rdf:resource="http://hl7.org/fhir/Patient"/>
-        <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Activity"/>
-        <rdfs:comment xml:lang="pt">Identifica as atividades relacionadas com o indivíduo.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Identifies the activities related to the individual.</rdfs:comment>
-        <rdfs:label xml:lang="en">Has activity</rdfs:label>
-        <rdfs:label xml:lang="pt">Tem atividade</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1031,6 +999,10 @@
     <owl:DatatypeProperty rdf:about="http://hl7.org/fhir/creation">
         <rdfs:domain rdf:resource="http://hl7.org/fhir/Attachment"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="pt">A data em que o anexo foi criado pela primeira vez.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The date that the attachment was first created.</rdfs:comment>
+        <rdfs:label xml:lang="en">Creation</rdfs:label>
+        <rdfs:label xml:lang="pt">Criação</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -1128,6 +1100,7 @@
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/pho/contributedToDeath">
         <rdfs:domain rdf:resource="https://w3id.org/pho/FamilyMemberCondition"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
         <rdfs:comment xml:lang="pt">Esta condição contribuiu para a causa da morte da pessoa em questão. Se o campo &quot;contribuiuParaAMorte&quot; não estiver preenchido, significa que se desconhece essa informação.</rdfs:comment>
         <rdfs:comment xml:lang="en">This condition contributed to the cause of death of the related person. If contributedToDeath is not populated, then it is unknown.</rdfs:comment>
         <rdfs:label xml:lang="pt">Contribui para a morte</rdfs:label>
@@ -1291,7 +1264,7 @@
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
         <rdfs:comment xml:lang="en">Instructions in terms that are understood by the patient or consumer.</rdfs:comment>
         <rdfs:comment xml:lang="pt">Instruções redigidas em termos compreensíveis para o utente.</rdfs:comment>
-        <rdfs:label xml:lang="pt">Instrução para  utente</rdfs:label>
+        <rdfs:label xml:lang="pt">Instrução para utente</rdfs:label>
         <rdfs:label xml:lang="en">Patient instruction</rdfs:label>
     </owl:DatatypeProperty>
     
@@ -1322,29 +1295,6 @@
         <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
         <rdfs:label xml:lang="pt">Código postal</rdfs:label>
         <rdfs:label xml:lang="en">Postal code</rdfs:label>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://w3id.org/pho/recordedDate -->
-
-
-    <owl:DatatypeProperty rdf:about="https://w3id.org/pho/recordedDate">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#generatedAtTime"/>
-        <rdfs:domain>
-            <owl:Class>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://hl7.org/fhir/AllergyIntolerance"/>
-                    <rdf:Description rdf:about="http://hl7.org/fhir/Condition"/>
-                </owl:unionOf>
-            </owl:Class>
-        </rdfs:domain>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-        <rdfs:comment xml:lang="pt">A recordedDate representa a data em que este registo específico de Condição ou Alergia foi criado no sistema, sendo frequentemente uma data gerada pelo sistema.</rdfs:comment>
-        <rdfs:comment xml:lang="en">The recordedDate represents when this particular Condition or AllergyIntolerance record was created in the system, which is often a system-generated date.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
-        <rdfs:label xml:lang="pt">Data registada</rdfs:label>
-        <rdfs:label xml:lang="en">Recorded date</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -1495,11 +1445,24 @@ The ISO21090-codedString may be used to provide a coded representation of the co
     
 
 
+    <!-- http://hl7.org/fhir/Age -->
+
+
+    <owl:Class rdf:about="http://hl7.org/fhir/Age">
+        <rdfs:subClassOf rdf:resource="http://hl7.org/fhir/Quantity"/>
+        <rdfs:comment xml:lang="en">A duration of time during which an organism (or a process) has existed.</rdfs:comment>
+        <rdfs:comment xml:lang="pt">Um período de tempo durante o qual um organismo (ou um processo) existiu.</rdfs:comment>
+        <rdfs:label xml:lang="en">Age</rdfs:label>
+        <rdfs:label xml:lang="pt">Idade</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- http://hl7.org/fhir/AllergyIntolerance -->
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/AllergyIntolerance">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/HealthEntity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/category"/>
@@ -1554,12 +1517,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                 <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/pho/recordedDate"/>
-                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:comment xml:lang="pt">Risco de uma resposta fisiológica prejudicial ou indesejável, que é específica de um indivíduo e está associada à exposição a uma substância.</rdfs:comment>
         <rdfs:comment xml:lang="en">Risk of harmful or undesirable, physiological response which is unique to an individual and associated with exposure to a substance.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
@@ -1573,7 +1530,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/Appointment">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/ClinicalActivity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/appointmentType"/>
@@ -1584,6 +1541,12 @@ The ISO21090-codedString may be used to provide a coded representation of the co
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/end"/>
                 <owl:allValuesFrom rdf:resource="http://www.w3.org/2006/time#Instant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://hl7.org/fhir/location"/>
+                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Location"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -1642,6 +1605,12 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="http://hl7.org/fhir/location"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/start"/>
                 <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
@@ -1666,19 +1635,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/Attachment">
-        <rdfs:subClassOf rdf:resource="http://hl7.org/fhir/DataType"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/creation"/>
-                <owl:allValuesFrom rdf:resource="http://www.w3.org/2006/time#Instant"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/creation"/>
-                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/pho/title"/>
@@ -1718,7 +1675,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/Condition">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/HealthEntity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/clinicalStatus"/>
@@ -1779,12 +1736,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                 <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/pho/recordedDate"/>
-                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern.</rdfs:comment>
         <rdfs:comment xml:lang="pt">Uma condição clínica, um problema, um diagnóstico ou outro acontecimento, situação, questão ou conceito clínico que tenha atingido um nível que suscite preocupação.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
@@ -1811,7 +1762,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/DiagnosticReport">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/HealthEntity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/code"/>
@@ -1822,25 +1773,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/encounter"/>
                 <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Encounter"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/issued"/>
-                <owl:allValuesFrom rdf:resource="http://www.w3.org/2006/time#Instant"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/performer"/>
-                <owl:allValuesFrom>
-                    <owl:Class>
-                        <owl:unionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://hl7.org/fhir/Organization"/>
-                            <rdf:Description rdf:about="http://hl7.org/fhir/Practitioner"/>
-                        </owl:unionOf>
-                    </owl:Class>
-                </owl:allValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -1875,6 +1807,12 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="http://hl7.org/fhir/code"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/subject"/>
                 <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
             </owl:Restriction>
@@ -1882,12 +1820,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/encounter"/>
-                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/issued"/>
                 <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
@@ -1960,7 +1892,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/Encounter">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/ClinicalActivity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/actualPeriod"/>
@@ -1971,6 +1903,12 @@ The ISO21090-codedString may be used to provide a coded representation of the co
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/appointment"/>
                 <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Appointment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://hl7.org/fhir/location"/>
+                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Location"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -2023,6 +1961,12 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="http://hl7.org/fhir/location"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/serviceProvider"/>
                 <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
@@ -2046,7 +1990,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/FamilyMemberHistory">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/HealthEntity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/condition"/>
@@ -2056,7 +2000,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/deceased"/>
-                <owl:allValuesFrom rdf:resource="https://w3id.org/pho/Age"/>
+                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Age"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -2120,7 +2064,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/ImagingStudy">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/ClinicalActivity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/encounter"/>
@@ -2221,18 +2165,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/location"/>
-                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Appointment"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/location"/>
-                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Encounter"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/partOf"/>
                 <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Location"/>
             </owl:Restriction>
@@ -2246,12 +2178,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/form"/>
-                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://hl7.org/fhir/location"/>
                 <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
@@ -2280,7 +2206,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/MedicationAdministration">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/ClinicalActivity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/encounter"/>
@@ -2348,7 +2274,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/MedicationRequest">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/HealthEntity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/dosageInstruction"/>
@@ -2422,7 +2348,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/Observation">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/HealthEntity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/category"/>
@@ -2602,7 +2528,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="http://hl7.org/fhir/Procedure">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/ClinicalActivity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/code"/>
@@ -2766,13 +2692,13 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.w3.org/2006/time#inXSDDate"/>
-                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.w3.org/2006/time#inXSDDateTimeStamp"/>
-                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
         <owl:disjointWith rdf:resource="http://www.w3.org/2006/time#Interval"/>
@@ -2869,6 +2795,18 @@ The ISO21090-codedString may be used to provide a coded representation of the co
                 <owl:allValuesFrom rdf:resource="http://www.w3.org/ns/prov#Association"/>
             </owl:Restriction>
         </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/pho/aboutPerson"/>
+                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Patient"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/pho/aboutPerson"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities.</rdfs:comment>
         <rdfs:comment xml:lang="pt">Uma atividade é algo que ocorre ao longo de um período de tempo e que atua sobre ou em conjunto com entidades; pode incluir o consumo, processamento, transformação, modificação, relocalização, utilização ou geração de entidades.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov#"/>
@@ -2939,41 +2877,33 @@ The ISO21090-codedString may be used to provide a coded representation of the co
     
 
 
-    <!-- https://w3id.org/pho/ClinicalActivity -->
-
-
-    <owl:Class rdf:about="https://w3id.org/pho/ClinicalActivity">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
-        <rdfs:comment xml:lang="en">An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations.</rdfs:comment>
-        <rdfs:comment xml:lang="pt">Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos.</rdfs:comment>
-        <rdfs:label xml:lang="pt">Atividade clínica</rdfs:label>
-        <rdfs:label xml:lang="en">Clinical activity</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- http://www.w3.org/ns/prov#Entity -->
 
 
     <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/pho/aboutPerson"/>
+                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Patient"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/pho/aboutPerson"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/prov#generatedAtTime"/>
+                <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary.</rdfs:comment>
         <rdfs:comment xml:lang="pt">Uma entidade é uma coisa física, digital, conceptual ou de outro tipo, com alguns aspetos fixos; as entidades podem ser reais ou imaginárias.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.w3.org/ns/prov#"/>
         <rdfs:label xml:lang="pt">Entidade</rdfs:label>
         <rdfs:label xml:lang="en">Entity</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/pho/HealthEntity -->
-
-
-    <owl:Class rdf:about="https://w3id.org/pho/HealthEntity">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-        <rdfs:comment xml:lang="en">An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions.</rdfs:comment>
-        <rdfs:comment xml:lang="pt">Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas.</rdfs:comment>
-        <rdfs:label xml:lang="pt">Entidade de saúde</rdfs:label>
-        <rdfs:label xml:lang="en">Health entity</rdfs:label>
     </owl:Class>
     
 
@@ -3040,19 +2970,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdfs:comment xml:lang="en">Supplemental instruction or warnings to the patient - e.g. &quot;with meals&quot;, &quot;may cause &quot;.</rdfs:comment>
         <rdfs:label xml:lang="en">Additional dosage instruction</rdfs:label>
         <rdfs:label xml:lang="pt">Instrução de dosagem adicional</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/pho/Age -->
-
-
-    <owl:Class rdf:about="https://w3id.org/pho/Age">
-        <rdfs:subClassOf rdf:resource="http://hl7.org/fhir/CodeableConcept"/>
-        <rdfs:comment xml:lang="en">A duration of time during which an organism (or a process) has existed.</rdfs:comment>
-        <rdfs:comment xml:lang="pt">Um período de tempo durante o qual um organismo (ou um processo) existiu.</rdfs:comment>
-        <rdfs:label xml:lang="en">Age</rdfs:label>
-        <rdfs:label xml:lang="pt">Idade</rdfs:label>
     </owl:Class>
     
 
@@ -3137,6 +3054,19 @@ The ISO21090-codedString may be used to provide a coded representation of the co
     
 
 
+    <!-- https://w3id.org/pho/ClinicalActivity -->
+
+
+    <owl:Class rdf:about="https://w3id.org/pho/ClinicalActivity">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:comment xml:lang="en">An activity that represents a healthcare-related process or clinical event, including appointments, encounters, imaging studies, and medication administrations.</rdfs:comment>
+        <rdfs:comment xml:lang="pt">Uma atividade que representa um processo relacionado com cuidados de saúde ou um evento clínico, incluindo agendamentos, consultas, exames de imagiologia e administração de medicamentos.</rdfs:comment>
+        <rdfs:label xml:lang="pt">Atividade clínica</rdfs:label>
+        <rdfs:label xml:lang="en">Clinical activity</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/pho/ClinicalStatus -->
 
 
@@ -3196,7 +3126,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
 
 
     <owl:Class rdf:about="https://w3id.org/pho/FamilyMemberCondition">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/pho/HealthEntity"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/code"/>
@@ -3206,7 +3136,7 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://hl7.org/fhir/onset"/>
-                <owl:allValuesFrom rdf:resource="https://w3id.org/pho/Age"/>
+                <owl:allValuesFrom rdf:resource="http://hl7.org/fhir/Age"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -3245,6 +3175,19 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdfs:isDefinedBy rdf:resource="http://hl7.org/fhir/"/>
         <rdfs:label xml:lang="en">Administrative gender</rdfs:label>
         <rdfs:label xml:lang="pt">Sexo administrativo</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/pho/HealthEntity -->
+
+
+    <owl:Class rdf:about="https://w3id.org/pho/HealthEntity">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment xml:lang="en">An entity that represents a clinical record or health-related document, including diagnostic reports, prescriptions, observations, family member histories, allergies, and conditions.</rdfs:comment>
+        <rdfs:comment xml:lang="pt">Uma entidade que representa um registo clínico ou um documento relacionado com a saúde, incluindo relatórios de diagnóstico, receitas médicas, observações, antecedentes familiares, alergias e condições clínicas.</rdfs:comment>
+        <rdfs:label xml:lang="pt">Entidade de saúde</rdfs:label>
+        <rdfs:label xml:lang="en">Health entity</rdfs:label>
     </owl:Class>
     
 
@@ -3474,24 +3417,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
-    // Annotations
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-    <rdf:Description rdf:about="http://hl7.org/fhir/creation">
-        <rdfs:comment xml:lang="pt">A data em que o anexo foi criado pela primeira vez.</rdfs:comment>
-        <rdfs:comment xml:lang="en">The date that the attachment was first created.</rdfs:comment>
-        <rdfs:label xml:lang="en">Creation</rdfs:label>
-        <rdfs:label xml:lang="pt">Criação</rdfs:label>
-    </rdf:Description>
-    
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
     // General axioms
     //
     ///////////////////////////////////////////////////////////////////////////////////////
@@ -3512,7 +3437,6 @@ The ISO21090-codedString may be used to provide a coded representation of the co
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
         <owl:members rdf:parseType="Collection">
             <rdf:Description rdf:about="https://w3id.org/pho/AdditionalDosageInstruction"/>
-            <rdf:Description rdf:about="https://w3id.org/pho/Age"/>
             <rdf:Description rdf:about="https://w3id.org/pho/AllergyIntoleranceCategory"/>
             <rdf:Description rdf:about="https://w3id.org/pho/AllergyIntoleranceCode"/>
             <rdf:Description rdf:about="https://w3id.org/pho/AllergyIntoleranceCriticality"/>

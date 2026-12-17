@@ -15,7 +15,7 @@
   rdfs:label "Personal Health Ontology"@en, "Ontologia Pessoal de Saúde"@pt;
   mod:createdWith <https://chowlk.linkeddata.es/>;
   dcterms:language <http://publications.europa.eu/resource/authority/language/ENG>, <http://publications.europa.eu/resource/authority/language/POR>;
-  owl:versionInfo "0.2.0";
+  owl:versionInfo "0.3.1";
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>.
 
 #################################
@@ -71,8 +71,6 @@ fhir:appointment rdf:type owl:ObjectProperty;
 
 ## time:hasBeginning
 time:hasBeginning rdf:type owl:ObjectProperty;
-  rdfs:domain time:ProperInterval;
-  rdfs:range time:Instant;
   rdfs:isDefinedBy time:;
   rdfs:label "Has beginning"@en, "Tem início"@pt;
   rdfs:comment "Beginning of a temporal entity."@en,
@@ -80,8 +78,6 @@ time:hasBeginning rdf:type owl:ObjectProperty;
 
 ## time:hasEnd
 time:hasEnd rdf:type owl:ObjectProperty;
-  rdfs:domain time:ProperInterval;
-  rdfs:range time:Instant;
   rdfs:isDefinedBy time:;
   rdfs:label "Has end"@en, "Tem fim"@pt;
   rdfs:comment "End of a temporal entity."@en,
@@ -162,7 +158,7 @@ prov:qualifiedAssociation rdf:type owl:ObjectProperty;
   rdfs:label "Associação qualificada"@pt, "Qualified association"@en.
 
 prov:qualifiedAssociationOf rdf:type owl:ObjectProperty;
-  rdfs:isDefinedBy <http://www.w3.org/ns/prov-o-inverses#>;
+  rdfs:isDefinedBy prov:;
   rdfs:label "Associação qualificada de"@pt, "Qualified association of"@en.
 
 ## prov:hadRole
@@ -199,6 +195,32 @@ prov:atLocation rdf:type owl:ObjectProperty;
     "A localização de qualquer recurso."@pt;
   rdfs:isDefinedBy prov:;
   rdfs:label "At location"@en, "No local"@pt.
+
+## fhir:encounter
+fhir:encounter rdf:type owl:ObjectProperty;
+  rdfs:label "Encounter"@en, "Consulta"@pt;
+  rdfs:comment "The Encounter during which this Condition was created."@en, "A Consulta durante o qual esta Condição foi criada."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:onset
+fhir:onset rdf:type owl:ObjectProperty;
+  rdfs:label "Onset"@en, "Surgimento"@pt;
+  rdfs:comment "Condition onset."@en, "Início da condição."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:clinicalStatus
+fhir:clinicalStatus rdf:type owl:ObjectProperty;
+  rdfs:label "Clinical status"@en, "Estado clínico"@pt;
+  rdfs:comment "The clinical status of the condition."@en,
+    "O estado clínico da condição."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:code
+fhir:code rdf:type owl:ObjectProperty;
+  rdfs:label "Condition code"@en, "Código da condição"@pt;
+  rdfs:comment "Identification of the condition, problem or diagnosis."@en,
+    "Identificação de uma condição, problema ou diagnóstico."@pt;
+  rdfs:isDefinedBy fhir:.
 
 #################################
 #    Data Properties
@@ -317,6 +339,24 @@ pho:birthDate rdf:type owl:DatatypeProperty;
     "The date a person was born"@en;
   rdfs:label "Birth date"@en, "Data de nascimento"@pt.
 
+## time:inXSDDate
+time:inXSDDate rdf:type owl:DatatypeProperty;
+  rdfs:domain time:Instant;
+  rdfs:range xsd:date;
+  rdfs:isDefinedBy time:;
+  rdfs:label "Date"@en, "Data"@pt;
+  rdfs:comment "Position of an instant, expressed using xsd:date."@en,
+    "Posição de um instante, expresso através de xsd:date."@pt.
+
+## pho:recordedDate
+pho:recordedDate rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Condition;
+  rdfs:range xsd:dateTime;
+  rdfs:label "Recorded date"@en, "Data registada"@pt;
+  rdfs:comment "The recordedDate represents when this particular Condition record was created in the system, which is often a system-generated date."@en,
+    "A recordedDate representa a data em que este registo específico de Condição foi criado no sistema, sendo frequentemente uma data gerada pelo sistema."@pt;
+  rdfs:isDefinedBy fhir:.
+
 #################################
 #    Classes
 #################################
@@ -375,6 +415,22 @@ pho:LocationType rdf:type owl:Class;
     "Tipo de local ou estrutura física."@pt;
   rdfs:isDefinedBy fhir:;
   rdfs:label "Location type"@en, "Tipo de localização"@pt.
+
+## pho:ClinicalStatus
+pho:ClinicalStatus rdf:type owl:Class;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Clinical status"@en, "Estado clínico"@pt;
+  rdfs:comment "The clinical status of the condition."@en,
+    "O estado clínico da condição."@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:ConditionCode
+pho:ConditionCode rdf:type owl:Class;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Condition code"@en, "Código da condição"@pt;
+  rdfs:comment "Identification of the condition, problem or diagnosis."@en,
+    "Identificação de uma condição, problema ou diagnóstico."@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
 
 ## fhir:CodeableConcept
 fhir:CodeableConcept rdf:type owl:Class;
@@ -444,6 +500,15 @@ fhir:Appointment rdf:type owl:Class;
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:allValuesFrom fhir:Location;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
     owl:onProperty pho:id;
     owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
@@ -509,6 +574,15 @@ fhir:Encounter rdf:type owl:Class;
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:allValuesFrom fhir:Location;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
     owl:onProperty pho:id;
     owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
@@ -517,6 +591,63 @@ fhir:Encounter rdf:type owl:Class;
     "Uma interação entre profissionais ou entre utentes e profissionais com o objetivo de avaliar o estado de saúde de um utente. A definição transversal deste recurso permite, assim, a existência de uma visão única relativamente aos atributos que o caracterizam e que se afiguram como relevantes no âmbito da partilha de informação entre sistemas."@pt;
   rdfs:isDefinedBy fhir:;
   rdfs:label "Consulta"@pt, "Encounter"@en.
+
+## fhir:Condition
+fhir:Condition rdf:type owl:Class;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:allValuesFrom fhir:Encounter;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf prov:Entity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:recordedDate;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:onset;
+    owl:allValuesFrom time:Instant;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:onset;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:clinicalStatus;
+    owl:allValuesFrom pho:ClinicalStatus;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:clinicalStatus;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:allValuesFrom pho:ConditionCode;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:label "Condition"@en, "Condição"@pt;
+  rdfs:comment "A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern."@en, "Uma condição clínica, um problema, um diagnóstico ou outro acontecimento, situação, questão ou conceito clínico que tenha atingido um nível que suscite preocupação."@pt;
+  rdfs:isDefinedBy fhir:.
 
 ## prov:Activity
 prov:Activity rdf:type owl:Class;
@@ -536,6 +667,12 @@ prov:Agent rdf:type owl:Class;
   rdfs:label "Agent"@en, "Agente"@pt;
   rdfs:comment "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity."@en,
     "Um agente é algo que possui algum tipo de responsabilidade pela ocorrência de uma atividade, pela existência de uma entidade ou pela atividade de outro agente."@pt.
+
+## prov:Entity
+prov:Entity rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Entity"@en, "Entidade"@pt;
+  rdfs:comment "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary."@en, "Uma entidade é uma coisa física, digital, conceptual ou de outro tipo, com alguns aspetos fixos; as entidades podem ser reais ou imaginárias."@pt.
 
 ## prov:Location
 prov:Location rdf:type owl:Class;
@@ -588,7 +725,12 @@ time:Instant rdf:type owl:Class;
   rdfs:subClassOf [
     rdf:type owl:Restriction;
     owl:onProperty time:inXSDDateTimeStamp;
-    owl:cardinality "1"^^xsd:nonNegativeInteger;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty time:inXSDDate;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
   owl:disjointWith time:Interval;
   rdfs:comment "A temporal entity with zero extent or duration."@en,
@@ -662,24 +804,6 @@ fhir:Location rdf:type owl:Class;
   ], [
     rdf:type owl:Restriction;
     owl:onProperty fhir:address;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
-    owl:allValuesFrom fhir:Encounter;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
-    owl:allValuesFrom fhir:Appointment;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
     owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
   rdfs:subClassOf [
@@ -839,6 +963,7 @@ pho:self rdf:type owl:NamedIndividual.
     prov:Activity
     prov:Agent
     time:TemporalEntity
+    prov:Entity
   );
 ].
 
@@ -851,6 +976,8 @@ pho:self rdf:type owl:NamedIndividual.
     pho:ServiceType
     pho:Class
     pho:Gender
+    pho:ClinicalStatus
+    pho:ConditionCode
   );
 ].
 

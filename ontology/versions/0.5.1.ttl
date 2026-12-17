@@ -17,7 +17,7 @@
   mod:createdWith <https://chowlk.linkeddata.es/>;
   dcterms:language <http://publications.europa.eu/resource/authority/language/ENG>,
     <http://publications.europa.eu/resource/authority/language/POR>;
-  owl:versionInfo "0.7.0";
+  owl:versionInfo "0.5.1";
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>.
 
 #################################
@@ -149,12 +149,6 @@ fhir:subject rdf:type owl:ObjectProperty;
   rdfs:isDefinedBy fhir:;
   rdfs:label "Subject"@en, "Sujeito"@pt.
 
-## fhir:patient
-fhir:patient rdf:type owl:ObjectProperty;
-  rdfs:label "Patient"@en, "Utente"@pt;
-  rdfs:comment "The person who this history concerns."@en, "A pessoa a quem esta história diz respeito."@pt;
-  rdfs:isDefinedBy fhir:.
-
 ## prov:qualifiedAssociation
 prov:qualifiedAssociation rdf:type owl:ObjectProperty;
   owl:inverseOf prov:qualifiedAssociationOf;
@@ -227,38 +221,8 @@ fhir:clinicalStatus rdf:type owl:ObjectProperty;
 ## fhir:code
 fhir:code rdf:type owl:ObjectProperty;
   rdfs:label "Code"@en, "Código"@pt;
-  rdfs:comment "A code or name that describes an entity."@en,
-    "Um código ou nome que descreve uma entidade."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## fhir:condition
-fhir:condition rdf:type owl:ObjectProperty;
-  rdfs:label "Condition"@en, "Condição"@pt;
-  rdfs:comment "The significant Conditions (or condition) that the family member had."@en, "As doenças graves (ou doença) de que o familiar sofria."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## fhir:deceased
-fhir:deceased rdf:type owl:ObjectProperty;
-  rdfs:label "Deceased"@en, "Falecimento"@pt;
-  rdfs:comment "The age at which the family member died."@en, "A idade em que o familiar faleceu."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## fhir:sex
-fhir:sex rdf:type owl:ObjectProperty;
-  rdfs:label "Sex"@en, "Sexo biológico"@pt;
-  rdfs:comment "The birth sex of the family member."@en, "O sexo de nascimento do membro da família."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## fhir:relationship
-fhir:relationship rdf:type owl:ObjectProperty;
-  rdfs:label "Relationship"@en, "Relação"@pt;
-  rdfs:comment "The type of relationship this person has to the patient (father, mother, brother etc.)."@en, "O tipo de relação que esta pessoa tem com o utente (pai, mãe, irmão, etc.)."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## fhir:outcome
-fhir:outcome rdf:type owl:ObjectProperty;
-  rdfs:label "Outcome"@en, "Desfecho clínico"@pt;
-  rdfs:comment "Indicates what happened following the condition.  If the condition resulted in death, deceased date is captured on the relation."@en, "Indica o que aconteceu na sequência da condição. Se a condição tiver resultado na morte, a data do falecimento é registada na relação."@pt;
+  rdfs:comment "Identification of the condition, problem, diagnosis or diagnosis report."@en,
+    "Identificação de uma condição, problema, diagnóstico ou relatório de diagnóstico."@pt;
   rdfs:isDefinedBy fhir:.
 
 ## fhir:medication
@@ -269,8 +233,8 @@ fhir:medication rdf:type owl:ObjectProperty;
 
 ## fhir:occurence
 fhir:occurence rdf:type owl:ObjectProperty;
-  rdfs:comment "Specific date/time or interval of time during which an activity occurred or is occurring."@en,
-    "Data e hora específicas ou intervalo de tempo durante o qual uma atividade ocorreu ou está a decorrer."@pt;
+  rdfs:comment "Specific date/time or interval of time during which the administration took place (or did not take place)."@en,
+    "Data e hora específicas ou intervalo de tempo durante o qual a administração ocorreu (ou não ocorreu)."@pt;
   rdfs:isDefinedBy fhir:;
   rdfs:label "Occurence"@en, "Ocurrência"@pt.
 
@@ -323,12 +287,6 @@ fhir:additionalInstruction rdf:type owl:ObjectProperty;
   rdfs:isDefinedBy fhir:;
   rdfs:label "Additional instruction"@en, "Instrução adicional"@pt.
 
-## fhir:performer
-fhir:performer rdf:type owl:ObjectProperty;
-  rdfs:label "Performer"@en, "Executante";
-  rdfs:comment "Responsible Diagnostic Service."@en, "Serviço de diagnóstico responsável"@pt;
-  rdfs:isDefinedBy fhir:.
-
 ## fhir:referrer
 fhir:referrer rdf:type owl:ObjectProperty;
   rdfs:label "Referrer"@en, "Profissional referenciador"@pt;
@@ -339,14 +297,6 @@ fhir:referrer rdf:type owl:ObjectProperty;
 fhir:result rdf:type owl:ObjectProperty;
   rdfs:label "Result"@en, "Resultado"@pt;
   rdfs:comment "[Observations](observation.html) that are part of this diagnostic report."@en, "[Observações](observação.html) que fazem parte deste relatório de diagnóstico."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## fhir:issued
-fhir:issued rdf:type owl:ObjectProperty;
-  rdfs:domain fhir:DiagnosticReport;
-  rdfs:range time:Instant;
-  rdfs:label "Issued"@en, "Publicado"@pt;
-  rdfs:comment "DateTime this version was made."@en, "Data e hora em que esta versão foi criada."@pt;
   rdfs:isDefinedBy fhir:.
 
 ## fhir:resultsInterpreter
@@ -427,7 +377,6 @@ pho:id rdf:type owl:DatatypeProperty;
       fhir:Observation
       fhir:ImagingStudy
       fhir:DiagnosticReport
-      fhir:Procedure
     );
   ];
   rdfs:range xsd:string;
@@ -472,19 +421,6 @@ time:inXSDDateTimeStamp rdf:type owl:DatatypeProperty;
     "Posição de um instante, expressa com xsd:dateTimeStamp, em que o campo de fuso horário é obrigatório."@pt;
   rdfs:isDefinedBy time:;
   rdfs:label "Date time stamp"@en, "Marca temporal"@pt.
-
-## pho:date
-pho:date rdf:type owl:DatatypeProperty;
-  rdfs:domain fhir:FamilyMemberHistory;
-  rdfs:range xsd:dateTime;
-  rdfs:label "Date"@en, "Data"@pt;
-  rdfs:comment "The date (and possibly time) when the family member history was recorded or last updated."@en, "A data (e, eventualmente, a hora) em que o historial do membro da família foi registado ou atualizado pela última vez."@pt.
-
-## pho:contributedToDeath
-pho:contributedToDeath rdf:type owl:DatatypeProperty;
-  rdfs:domain pho:FamilyMemberCondition;
-  rdfs:label "Contributed to death"@en, "Contribui para a morte"@pt;
-  rdfs:comment "This condition contributed to the cause of death of the related person. If contributedToDeath is not populated, then it is unknown."@en, "Esta condição contribuiu para a causa da morte da pessoa em questão. Se o campo \"contribuiuParaAMorte\" não estiver preenchido, significa que se desconhece essa informação."@pt.
 
 ## pho:city
 pho:city rdf:type owl:DatatypeProperty;
@@ -581,15 +517,6 @@ time:inXSDDate rdf:type owl:DatatypeProperty;
   rdfs:comment "Position of an instant, expressed using xsd:date."@en,
     "Posição de um instante, expresso através de xsd:date."@pt.
 
-## pho:recordedDate
-pho:recordedDate rdf:type owl:DatatypeProperty;
-  rdfs:domain fhir:Condition;
-  rdfs:range xsd:dateTime;
-  rdfs:label "Recorded date"@en, "Data registada"@pt;
-  rdfs:comment "The recordedDate represents when this particular Condition record was created in the system, which is often a system-generated date."@en,
-    "A recordedDate representa a data em que este registo específico de Condição foi criado no sistema, sendo frequentemente uma data gerada pelo sistema."@pt;
-  rdfs:isDefinedBy fhir:.
-
 ## pho:sequence
 pho:sequence rdf:type owl:DatatypeProperty;
   rdfs:domain fhir:Dosage;
@@ -604,7 +531,7 @@ pho:patientInstruction rdf:type owl:DatatypeProperty;
   rdfs:range xsd:string;
   rdfs:comment "Instructions in terms that are understood by the patient or consumer."@en,
     "Instruções redigidas em termos compreensíveis para o utente."@pt;
-  rdfs:label "Patient instruction"@en, "Instrução para  utente"@pt.
+  rdfs:label "Patient instruction"@en, "Instrução para utente"@pt.
 
 ## pho:value
 pho:value rdf:type owl:DatatypeProperty;
@@ -831,16 +758,7 @@ fhir:ImagingStudy rdf:type owl:Class;
 
 ## fhir:Attachment
 fhir:Attachment rdf:type owl:Class;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:creation;
-    owl:allValuesFrom time:Instant;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:creation;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf fhir:DataType;
+  rdfs:subClassOf prov:Entity;
   rdfs:subClassOf [
     rdf:type owl:Restriction;
     owl:onProperty pho:url;
@@ -862,6 +780,10 @@ fhir:DiagnosticReport rdf:type owl:Class;
     rdf:type owl:Restriction;
     owl:onProperty fhir:code;
     owl:allValuesFrom pho:DiagnosticReportCode;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
@@ -879,25 +801,8 @@ fhir:DiagnosticReport rdf:type owl:Class;
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
-    owl:onProperty fhir:issued;
-    owl:allValuesFrom time:Instant;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:issued;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
     owl:onProperty fhir:resultsInterpreter;
     owl:allValuesFrom fhir:Practitioner;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:performer;
-    owl:allValuesFrom [
-      rdf:type owl:Class;
-      owl:unionOf ( fhir:Organization fhir:Practitioner );
-    ];
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
@@ -1041,6 +946,15 @@ fhir:Appointment rdf:type owl:Class;
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:allValuesFrom fhir:Location;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
     owl:onProperty pho:id;
     owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
@@ -1106,6 +1020,15 @@ fhir:Encounter rdf:type owl:Class;
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:allValuesFrom fhir:Location;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:location;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
     owl:onProperty pho:id;
     owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
@@ -1127,11 +1050,6 @@ fhir:Condition rdf:type owl:Class;
     owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
   rdfs:subClassOf prov:Entity;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty pho:recordedDate;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
     owl:onProperty fhir:onset;
@@ -1331,6 +1249,11 @@ prov:Agent rdf:type owl:Class;
 
 ## prov:Entity
 prov:Entity rdf:type owl:Class;
+rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty prov:generatedAtTime;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
   rdfs:isDefinedBy prov:;
   rdfs:label "Entity"@en, "Entidade"@pt;
   rdfs:comment "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary."@en,
@@ -1387,12 +1310,12 @@ time:Instant rdf:type owl:Class;
   rdfs:subClassOf [
     rdf:type owl:Restriction;
     owl:onProperty time:inXSDDateTimeStamp;
-    owl:cardinality "1"^^xsd:nonNegativeInteger;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
   rdfs:subClassOf [
     rdf:type owl:Restriction;
     owl:onProperty time:inXSDDate;
-    owl:cardinality "1"^^xsd:nonNegativeInteger;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
   owl:disjointWith time:Interval;
   rdfs:comment "A temporal entity with zero extent or duration."@en,
@@ -1467,24 +1390,6 @@ fhir:Location rdf:type owl:Class;
   ], [
     rdf:type owl:Restriction;
     owl:onProperty fhir:address;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
-    owl:allValuesFrom fhir:Encounter;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
-    owl:allValuesFrom fhir:Appointment;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:location;
     owl:maxCardinality "1"^^xsd:nonNegativeInteger;
   ];
   rdfs:subClassOf [
@@ -1746,165 +1651,6 @@ pho:UnitsOfTime rdf:type owl:Class;
   rdfs:label "Units of time"@en, "Unidade de tempo"@pt;
   rdfs:subClassOf fhir:CodeableConcept.
 
-## fhir:Procedure
-fhir:Procedure rdf:type owl:Class;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:encounter;
-    owl:allValuesFrom fhir:Encounter;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:encounter;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf prov:Activity;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:occurence;
-    owl:allValuesFrom time:ProperInterval;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:occurence;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:subject;
-    owl:allValuesFrom fhir:Patient;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:subject;
-    owl:cardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:code;
-    owl:allValuesFrom pho:ProcedureCode;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:code;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty pho:id;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:label "Procedure"@en, "Procedimento"@pt;
-  rdfs:comment "An action that is or was performed on or for a patient, practitioner, device, organization, or location. For example, this can be a physical intervention on a patient like an operation, or less invasive like long term services, counseling, or hypnotherapy.  This can be a quality or safety inspection for a location, organization, or device.  This can be an accreditation procedure on a practitioner for licensing."@en,
-    "Uma ação que é ou foi realizada num ou para um doente, profissional de saúde, dispositivo, organização ou local. Por exemplo, pode tratar-se de uma intervenção física num doente, como uma operação, ou de uma intervenção menos invasiva, como serviços de longa duração, aconselhamento ou hipnoterapia. Pode tratar-se de uma inspeção de qualidade ou segurança num local, organização ou dispositivo. Pode tratar-se de um procedimento de acreditação de um profissional de saúde para efeitos de licenciamento."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## pho:ProcedureCode
-pho:ProcedureCode rdf:type owl:Class;
-  rdfs:label "Procedure code"@en, "Código de procedimento"@pt;
-  rdfs:comment "The specific procedure that is performed. Use text if the exact nature of the procedure cannot be coded (e.g. \"Laparoscopic Appendectomy\")."@en, "O procedimento específico que é realizado. Utilize texto se não for possível codificar a natureza exata do procedimento (por exemplo, \"Apendicectomia laparoscópica\")."@pt;
-  rdfs:subClassOf fhir:CodeableConcept.
-
-## fhir:FamilyMemberHistory
-fhir:FamilyMemberHistory rdf:type owl:Class;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:patient;
-    owl:allValuesFrom fhir:Patient;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:patient;
-    owl:cardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf prov:Entity;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:condition;
-    owl:allValuesFrom pho:FamilyMemberCondition;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:deceased;
-    owl:allValuesFrom pho:Age;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:deceased;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:sex;
-    owl:allValuesFrom pho:Gender;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:sex;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:relationship;
-    owl:allValuesFrom pho:Relationship;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:relationship;
-    owl:cardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty pho:date;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:label "Family member history"@en, "Antecedente familiar"@pt;
-  rdfs:comment "Significant health conditions for a person related to the patient relevant in the context of care for the patient."@en,
-    "Condições de saúde significativas de uma pessoa ligada ao utente, relevantes no contexto dos cuidados prestados ao utente."@pt;
-  rdfs:isDefinedBy fhir:.
-
-## pho:FamilyMemberCondition
-pho:FamilyMemberCondition rdf:type owl:Class;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:onset;
-    owl:allValuesFrom pho:Age;
-  ], [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:onset;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:subClassOf prov:Entity;
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:outcome;
-    owl:allValuesFrom pho:ConditionOutcome;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty fhir:code;
-    owl:allValuesFrom pho:ConditionCode;
-  ];
-  rdfs:subClassOf [
-    rdf:type owl:Restriction;
-    owl:onProperty pho:contributedToDeath;
-    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
-  ];
-  rdfs:label "Family member condition"@en,
-    "Condição de antecedente familiar"@pt;
-  rdfs:comment "The significant Conditions (or condition) that the family member had."@en,
-    "As doenças graves (ou doença) de que o familiar sofria."@pt.
-
-## pho:Relationship
-pho:Relationship rdf:type owl:Class;
-  rdfs:label "Relationship"@en, "Relação"@pt;
-  rdfs:comment "The type of relationship this person has to the patient (father, mother, brother etc.)."@en, "O tipo de relação que esta pessoa tem com o utente (pai, mãe, irmão, etc.)."@pt;
-  rdfs:subClassOf fhir:CodeableConcept.
-
-## pho:Age
-pho:Age rdf:type owl:Class;
-  rdfs:label "Age"@en, "Idade"@pt;
-  rdfs:comment "A duration of time during which an organism (or a process) has existed."@en, "Um período de tempo durante o qual um organismo (ou um processo) existiu."@pt;
-  rdfs:subClassOf fhir:CodeableConcept.
-
-## pho:ConditionOutcome
-pho:ConditionOutcome rdf:type owl:Class;
-  rdfs:label "Condition outcome"@en, "Desfecho clínico da condição"@pt;
-  rdfs:comment "Indicates what happened following the condition.  If the condition resulted in death, deceased date is captured on the relation."@en, "Indica o que aconteceu na sequência da condição. Se a condição tiver resultado na morte, a data do falecimento é registada na relação."@pt;
-  rdfs:subClassOf fhir:CodeableConcept.
-
 #################################
 #    Instances
 #################################
@@ -1942,9 +1688,6 @@ pho:self rdf:type owl:NamedIndividual.
     pho:ImagingProcedure
     pho:DiagnosticReportCode
     pho:ObservationCategory
-    pho:Relationship
-    pho:Age
-    pho:ConditionOutcome
   );
 ].
 
