@@ -1,1 +1,60 @@
 # Personal Health Ontology
+
+[![DOI](https://zenodo.org/badge/DOI/YOUR-DOI.svg)](https://doi.org/10.25747/DRV1-Z877)
+
+The Personal Health Ontology (PHO) is a lightweight ontology built on Health Level Seven (HL7) Fast Healthcare Interoperability Resources (FHIR), an international standard for interoperable health data exchange. PHO supports the access, management, and retrieval of personal health information and provides a semantic foundation for its integration into LLM-based conversational systems.
+
+## Persistent identifiers
+
+| Resource | Link |
+| --- | --- |
+| Ontology IRI | <https://w3id.org/pho/> |
+| Version IRI | <https://w3id.org/pho/1.0.0> |
+| Documentation | <https://w3id.org/pho/> |
+| SHACL shapes | <https://w3id.org/pho/shapes> |
+| Query interface | <https://w3id.org/pho/query> |
+| Latest version | 1.0.0 |
+
+## Architecture
+
+![PHO architecture](docs/assets/architecture.png)
+
+## Repository structure
+
+```text
+├── docs/              # Generated ontology documentation (Widoco)
+├── ontology/          # Ontology files
+│   ├── ontology.ttl   # Latest release (v1.0.0)
+│   └── versions/      # All released versions
+├── shacl/             # SHACL shapes to validate instantiation of PHO
+├── samod/             # Artifacts of the iterative development (SAMOD)
+└── ui/                # Web interface to explore and query knowledge graphs
+```
+
+## Development and evaluation
+
+PHO was developed iteratively following the [Simplified Agile Methodology for Ontology Development (SAMOD)](https://github.com/essepuntato/samod). The [`samod/`](samod/README.md) folder contains the artefacts produced during development and the resources needed to reproduce the evaluation:
+
+* Motivating scenarios and competency questions;
+* Conceptual models and TBox modelets;
+* SHACL shapes;
+* Synthetic patient data, YARRRML mappings and ABoxes;
+* Scripts for ABox generation, SHACL validation and competency question evaluation.
+
+**See [`samod/README.md`](samod/README.md) for the requirements and instructions on reproducing the evaluation.**
+
+## Citation
+
+If you use PHO, please cite:
+
+```bibtex
+@misc{doe2026pho,
+  author    = {Dias, Mariana and Teixeira Lopes, Carla},
+  title     = {{Personal Health Ontology (PHO): A FHIR-Based Semantic Model for Personal Health Information Management}},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {INESCTEC},
+  doi       = {10.25747/DRV1-Z877},
+  url       = {https://doi.org/10.25747/DRV1-Z877}
+}
+```
