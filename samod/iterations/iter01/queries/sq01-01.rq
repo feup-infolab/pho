@@ -1,0 +1,4 @@
+SELECT ?name
+WHERE {
+    pho:self pho:humanName ?name .
+}

@@ -1,0 +1,22 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+            - [fhir:gender, pho_data:$(gender)~iri]
+            - [pho:birthDate, $(birthDate), xsd:date]

@@ -1,0 +1,6 @@
+SELECT ?diagnosticReportid ?encounterId
+WHERE { ?diagnosticReport a fhir:DiagnosticReport;
+						  fhir:subject pho:self ;
+		            	  pho:id ?diagnosticReportId ;
+                          fhir:encounter ?encounterId .
+}

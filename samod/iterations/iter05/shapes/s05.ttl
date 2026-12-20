@@ -1,0 +1,519 @@
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix pho-sh: <http://example.org/shapes#>.
+@prefix pho: <http://example.org/core/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix time: <http://www.w3.org/2006/time#>.
+
+# fhir:ImagingStudy
+pho-sh:ImagingStudyShape a sh:NodeShape;
+  sh:targetClass fhir:ImagingStudy;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An imaging study must have a subject."@en;
+    sh:message "Um estudo de imagiologia deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "An imaging study's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito de um estudo de imagiologia deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # At most one encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:maxCount 1;
+    sh:message "An imaging study may be linked to at most one encounter."@en;
+    sh:message "Um estudo de imagiologia pode estar associado, no máximo, a uma consulta."@pt;
+  ];
+  # Encounter must be a fhir:Encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:class fhir:Encounter;
+    sh:message "An observation's associated encounter must be an instance of fhir:Encounter."@en;
+    sh:message "Uma consulta associada a um estudo de imagiologia deve ser uma instância de fhir:Encounter."@pt;
+  ];
+  # At most one referrer
+  sh:property [
+    sh:path fhir:referrer;
+    sh:maxCount 1;
+    sh:message "An imaging study may be linked to at most one referrer."@en;
+    sh:message "Um estudo de imagiologia pode estar associado, no máximo, a um profissional referenciador."@pt;
+  ];
+  # Referrer must be a fhir:Practitioner
+  sh:property [
+    sh:path fhir:referrer;
+    sh:class fhir:Practitioner;
+    sh:message "An imaging study's referrer must be an instance of fhir:Practitioner."@en;
+    sh:message "O profissional referenciador de um estudo de imagiologia deve ser uma instância de fhir:Practitioner."@pt;
+  ];
+  # At most one start
+  sh:property [
+    sh:path fhir:started;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An imaging study may have at most one start."@en;
+    sh:message "Um estudo de imagiologia pode ter, no máximo, um início."@pt;
+  ];
+  # Start must be a time:Instant
+  sh:property [
+    sh:path fhir:started;
+    sh:class time:Instant;
+    sh:message "An imaging study's start must be an instance of time:Instant."@en;
+    sh:message "O início de um estudo de imagiologia deve ser uma instância de time:Instant."@pt;
+  ];
+  # Procedure code must be a pho:ImagingProcedure
+  sh:property [
+    sh:path fhir:procedure;
+    sh:class pho:ImagingProcedure;
+    sh:message "An imaging study's procedure code must be an instance of pho:ImagingProcedure."@en;
+    sh:message "O código de um procedimento de um estudo de imagiologia deve ser uma instância de pho:ImagingProcedure."@pt;
+  ];
+  # Modality must be a pho:Modality
+  sh:property [
+    sh:path fhir:modality;
+    sh:class pho:Modality;
+    sh:message "An imaging study's modality must be an instance of pho:Modality."@en;
+    sh:message "A modalidade de um estudo de imagiologia deve ser uma instância de pho:Modality."@pt;
+  ];
+  # At most one description
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An imaging study may have at most one description."@en;
+    sh:message "Um estudo de imagiologia só pode ter, no máximo, uma descrição."@pt;
+  ];
+  # Description must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An imaging study's description must be of datatype xsd:string."@en;
+    sh:message "A descrição de um estudo de imagiologia deve ser do tipo de dados xsd:string."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An imaging study may have at most one identifier."@en;
+    sh:message "Um estudo de imagiologia só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An imaging study's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um estudo de imagiologia deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# fhir:Observation
+pho-sh:ObservationShape a sh:NodeShape;
+  sh:targetClass fhir:Observation;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An observation must have a subject."@en;
+    sh:message "Uma observação deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "An observation's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito de uma observação deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # At most one encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:maxCount 1;
+    sh:message "An observation may be linked to at most one encounter."@en;
+    sh:message "Uma observação pode estar associada, no máximo, a uma consulta."@pt;
+  ];
+  # Encounter must be a fhir:Encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:class fhir:Encounter;
+    sh:message "An observation's associated encounter must be an instance of fhir:Encounter."@en;
+    sh:message "Uma consulta associada a uma observação deve ser uma instância de fhir:Encounter."@pt;
+  ];
+  # Category must be a pho:ObservationCategory
+  sh:property [
+    sh:path fhir:category;
+    sh:class pho:ObservationCategory;
+    sh:message "The category of an observation must be an instance of pho:ObservationCategory."@en;
+    sh:message "A categoria de uma observação deve ser uma instância de pho:ObservationCategory."@pt;
+  ];
+  # Reference range must be a fhir:Range
+  sh:property [
+    sh:path fhir:referenceRange;
+    sh:class fhir:Range;
+    sh:message "The reference range of an observation must be an instance of fhir:Range."@en;
+    sh:message "O intervalo de valores de referência de uma observação deve ser uma instância de fhir:Range."@pt;
+  ];
+  # At most one value
+  sh:property [
+    sh:path fhir:value;
+    sh:maxCount 1;
+    sh:message "An observation may have at most one value."@en;
+    sh:message "Uma observação só pode ter, no máximo, um valor."@pt;
+  ];
+  # Value must be a fhir:Quantity
+  sh:property [
+    sh:path fhir:value;
+    sh:class fhir:Quantity;
+    sh:message "An observation's value must be an instance of fhir:Quantity."@en;
+    sh:message "O valor de uma observação deve ser uma instância de fhir:Quantity."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An observation may have at most one identifier."@en;
+    sh:message "Uma observação só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An observation's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma observação deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# fhir:DiagnosticReport
+pho-sh:DiagnosticReportShape a sh:NodeShape;
+  sh:targetClass fhir:DiagnosticReport;
+  # Exactly one code
+  sh:property [
+    sh:path fhir:code;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:message "A diagnostic report may have at most one code."@en;
+    sh:message "Um relatório de diagnóstico pode ter, no máximo, um código."@pt;
+  ];
+  # Code must be a pho:DiagnosticReportCode
+  sh:property [
+    sh:path fhir:code;
+    sh:class pho:DiagnosticReportCode;
+    sh:message "The code of a diagnostic report must be an instance of pho:DiagnosticReportCode."@en;
+    sh:message "O código de um relatório de diagnóstico deve ser uma instância de pho:DiagnosticReportCode."@pt;
+  ];
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A diagnostic report must have a subject."@en;
+    sh:message "Um relatório de diagnóstico deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "A diagnostic report's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito de um relatório de diagnóstico deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # Result must be a fhir:Observation
+  sh:property [
+    sh:path fhir:result;
+    sh:class fhir:Observation;
+    sh:message "A diagnostic report's result must be an instance of fhir:Observation."@en;
+    sh:message "O resultado de um relatório de diagnóstico deve ser uma instância de fhir:Observation."@pt;
+  ];
+  # Results interpreter must be a fhir:Practitioner
+  sh:property [
+    sh:path fhir:resultsInterpreter;
+    sh:class fhir:Practitioner;
+    sh:message "A diagnostic report's results interpreter must be an instance of fhir:Practitioner."@en;
+    sh:message "Um interpretador de resultados de um relatório de diagnóstico deve ser uma instância de fhir:Practitioner."@pt;
+  ];
+  # Performer must be either a fhir:Organization or fhir:Practitioner
+  sh:property [
+    sh:path fhir:performer;
+    sh:or ( [ sh:class fhir:Organization ] [ sh:class fhir:Practitioner ] );
+    sh:message "A diagnostic report's results interpreter must be an instance of fhir:Practitioner."@en;
+    sh:message "Um interpretador de resultados de um relatório de diagnóstico deve ser uma instância de fhir:Practitioner."@pt;
+  ];
+  # Presented form must be a fhir:Attachment
+  sh:property [
+    sh:path fhir:presentedForm;
+    sh:class fhir:Attachment;
+    sh:message "A diagnostic report's presented form must be an instance of fhir:Attachment."@en;
+    sh:message "O formato apresentado de um relatório de diagnóstico deve ser uma instância de fhir:Attachment."@pt;
+  ];
+  # Study must be a fhir:ImagingStudy
+  sh:property [
+    sh:path fhir:study;
+    sh:class fhir:ImagingStudy;
+    sh:message "A diagnostic report's study must be an instance of fhir:ImagingStudy."@en;
+    sh:message "O estudo de um relatório de diagnóstico deve ser uma instância de fhir:ImagingStudy."@pt;
+  ];
+  # At most one encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:maxCount 1;
+    sh:message "A diagnostic report may be linked to at most one encounter."@en;
+    sh:message "Um relatório de diagnóstico pode estar associado, no máximo, a uma consulta."@pt;
+  ];
+  # Encounter must be a fhir:Encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:class fhir:Encounter;
+    sh:message "A diagnostic report's associated encounter must be an instance of fhir:Encounter."@en;
+    sh:message "Uma consulta associada a uma relatório de diagnóstico deve ser uma instância de fhir:Encounter."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A diagnostic report may have at most one identifier."@en;
+    sh:message "Um relatório de diagnóstico só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A diagnostic report's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um relatório de diagnóstico deve ser do tipo de dados xsd:string."@pt;
+  ];
+  # At most one conclusion
+  sh:property [
+    sh:path pho:conclusion;
+    sh:maxCount 1;
+    sh:message "A diagnostic report may have at most one conclusion."@en;
+    sh:message "Um relatório de diagnóstico só pode ter, no máximo, uma conclusão."@pt;
+  ];
+  # Conclusion must be an xsd:string
+  sh:property [
+    sh:path pho:conclusion;
+    sh:datatype xsd:string;
+    sh:message "A diagnostic report's conclusion must be of datatype xsd:string."@en;
+    sh:message "A conclusão de um relatório de diagnóstico deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# fhir:Attachment 
+pho-sh:AttachmentShape a sh:NodeShape;
+  sh:targetClass fhir:Attachment;
+  # At most one URL
+  sh:property [
+    sh:path pho:url;
+    sh:maxCount 1;
+    sh:message "An attachment may have at most one URL."@en;
+    sh:message "Um anexo pode ter, no máximo, um URL."@pt;
+  ];
+  # URL must be a xsd:string
+  sh:property [
+    sh:path pho:url;
+    sh:datatype xsd:string;
+    sh:message "The URL of an attachment must be of datatype xsd:string."@en;
+    sh:message "O URL de um anexo deve ser do tipo de dados xsd:string."@pt;
+  ];
+  # At most one title
+  sh:property [
+    sh:path pho:title;
+    sh:maxCount 1;
+    sh:message "An attachment may have at most one title."@en;
+    sh:message "Um anexo pode ter, no máximo, um título."@pt;
+  ];
+  # Title must be a xsd:string
+  sh:property [
+    sh:path pho:url;
+    sh:datatype xsd:string;
+    sh:message "The title of an attachment must be of datatype xsd:string."@en;
+    sh:message "O título de um anexo deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# prov:Entity 
+pho-sh:EntityShape a sh:NodeShape;
+  sh:targetClass prov:Entity;
+  # At most one generation
+  sh:property [
+    sh:path prov:generatedAtTime;
+    sh:maxCount 1;
+    sh:message "An entity may have at most one recorded generation datetime."@en;
+    sh:message "Uma entidade pode ter, no máximo, uma data de geração registada."@pt;
+  ];
+  # Generated datetime must be xsd:dateTime
+  sh:property [
+    sh:path prov:generatedAtTime;
+    sh:datatype xsd:dateTime;
+    sh:message "The recorded generation datetime of an entity must be of datatype xsd:dateTime."@en;
+    sh:message "A date e hora da criação registada de uma entidade deve ser do tipo de dados xsd:dateTime."@pt;
+  ].
+
+# Shape for fhir:Quantity
+pho-sh:QuantityShape a sh:NodeShape;
+  sh:targetClass fhir:Quantity;
+  # At most one value
+  sh:property [
+    sh:path pho:value;
+    sh:maxCount 1;
+    sh:message "A quantity may have at most one value."@en;
+    sh:message "Uma quantidade pode ter, no máximo, um valor."@pt;
+  ];
+  # Value must be a xsd:decimal
+  sh:property [
+    sh:path pho:value;
+    sh:datatype xsd:decimal;
+    sh:message "The value of a quantity must be of datatype xsd:decimal."@en;
+    sh:message "O valor de uma quantidade deve ser do tipo de dados xsd:decimal."@pt;
+  ];
+  # At most one unit
+  sh:property [
+    sh:path pho:unit;
+    sh:maxCount 1;
+    sh:message "A quantity may have at most one unit."@en;
+    sh:message "Uma quantidade pode ter, no máximo, uma unidade."@pt;
+  ];
+  # Unit must be an xsd:string
+  sh:property [
+    sh:path pho:unit;
+    sh:datatype xsd:string;
+    sh:message "The unit of a quantity must be of datatype xsd:string."@en;
+    sh:message "A unidade de uma quantidade deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for time:Instant
+pho-sh:InstantShape a sh:NodeShape;
+  sh:targetClass time:Instant;
+  # Exactly one date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An instant must have a date."@en;
+    sh:message "Um instante deve ter uma data"@pt;
+  ];
+  # Date must be an xsd:date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:datatype xsd:date;
+    sh:message "An instant's date must be of datetype xsd:date."@en;
+    sh:message "A data de um instante deve ser do tipo de dados xsd:date."@pt;
+  ].
+
+# Shape for fhir:Person
+pho-sh:PersonShape a sh:NodeShape;
+  sh:targetClass fhir:Person;
+  # Exactly one human name
+  sh:property [
+    sh:path pho:humanName;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A person must have a name."@en;
+    sh:message "Uma pessoa deve ter um nome."@pt;
+  ];
+  # Human name must be an xsd:string
+  sh:property [
+    sh:path pho:humanName;
+    sh:datatype xsd:string;
+    sh:message "A person's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma pessoa deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Patient
+pho-sh:PatientShape a sh:NodeShape;
+  sh:targetClass fhir:Patient;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A patient may have at most one identifier."@en;
+    sh:message "Um utente só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A patient's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um utente deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Practitioner
+pho-sh:PractitionerShape a sh:NodeShape;
+  sh:targetClass fhir:Practitioner;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A practitioner may have at most one identifier."@en;
+    sh:message "Um profissional só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A practitioner's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um profissional deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Organization
+pho-sh:OrganizationShape a sh:NodeShape;
+  sh:targetClass fhir:Organization;
+  # At most one name
+  sh:property [
+    sh:path pho:name;
+    sh:maxCount 1;
+    sh:message "An organization may have at most one name."@en;
+    sh:message "Uma organização só pode ter, no máximo, um nome."@pt;
+  ];
+  # Name must be an xsd:string
+  sh:property [
+    sh:path pho:name;
+    sh:datatype xsd:string;
+    sh:message "An organization's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma organização deve ser do tipo de dados xsd:string."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An organization may have at most one identifier."@en;
+    sh:message "Uma organização só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An organization's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma organização deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Encounter
+pho-sh:EncounterShape a sh:NodeShape;
+  sh:targetClass fhir:Encounter;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An encounter must have a subject."@en;
+    sh:message "Uma consulta deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "An encounter's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito numa consulta deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An encounter can have at most one identifier."@en;
+    sh:message "Uma consulta pode ter no máximo um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An encounter's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma consulta deve ser do tipo de dados xsd:string."@pt;
+  ].
+

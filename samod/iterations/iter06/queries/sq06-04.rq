@@ -1,0 +1,7 @@
+SELECT ?procedureId ?encounterId
+WHERE { ?procedure a fhir:Procedure;
+					 fhir:subject pho:self ;
+		             pho:id ?procedureId ;
+                     fhir:encounter ?encounter .
+        ?encounter pho:id ?encounterId .
+}

@@ -1,0 +1,6 @@
+SELECT ?id ?serviceCategory
+WHERE { ?appointment a fhir:Appointment;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:serviceCategory ?serviceCategory .
+}

@@ -1,0 +1,71 @@
+@prefix pho-sh: <http://example.org/shapes#>.
+@prefix pho: <http://example.org/core/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix fhir: <http://hl7.org/fhir/>.
+
+# Shape for fhir:Patient
+pho-sh:PatientShape a sh:NodeShape;
+  sh:targetClass fhir:Patient;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A patient may have at most one identifier."@en;
+    sh:message "Um utente só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A patient's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um utente deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Person
+pho-sh:PersonShape a sh:NodeShape;
+  sh:targetClass fhir:Person;
+  # Exactly one human name
+  sh:property [
+    sh:path pho:humanName;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A person must have a name."@en;
+    sh:message "Uma pessoa deve ter um nome."@pt;
+  ];
+  # Human name must be an xsd:string
+  sh:property [
+    sh:path pho:humanName;
+    sh:datatype xsd:string;
+    sh:message "A person's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma pessoa deve ser do tipo de dados xsd:string."@pt;
+  ];
+  # At most one gender
+  sh:property [
+    sh:path fhir:gender;
+    sh:maxCount 1;
+    sh:message "A person may have registered at most one gender."@en;
+    sh:message "Uma pessoa só pode ter registado, no máximo, um sexo administrativo."@pt;
+  ];
+  # Gender must be a pho:Gender
+  sh:property [
+    sh:path fhir:gender;
+    sh:class pho:Gender;
+    sh:message "A person's gender must be an instance of pho:Gender."@en;
+    sh:message "O sexo administrativo de uma pessoa deve ser uma instância de pho:Gender."@pt;
+  ];
+  # At most one birth date
+  sh:property [
+    sh:path pho:birthDate;
+    sh:maxCount 1;
+    sh:message "A person may have at most one birth date."@en;
+    sh:message "Uma pessoa só pode ter, no máximo, uma data de nascimento."@pt;
+  ];
+  # Birth date must be an xsd:date
+  sh:property [
+    sh:path pho:birthDate;
+    sh:datatype xsd:date;
+    sh:message "A person's birth date must be of datatype xsd:date."@en;
+    sh:message "A data de nascimento de uma pessoa deve ser do tipo de dados xsd:date."@pt;
+  ].
+

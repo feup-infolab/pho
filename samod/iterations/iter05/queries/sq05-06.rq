@@ -1,0 +1,6 @@
+SELECT ?id ?conclusion
+WHERE { ?diagnosticReport a fhir:DiagnosticReport;
+						    fhir:subject pho:self ;
+		            	    pho:id ?id ;
+                            pho:conclusion ?conclusion .
+}

@@ -1,0 +1,6 @@
+SELECT ?id ?status
+WHERE { ?condition a fhir:Condition;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:clinicalStatus ?status .
+}

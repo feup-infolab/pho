@@ -1,0 +1,7 @@
+SELECT ?conditionId ?encounterId
+WHERE { ?condition a fhir:Condition;
+					 fhir:subject pho:self ;
+		             pho:id ?conditionId ;
+					 fhir:encounter ?encounter .
+		?encounter pho:id ?encounterId .
+}

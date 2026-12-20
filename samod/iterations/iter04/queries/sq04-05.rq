@@ -1,0 +1,11 @@
+SELECT ?id ?value ?unit
+WHERE { ?prescription a fhir:MedicationPrescription;
+					 fhir:subject pho:self ;
+                     pho:id ?id ;
+		             fhir:dosageInstruction ?dosage .
+        ?dosage fhir:doseAndRate ?simpleQuantity .
+        ?simpleQuantity pho:value ?value.
+        OPTIONAL {
+            ?simpleQuantity pho:unit ?unit.
+        }
+}

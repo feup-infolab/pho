@@ -1,0 +1,99 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    snomed: "http://snomed.info/sct/"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [a, fhir:Patient]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+
+    familyMemberHistoryMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource"]
+        s: pho_data:familyMemberHistory_$(id)
+        po:
+            - [a, fhir:FamilyMemberHistory]
+            - [pho:id, $(id), xsd:string]
+            - [prov:generatedAtTime, $(date), xsd:dateTime]
+            - [fhir:relationship, pho_data:$(relationship.coding.code)~iri]
+            - [fhir:sex, pho_data:$(sex.coding.code)]
+            - [fhir:deceased, pho_data:deceasedAge_$(id)~iri]
+            - [fhir:patient, pho:self~iri]
+            - [fhir:condition, pho_data:condition_$(id)~iri]
+
+    relationshipMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource"]
+        s: pho_data:$(relationship.coding.code)
+        po:
+            - [a, pho:Relationship]
+            - [rdfs:label, $(relationship.coding.display), xsd:string]
+
+    sexMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource"]
+        s: pho_data:$(sex.coding.code)
+        po:
+            - [a, pho:Gender]
+            - [rdfs:label, $(sex.coding.display), xsd:string]
+
+    # FIXME: Nested arrays in condition (code, outcome and contributedToDeath) are not working
+    # TODO: Refactor to flatten JSON into Pandas DataFrames
+    familyMemberConditionMapping:
+      sources:
+          - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource.condition[0]"]
+      s: pho_data:condition_$(id)
+      po:
+          - [a, pho:FamilyMemberCondition]
+          - [fhir:code, snomed:$(code.coding.code)~iri]
+          - [fhir:outcome, snomed:$(outcome.coding.code)~iri]
+          - [fhir:onset, pho_data:onsetAge_$(id)~iri]
+          - [pho:contributedToDeath, $(contributedToDeath), xsd:boolean]
+
+    familyConditionCodeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource.condition[0]"]
+        s: snomed:$(code.coding.code)
+        po:
+            - [a, pho:ConditionCode]
+            - [rdfs:label, $(code.coding.display), xsd:string]
+
+    familyConditionOutcomeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource.condition[0]"]
+        s: snomed:$(outcome.coding.code)
+        po:
+            - [a, pho:ConditionOutcome]
+            - [rdfs:label, $(outcome.coding.display), xsd:string]
+
+    deceasedAgeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource"]
+        s: pho_data:deceasedAge_$(id)
+        po:
+            - [a, fhir:Age]
+            - [pho:value, $(deceasedAge.vale), xsd:positiveInteger]
+            - [pho:unit, $(deceasedAge.unit), xsd:string]
+
+    onsetAgeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource.condition[0]"]
+        s: pho_data:onsetAge_$(id)
+        po:
+            - [a, fhir:Age]
+            - [pho:value, $(onsetAge.value), xsd:positiveInteger]
+            - [pho:unit, $(onsetAge.unit), xsd:string]

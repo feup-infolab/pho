@@ -1,0 +1,51 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:condition_dcaaca7d-ebef-039b-a662-ae249d90cb6a a fhir:Condition ;
+    pho:id "dcaaca7d-ebef-039b-a662-ae249d90cb6a" ;
+    pho:recordedDate "2025-08-27T11:08:43+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/55822004> ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:onset pho_data:instant_2025-08-27T11%3A08%3A43%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:condition_dcaaca7d-ebef-039b-d0ce-f80b1922557f a fhir:Condition ;
+    pho:id "dcaaca7d-ebef-039b-d0ce-f80b1922557f" ;
+    pho:recordedDate "2025-08-27T11:42:26+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/741062008> ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:onset pho_data:instant_2025-08-27T11%3A42%3A26%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:instant_2025-08-27T11%3A08%3A43%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-27"^^xsd:date .
+
+pho_data:instant_2025-08-27T11%3A42%3A26%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-27"^^xsd:date .
+
+<http://snomed.info/sct/55822004> a pho:ConditionCode ;
+    rdfs:label "Hyperlipidemia (disorder)" .
+
+<http://snomed.info/sct/741062008> a pho:ConditionCode ;
+    rdfs:label "Not in labor force (finding)" .
+
+pho_data:active a pho:ClinicalStatus .
+
+pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-9330-cf3bb3b92d85" ;
+    fhir:subject pho:self .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Bárbara Branca Fernandes" ;
+    pho:id "dcaaca7d-ebef-039b-b092-75e8dbf4f849" .
+

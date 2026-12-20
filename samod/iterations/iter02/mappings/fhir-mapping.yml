@@ -1,0 +1,260 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    w5: "http://hl7.org/fhir/w5#"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    snomed: "http://snomed.info/sct/"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [a, fhir:Patient]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+
+    practitionerMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Practitioner\")].resource"]
+        s: pho_data:practitioner_$(id)
+        po:
+            - [a, fhir:Practitioner]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.text), xsd:string]
+
+    locationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Location\")].resource"]
+        s: pho_data:location_$(id)
+        po:
+            - [a, fhir:Location]
+            - [pho:locationName, $(name), xsd:string]
+            - [fhir:form, pho_data:$(physicalType.coding.code)~iri]
+            - [fhir:partOf, pho_data:location_$(partOf.reference)~iri]
+
+    formLocationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Location\")].resource"]
+        s: pho_data:$(physicalType.coding.code)
+        po:
+            - [a, pho:LocationType]
+            - [rdfs:label, $(physicalType.coding.display), xsd:string]
+
+    partOfLocationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Location\")].resource"]
+        s: pho_data:location_$(partOf.reference)
+        po:
+            - [a, fhir:Location]
+
+    appointmentAssociationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource.participant.[?(@.actor.type==\"Practitioner\")]"]
+        s: pho_data:association_$(id)
+        po:
+            - [a, prov:Association]
+            - [prov:agent, pho_data:practitioner_$(actor.reference)~iri]
+            - [prov:hadRole, pho_data:$(type.coding.code)~iri]
+
+    appointmentMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:appointment_$(id)
+        po:
+            - [a, fhir:Appointment]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:appointmentType, pho_data:$(appointmentType.coding.code)~iri]
+            - [fhir:subject, pho:self~iri]
+            - [fhir:start, pho_data:appointment_start_$(id)~iri]
+            - [fhir:end, pho_data:appointment_end_$(id)~iri]
+            - [w5:class, pho_data:$(class.code)~iri]
+            - [fhir:serviceProvider, pho_data:organization_$(serviceProvider.reference)~iri]
+            - [fhir:serviceCategory, pho_data:service_category_$(serviceCategory.coding.code)~iri]
+            - [fhir:serviceType, pho_data:service_type_$(serviceType.coding.code)~iri]
+            - [fhir:specialty, snomed:$(specialty.coding.code)~iri]
+
+    appointmentTypeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:$(appointmentType.coding.code)
+        po:
+            - [a, pho:AppointmentType]
+            - [rdfs:label, $(appointmentType.coding.display), xsd:string]
+
+    appointmentClassMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:$(class.code)
+        po:
+            - [a, pho:Class]
+            - [rdfs:label, $(class.display), xsd:string]
+
+    appointmentServiceCategoryMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:service_category_$(serviceCategory.coding.code)
+        po:
+            - [a, pho:ServiceCategory]
+            - [rdfs:label, $(serviceCategory.coding.display), xsd:string]
+
+    appointmentServiceTypeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:service_type_$(serviceType.coding.code)
+        po:
+            - [a, pho:ServiceType]
+            - [rdfs:label, $(serviceType.coding.display), xsd:string]
+
+    appointmentSpecialtyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: snomed:$(specialty.coding.code)
+        po:
+            - [a, pho:Specialty]
+            - [rdfs:label, $(specialty.coding.display), xsd:string]
+
+    appointmentLocationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource.participant.[?(@.actor.type==\"Location\")]"]
+        s: pho_data:appointment_$(actor.extension.valueString)
+        po:
+            - [fhir:location, pho_data:location_$(actor.reference)~iri]
+
+    appointmentAssociationLinkMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource.participant.[?(@.actor.type==\"Practitioner\")]"]
+        s: pho_data:appointment_$(actor.extension.valueString)
+        po:
+            - [prov:qualifiedAssociation, pho_data:association_$(id)~iri]
+
+    appointmentPractitionerRoleMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource.participant.[?(@.actor.type==\"Practitioner\")]"]
+        s: pho_data:$(type.coding.code)
+        po:
+            - [a, prov:Role]
+            - [rdfs:label, $(type.coding.display), xsd:string]
+
+    appointmentStartMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:appointment_start_$(id)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDateTimeStamp, $(start), xsd:dateTimeStamp]
+
+    appointmentEndMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:appointment_end_$(id)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDateTimeStamp, $(end), xsd:dateTimeStamp]
+    
+    appointmentServiceProviderMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:organization_$(serviceProvider.reference)
+        po:
+            - [a, fhir:Organization]
+            - [pho:name, $(serviceProvider.display), xsd:string]
+
+    encounterMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:encounter_$(id)
+        po:
+            - [a, fhir:Encounter]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self~iri]
+            - [fhir:appointment, pho_data:appointment_$(appointment.reference)~iri]
+            - [w5:class, pho_data:$(class.code)~iri]
+            - [fhir:serviceProvider, pho_data:organization_$(serviceProvider.reference)~iri]
+            - [fhir:actualPeriod, pho_data:encounter_period_$(id)~iri]
+            - [fhir:serviceType, pho_data:service_type_$(serviceType.coding.code)~iri]
+            - [fhir:specialty, snomed:$(specialty.coding.code)~iri]
+            - [fhir:location, pho_data:location_$(location.reference)~iri]
+            - [prov:qualifiedAssociation, pho_data:association_$(id)~iri]
+
+    encounterPeriodMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:encounter_period_$(id)
+        po:
+            - [a, time:ProperInterval]
+            - [time:hasBeginning, pho_data:encounter_start_$(id)~iri]
+            - [time:hasEnd, pho_data:encounter_end_$(id)~iri]
+
+    encounterStartMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:encounter_start_$(id)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDateTimeStamp, $(period.start), xsd:dateTimeStamp]
+
+    encounterEndMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:encounter_end_$(id)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDateTimeStamp, $(period.end), xsd:dateTimeStamp]
+
+    encounterServiceProviderMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:organization_$(serviceProvider.reference)
+        po:
+            - [a, fhir:Organization]
+            - [pho:name, $(serviceProvider.display), xsd:string]
+
+    encounterPractitionerMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:association_$(id)
+        po:
+            - [a, prov:Association]
+            - [prov:agent, pho_data:practitioner_$(participant.individual.reference)~iri]
+            - [prov:hadRole, pho_data:$(participant.type.coding.code)~iri]
+
+    encounterPractitionerRoleMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:$(participant.type.coding.code)
+        po:
+            - [a, prov:Role]
+            - [rdfs:label, $(participant.type.coding.display), xsd:string]
+
+    encounterClassMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:$(class.code)
+        po:
+            - [a, pho:Class]
+            - [rdfs:label, $(class.display), xsd:string]
+
+    encounterServiceTypeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:service_type_$(serviceType.coding.code)
+        po:
+            - [a, pho:ServiceType]
+            - [rdfs:label, $(serviceType.coding.display), xsd:string]
+
+    encounterSpecialtyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: snomed:$(specialty.coding.code)
+        po:
+            - [a, pho:Specialty]
+            - [rdfs:label, $(specialty.coding.display), xsd:string]

@@ -1,0 +1,161 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    snomed: "http://snomed.info/sct/"
+    loinc: "http://loinc.org/"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [a, fhir:Patient]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+
+    # TODO: add fhir:referenceRange
+    observationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Observation\")].resource"]
+        s: pho_data:observation_$(id)
+        po:
+            - [a, fhir:Observation]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self~iri]
+            - [fhir:encounter, pho_data:encounter_$(encounter.reference)~iri]
+            - [fhir:category, pho_data:$(category.coding.code)~iri]
+            - [fhir:code, loinc:$(code.coding.code)~iri]
+            - [fhir:value, pho_data:quantity_$(id)]
+
+    observationCodeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Observation\")].resource"]
+        s: loinc:$(code.coding.code)
+        po:
+            - [a, pho:ObservationCode]
+            - [rdfs:label, $(code.coding.display), xsd:string]
+
+    observationCategoryMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Observation\")].resource"]
+        s: pho_data:$(category.coding.code)
+        po:
+            - [a, pho:ObservationCategory]
+            - [rdfs:label, $(category.coding.display), xsd:string]
+
+    # TODO: add fhir:referrer
+    imagingStudyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"ImagingStudy\")].resource"]
+        s: pho_data:imagingStudy_$(id)
+        po:
+            - [a, fhir:ImagingStudy]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self~iri]
+            - [fhir:encounter, pho_data:encounter_$(encounter.reference)~iri]
+            - [fhir:started, pho_data:instant_$(started)~iri]
+            - [fhir:procedure, snomed:$(procedureCode.coding.code)~iri]
+            - [fhir:modality, pho_data:$(modality.coding.code)~iri]
+            - [pho:description, $(description), xsd:string]
+
+    procedureImagingStudy:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"ImagingStudy\")].resource"]
+        s: snomed:$(procedureCode.coding.code)
+        po:
+            - [a, pho:ImagingProcedure]
+            - [rdfs:label, $(procedureCode.coding.display), xsd:string]
+
+    modalityImagingStudy:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"ImagingStudy\")].resource"]
+        s: pho_data:$(modality.coding.code)
+        po:
+            - [a, pho:Modality]
+            - [rdfs:label, $(modality.coding.display), xsd:string]
+
+    attachmentMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"DiagnosticReport\")].resource"]
+        s: pho_data:attachment_$(presentedForm.url)
+        po:
+            - [a, fhir:Attachment]
+            - [pho:title, $(presentedForm.title), xsd:string]
+            - [pho:url, $(presentedForm.url), xsd:string]
+
+    # TODO: add fhir:resultsInterpreter and fhir:performer
+    diagnosticReportMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"DiagnosticReport\")].resource"]
+        s: pho_data:diagnosticReport_$(id)
+        po:
+            - [a, fhir:DiagnosticReport]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self~iri]
+            - [fhir:encounter, pho_data:encounter_$(encounter.reference)~iri]
+            - [fhir:code, loinc:$(code.coding.code)~iri]
+            - [fhir:result, pho_data:observation_$(result.reference)~iri]
+            - [fhir:study, pho_data:imagingStudy_$(imagingStudy.reference)~iri]
+            - [pho:conclusion, $(conclusion), xsd:string]
+            - [fhir:presentedForm, pho_data:attachment_$(presentedForm.url)]
+
+    diagnosticReportCodeImagingStudy:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"DiagnosticReport\")].resource"]
+        s: loinc:$(code.coding.code)
+        po:
+            - [a, pho:DiagnosticReportCode]
+            - [rdfs:label, $(code.coding.display), xsd:string]
+
+    quantityObservationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Observation\")].resource"]
+        s: pho_data:quantity_$(id)
+        po:
+            - [a, fhir:Quantity]
+            - [pho:value, $(valueQuantity.value), xsd:decimal]
+            - [pho:unit, $(valueQuantity.unit), xsd:string]
+
+    instantImagingStudyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"ImagingStudy\")].resource"]
+        s: pho_data:instant_$(started)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDate, $(started), xsd:date]
+
+    encounterImagingStudyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"ImagingStudy\")].resource"]
+        s: pho_data:encounter_$(encounter.reference)
+        po:
+            - [a, fhir:Encounter]
+            - [fhir:subject, pho:self~iri]
+            - [pho:id, $(encounter.reference), xsd:string]
+
+    encounterDiagnosticReportMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"DiagnosticReport\")].resource"]
+        s: pho_data:encounter_$(encounter.reference)
+        po:
+            - [a, fhir:Encounter]
+            - [fhir:subject, pho:self~iri]
+            - [pho:id, $(encounter.reference), xsd:string]
+
+    encounterObservationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Observation\")].resource"]
+        s: pho_data:encounter_$(encounter.reference)
+        po:
+            - [a, fhir:Encounter]
+            - [fhir:subject, pho:self~iri]
+            - [pho:id, $(encounter.reference), xsd:string]

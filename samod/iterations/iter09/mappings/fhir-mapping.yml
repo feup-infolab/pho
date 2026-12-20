@@ -1,0 +1,143 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [a, fhir:Patient]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+
+    allergyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"AllergyIntolerance\")].resource"]
+        s: pho_data:allergy_$(id)
+        po:
+            - [a, fhir:AllergyIntolerance]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+            - [prov:generatedAtTime, $(recordedDate), xsd:dateTime]
+
+    conditionMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Condition\")].resource"]
+        s: pho_data:condition_$(id)
+        po:
+            - [a, fhir:Condition]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+            - [prov:generatedAtTime, $(recordedDate), xsd:dateTime]
+
+    familyMemberHistoryMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource"]
+        s: pho_data:familyMemberHistory_$(id)
+        po:
+            - [a, fhir:FamilyMemberHistory]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:patient, pho:self]
+
+    familyMemberConditionMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"FamilyMemberHistory\")].resource"]
+        s: pho_data:familyMemberCondition_$(id)
+        po:
+            - [a, pho:FamilyMemberCondition]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:patient, pho:self]
+
+    medicationPrescriptionMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:medicationPrescription_$(id)
+        po:
+            - [a, pho:MedicationPrescription]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+            - [prov:generatedAtTime, $(authoredOn), xsd:dateTime]
+
+    attachmentMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"DiagnosticReport\")].resource"]
+        s: pho_data:attachment_$(id)
+        po:
+            - [a, pho:Attachment]
+            - [fhir:subject, pho:self]
+            - [prov:generatedAtTime, $(presentedForm.creation), xsd:dateTime]
+
+    diagnosticReportMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"DiagnosticReport\")].resource"]
+        s: pho_data:diagnosticReport_$(id)
+        po:
+            - [a, fhir:DiagnosticReport]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+            - [prov:generatedAtTime, $(issued), xsd:dateTime]
+
+    observationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Observation\")].resource"]
+        s: pho_data:observation_$(id)
+        po:
+            - [a, fhir:Observation]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+            - [prov:generatedAtTime, $(issued), xsd:dateTime]
+
+    appointmentMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Appointment\")].resource"]
+        s: pho_data:appointment_$(id)
+        po:
+            - [a, fhir:Appointment]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+
+    encounterMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Encounter\")].resource"]
+        s: pho_data:encounter_$(id)
+        po:
+            - [a, fhir:Encounter]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+
+    imagingStudyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"ImagingStudy\")].resource"]
+        s: pho_data:imagingStudy_$(id)
+        po:
+            - [a, fhir:ImagingStudy]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+
+    medicationAdministrationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationAdministration\")].resource"]
+        s: pho_data:medicationAdministration_$(id)
+        po:
+            - [a, fhir:MedicationAdministration]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]
+
+    procedureMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Procedure\")].resource"]
+        s: pho_data:procedure_$(id)
+        po:
+            - [a, fhir:Procedure]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:subject, pho:self]

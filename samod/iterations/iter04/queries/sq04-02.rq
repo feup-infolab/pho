@@ -1,0 +1,7 @@
+SELECT ?id ?practitionerName
+WHERE { ?prescription a fhir:MedicationPrescription;
+					 fhir:subject pho:self ;
+                     pho:id ?id ;
+		             fhir:requester ?practitioner .
+        ?practitioner pho:humanName ?practitionerName .
+}

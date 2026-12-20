@@ -1,0 +1,7 @@
+SELECT ?prescriptionId ?encounterId
+WHERE { ?prescription a fhir:MedicationPrescription;
+					 fhir:subject pho:self ;
+                     pho:id ?prescriptionId ;
+		             fhir:encounter ?encounter .
+        ?encounter pho:id ?encounterId .
+}

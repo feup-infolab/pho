@@ -1,0 +1,6 @@
+SELECT ?id ?procedure
+WHERE { ?imagingStudy a fhir:ImagingStudy;
+						fhir:subject pho:self ;
+		            	pho:id ?id ;
+                        fhir:procedure ?procedure .
+}

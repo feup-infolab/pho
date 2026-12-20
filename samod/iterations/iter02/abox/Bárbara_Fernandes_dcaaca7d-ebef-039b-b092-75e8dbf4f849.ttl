@@ -1,0 +1,203 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix w5: <http://hl7.org/fhir/w5#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:encounter_dcaaca7d-ebef-039b-0116-57f52c88f92d a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-0116-57f52c88f92d" ;
+    fhir:actualPeriod pho_data:encounter_period_dcaaca7d-ebef-039b-0116-57f52c88f92d ;
+    fhir:location pho_data:location_c515d9bf-ac54-40f1-88d3-d80a5cc80dbd ;
+    fhir:serviceProvider pho_data:organization_f065f777-8cfc-3094-ae2b-96e01bf3db80 ;
+    fhir:subject pho:self ;
+    w5:class pho_data:AMB ;
+    prov:qualifiedAssociation pho_data:association_dcaaca7d-ebef-039b-0116-57f52c88f92d .
+
+pho_data:encounter_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5" ;
+    fhir:actualPeriod pho_data:encounter_period_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 ;
+    fhir:appointment pho_data:appointment_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 ;
+    fhir:location pho_data:location_c515d9bf-ac54-40f1-88d3-d80a5cc80dbd ;
+    fhir:serviceProvider pho_data:organization_f065f777-8cfc-3094-ae2b-96e01bf3db80 ;
+    fhir:serviceType pho_data:service_type_124 ;
+    fhir:specialty <http://snomed.info/sct/419772000> ;
+    fhir:subject pho:self ;
+    w5:class pho_data:AMB ;
+    prov:qualifiedAssociation pho_data:association_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 .
+
+pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-9330-cf3bb3b92d85" ;
+    fhir:actualPeriod pho_data:encounter_period_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:appointment pho_data:appointment_0147f4f5-29b9-4e35-8ee2-6615021e1f7a ;
+    fhir:location pho_data:location_c515d9bf-ac54-40f1-88d3-d80a5cc80dbd ;
+    fhir:serviceProvider pho_data:organization_f065f777-8cfc-3094-ae2b-96e01bf3db80 ;
+    fhir:serviceType pho_data:service_type_124 ;
+    fhir:specialty <http://snomed.info/sct/419772000> ;
+    fhir:subject pho:self ;
+    w5:class pho_data:AMB ;
+    prov:qualifiedAssociation pho_data:association_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 .
+
+pho_data:appointment_0147f4f5-29b9-4e35-8ee2-6615021e1f7a a fhir:Appointment ;
+    pho:id "0147f4f5-29b9-4e35-8ee2-6615021e1f7a" ;
+    fhir:appointmentType pho_data:ROUTINE ;
+    fhir:end pho_data:appointment_end_0147f4f5-29b9-4e35-8ee2-6615021e1f7a ;
+    fhir:location pho_data:location_06c09750-79c4-5048-8fc2-f60cdcc97afc ;
+    fhir:serviceCategory pho_data:service_category_17 ;
+    fhir:serviceType pho_data:service_type_124 ;
+    fhir:specialty <http://snomed.info/sct/419772000> ;
+    fhir:start pho_data:appointment_start_0147f4f5-29b9-4e35-8ee2-6615021e1f7a ;
+    fhir:subject pho:self ;
+    prov:qualifiedAssociation pho_data:association_0147f4f5-29b9-4e35-8ee2-6615021e1f7a-2 .
+
+pho_data:appointment_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 a fhir:Appointment ;
+    pho:id "73f27ae8-089d-41a0-9193-1d7d9e0cc7d9" ;
+    fhir:appointmentType pho_data:ROUTINE ;
+    fhir:end pho_data:appointment_end_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 ;
+    fhir:location pho_data:location_7329f80f-e084-5464-ae40-a6d0849ac398 ;
+    fhir:serviceCategory pho_data:service_category_17 ;
+    fhir:serviceType pho_data:service_type_124 ;
+    fhir:specialty <http://snomed.info/sct/419772000> ;
+    fhir:start pho_data:appointment_start_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 ;
+    fhir:subject pho:self ;
+    prov:qualifiedAssociation pho_data:association_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9-2 .
+
+pho_data:appointment_end_0147f4f5-29b9-4e35-8ee2-6615021e1f7a a time:Instant ;
+    time:inXSDDateTimeStamp "2025-08-27T11:30:00+01:00"^^xsd:dateTimeStamp .
+
+pho_data:appointment_end_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 a time:Instant ;
+    time:inXSDDateTimeStamp "2021-01-16T22:00:00+00:00"^^xsd:dateTimeStamp .
+
+pho_data:appointment_start_0147f4f5-29b9-4e35-8ee2-6615021e1f7a a time:Instant ;
+    time:inXSDDateTimeStamp "2025-08-27T11:00:00+01:00"^^xsd:dateTimeStamp .
+
+pho_data:appointment_start_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 a time:Instant ;
+    time:inXSDDateTimeStamp "2021-01-16T20:30:00+00:00"^^xsd:dateTimeStamp .
+
+pho_data:association_0147f4f5-29b9-4e35-8ee2-6615021e1f7a-2 a prov:Association ;
+    prov:agent pho_data:practitioner_9999986695 ;
+    prov:hadRole pho_data:PPRF .
+
+pho_data:association_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9-2 a prov:Association ;
+    prov:agent pho_data:practitioner_9999993998 ;
+    prov:hadRole pho_data:PPRF .
+
+pho_data:association_dcaaca7d-ebef-039b-0116-57f52c88f92d a prov:Association ;
+    prov:agent pho_data:practitioner_9999993998 ;
+    prov:hadRole pho_data:PPRF .
+
+pho_data:association_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 a prov:Association ;
+    prov:agent pho_data:practitioner_9999993998 ;
+    prov:hadRole pho_data:PPRF .
+
+pho_data:association_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a prov:Association ;
+    prov:agent pho_data:practitioner_9999986695 ;
+    prov:hadRole pho_data:PPRF .
+
+pho_data:bu a pho:LocationType ;
+    rdfs:label "Building" .
+
+pho_data:encounter_end_dcaaca7d-ebef-039b-0116-57f52c88f92d a time:Instant ;
+    time:inXSDDateTimeStamp "2025-01-06T11:29:57+00:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_end_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-09-17T11:23:43+01:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_end_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-08-27T11:42:26+01:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_period_dcaaca7d-ebef-039b-0116-57f52c88f92d a time:ProperInterval ;
+    time:hasBeginning pho_data:encounter_start_dcaaca7d-ebef-039b-0116-57f52c88f92d ;
+    time:hasEnd pho_data:encounter_end_dcaaca7d-ebef-039b-0116-57f52c88f92d .
+
+pho_data:encounter_period_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 a time:ProperInterval ;
+    time:hasBeginning pho_data:encounter_start_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 ;
+    time:hasEnd pho_data:encounter_end_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 .
+
+pho_data:encounter_period_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a time:ProperInterval ;
+    time:hasBeginning pho_data:encounter_start_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    time:hasEnd pho_data:encounter_end_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 .
+
+pho_data:encounter_start_dcaaca7d-ebef-039b-0116-57f52c88f92d a time:Instant ;
+    time:inXSDDateTimeStamp "2025-01-06T11:03:11+00:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_start_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-09-17T11:08:43+01:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_start_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-08-27T11:08:43+01:00"^^xsd:dateTimeStamp .
+
+pho_data:location_06c09750-79c4-5048-8fc2-f60cdcc97afc a fhir:Location ;
+    pho:locationName "Enfermaria 323" ;
+    fhir:form pho_data:wa ;
+    fhir:partOf pho_data:location_619ee9c7-3643-5f95-9bad-b38a4d33fd3c .
+
+pho_data:location_64fa4065-00ef-50ae-b181-aefa1d5ee1b2 a fhir:Location ;
+    pho:locationName "Entrada C" ;
+    fhir:form pho_data:wi ;
+    fhir:partOf pho_data:location_c515d9bf-ac54-40f1-88d3-d80a5cc80dbd .
+
+pho_data:location_7329f80f-e084-5464-ae40-a6d0849ac398 a fhir:Location ;
+    pho:locationName "Gabinete 201" ;
+    fhir:form pho_data:ro ;
+    fhir:partOf pho_data:location_619ee9c7-3643-5f95-9bad-b38a4d33fd3c .
+
+pho_data:lvl a pho:LocationType ;
+    rdfs:label "Level" .
+
+pho_data:ro a pho:LocationType ;
+    rdfs:label "Room" .
+
+pho_data:wa a pho:LocationType ;
+    rdfs:label "Ward" .
+
+pho_data:wi a pho:LocationType ;
+    rdfs:label "Wing" .
+
+pho_data:ROUTINE a pho:AppointmentType ;
+    rdfs:label "Routine appointment - default if not valued" .
+
+pho_data:location_619ee9c7-3643-5f95-9bad-b38a4d33fd3c a fhir:Location ;
+    pho:locationName "Piso 2" ;
+    fhir:form pho_data:lvl ;
+    fhir:partOf pho_data:location_64fa4065-00ef-50ae-b181-aefa1d5ee1b2 .
+
+pho_data:practitioner_9999986695 a fhir:Practitioner ;
+    pho:humanName "Marília Rodrigues" ;
+    pho:id "9999986695" .
+
+pho_data:service_category_17 a pho:ServiceCategory ;
+    rdfs:label "General Practice" .
+
+pho_data:AMB a pho:Class .
+
+pho_data:organization_f065f777-8cfc-3094-ae2b-96e01bf3db80 a fhir:Organization ;
+    pho:name "Hospital do Terço" .
+
+pho_data:practitioner_9999993998 a fhir:Practitioner ;
+    pho:humanName "Fábio Castro" ;
+    pho:id "9999993998" .
+
+pho_data:location_c515d9bf-ac54-40f1-88d3-d80a5cc80dbd a fhir:Location ;
+    pho:locationName "Hospital do Terço" ;
+    fhir:form pho_data:bu .
+
+pho_data:service_type_124 a pho:ServiceType ;
+    rdfs:label "General Practice" .
+
+<http://snomed.info/sct/419772000> a pho:Specialty ;
+    rdfs:label "Family practice" .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Bárbara Branca Fernandes" ;
+    pho:id "dcaaca7d-ebef-039b-b092-75e8dbf4f849" .
+
+pho_data:PPRF a prov:Role ;
+    rdfs:label "primary performer" .
+

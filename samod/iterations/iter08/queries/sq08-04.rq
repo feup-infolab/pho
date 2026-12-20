@@ -1,0 +1,6 @@
+SELECT ?id ?type
+WHERE { ?allergy a fhir:AllergyIntolerance;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+                     fhir:type ?type .
+}

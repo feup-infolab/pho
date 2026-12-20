@@ -1,0 +1,46 @@
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:appointment_0147f4f5-29b9-4e35-8ee2-6615021e1f7a a fhir:Appointment ;
+    pho:id "0147f4f5-29b9-4e35-8ee2-6615021e1f7a" ;
+    fhir:subject pho:self .
+
+pho_data:appointment_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 a fhir:Appointment ;
+    pho:id "73f27ae8-089d-41a0-9193-1d7d9e0cc7d9" ;
+    fhir:subject pho:self .
+
+pho_data:appointmentNotes_0147f4f5-29b9-4e35-8ee2-6615021e1f7a a pho:HealthEntity ;
+    pho:id "0147f4f5-29b9-4e35-8ee2-6615021e1f7a" ;
+    fhir:subject pho:self ;
+    prov:attributedTo pho:self ;
+    prov:generatedAtTime "2025-12-17T09:13:00"^^xsd:dateTime .
+
+pho_data:appointmentNotes_73f27ae8-089d-41a0-9193-1d7d9e0cc7d9 a pho:HealthEntity ;
+    pho:id "73f27ae8-089d-41a0-9193-1d7d9e0cc7d9" ;
+    fhir:subject pho:self ;
+    prov:attributedTo pho:self ;
+    prov:generatedAtTime "2025-12-17T09:13:00"^^xsd:dateTime .
+
+pho_data:diagnosticReport_dcaaca7d-ebef-039b-175f-79f54ade0e1e a fhir:DiagnosticReport ;
+    pho:id "dcaaca7d-ebef-039b-175f-79f54ade0e1e" ;
+    fhir:subject pho:self ;
+    prov:attributedTo pho_data:synthea .
+
+pho_data:diagnosticReport_dcaaca7d-ebef-039b-6f8b-f88c0b8f6af1 a fhir:DiagnosticReport ;
+    pho:id "dcaaca7d-ebef-039b-6f8b-f88c0b8f6af1" ;
+    fhir:subject pho:self ;
+    prov:attributedTo pho_data:synthea .
+
+pho:self a fhir:Patient ;
+    pho:id "dcaaca7d-ebef-039b-b092-75e8dbf4f849" ;
+    pho:humanName "Bárbara Branca Fernandes" .
+
+pho_data:synthea a fhir:SoftwareAgent ;
+    pho:name "Synthea"  .

@@ -1,0 +1,224 @@
+@prefix pho-sh: <http://example.org/shapes#>.
+@prefix pho: <http://example.org/core/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix time: <http://www.w3.org/2006/time#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+
+# Shape for fhir:Procedure
+pho-sh:ProcedureShape a sh:NodeShape;
+  sh:targetClass fhir:Procedure;
+  # At most one encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:maxCount 1;
+    sh:message "A procedure may be linked to at most one encounter."@en;
+    sh:message "Um procedimento só pode estar associado, no máximo, a uma consulta."@pt;
+  ];
+  # Encounter must be a fhir:Encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:class fhir:Encounter;
+    sh:message "The encounter in which the procedure was recorded must be an instance of fhir:Encounter."@en;
+    sh:message "A consulta em que o procedimento foi registado deve ser uma instância de fhir:Encounter."@pt;
+  ];
+  # At most one occurrence
+  sh:property [
+    sh:path fhir:occurence;
+    sh:maxCount 1;
+    sh:message "A procedure must have an occurrence interval."@en;
+    sh:message "Um procedimento deve ter um intervalo de ocurrência."@pt;
+  ];
+  # Occurrence must be a time:ProperInterval
+  sh:property [
+    sh:path fhir:occurence;
+    sh:class time:ProperInterval;
+    sh:message "A procedure's occurrence must be an instance of time:ProperInterval."@en;
+    sh:message "A ocorrência de um procedimento deve ser uma instância de time:ProperInterval."@pt;
+  ];
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A procedure must have a subject."@en;
+    sh:message "Um procedimento deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "A procedure's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito num procedimento deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # Code must be a pho:ProcedureCode
+  sh:property [
+    sh:path fhir:code;
+    sh:class pho:ProcedureCode;
+    sh:message "The code of a procedure must be an instance of pho:ProcedureCode."@en;
+    sh:message "O código de um procedimento deve ser uma instância de pho:ProcedureCode."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A procedure can have at most one identifier."@en;
+    sh:message "Um procedimento pode ter no máximo um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A procedure's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um procedimento deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for prov:Association
+pho-sh:AssociationShape a sh:NodeShape;
+  sh:targetClass prov:Association;
+  # Role must be a prov:Role
+  sh:property [
+    sh:path prov:hadRole;
+    sh:class prov:Role;
+    sh:message "The role of an agent in an association must be an instance of prov:Role."@en;
+    sh:message "O papel de um agente numa associação deve ser uma instância de prov:Role."@pt;
+  ];
+  # At most one agent
+  sh:property [
+    sh:path prov:agent;
+    sh:maxCount 1;
+    sh:message "An association may have at most one agent."@en;
+    sh:message "Uma associação pode ter, no máximo, um agente envolvido."@pt;
+  ];
+  # Agent must be a prov:Agent
+  sh:property [
+    sh:path prov:agent;
+    sh:class prov:Agent;
+    sh:message "The agent involved in an association must be an instance of prov:Agent."@en;
+    sh:message "O agente envolvido numa associação deve ser uma instância de prov:Agent."@pt;
+  ].
+
+# Shape for fhir:Person
+pho-sh:PersonShape a sh:NodeShape;
+  sh:targetClass fhir:Person;
+  # Exactly one human name
+  sh:property [
+    sh:path pho:humanName;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A person must have a name."@en;
+    sh:message "Uma pessoa deve ter um nome."@pt;
+  ];
+  # Human name must be an xsd:string
+  sh:property [
+    sh:path pho:humanName;
+    sh:datatype xsd:string;
+    sh:message "A person's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma pessoa deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Patient
+pho-sh:PatientShape a sh:NodeShape;
+  sh:targetClass fhir:Patient;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A patient may have at most one identifier."@en;
+    sh:message "Um utente só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A patient's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um utente deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for time:ProperInterval
+pho-sh:ProperIntervalShape a sh:NodeShape;
+  sh:targetClass time:ProperInterval;
+  # Exactly one beginning
+  sh:property [
+    sh:path time:hasBeginning;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A proper interval must have a beginning."@en;
+    sh:message "Um intervalo próprio deve ter um início."@pt;
+  ];
+  # Beginning must be a time:Instant
+  sh:property [
+    sh:path time:hasBeginning;
+    sh:class time:Instant;
+    sh:message "A proper interval's beginning must be an instance of time:Instant."@en;
+    sh:message "O início de um intervalo próprio deve ser uma instância de time:Instant."@pt;
+  ];
+  # Exactly one end
+  sh:property [
+    sh:path time:hasEnd;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A proper interval must have an end."@en;
+    sh:message "Um intervalo próprio deve ter um fim."@pt;
+  ];
+  # End must be a time:Instant
+  sh:property [
+    sh:path time:hasEnd;
+    sh:class time:Instant;
+    sh:message "A proper interval's end must be an instance of time:Instant."@en;
+    sh:message "O fim de um intervalo próprio deve ser uma instância de time:Instant."@pt;
+  ].
+
+# Shape for time:Instant
+pho-sh:InstantShape a sh:NodeShape;
+  sh:targetClass time:Instant;
+  # Exactly one date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An instant must have a date."@en;
+    sh:message "Um instante deve ter uma data"@pt;
+  ];
+  # Date must be an xsd:date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:datatype xsd:date;
+    sh:message "An instant's date must be of datetype xsd:date."@en;
+    sh:message "A data de um instante deve ser do tipo de dados xsd:date."@pt;
+  ].
+
+# Shape for fhir:Encounter
+pho-sh:EncounterShape a sh:NodeShape;
+  sh:targetClass fhir:Encounter;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An encounter must have a subject."@en;
+    sh:message "Uma consulta deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "An encounter's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito numa consulta deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An encounter can have at most one identifier."@en;
+    sh:message "Uma consulta pode ter no máximo um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An encounter's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma consulta deve ser do tipo de dados xsd:string."@pt;
+  ].
+

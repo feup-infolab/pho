@@ -1,0 +1,7 @@
+SELECT ?id ?onset
+WHERE { ?condition a fhir:Condition;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:onset ?onsetInstant .
+		?onsetInstant time:inXSDDate ?onset .
+}

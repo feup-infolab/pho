@@ -1,0 +1,6 @@
+SELECT ?id ?date
+WHERE { ?condition a fhir:Condition;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 pho:recordedDate ?date .
+}

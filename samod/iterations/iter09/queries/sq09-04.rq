@@ -1,0 +1,5 @@
+SELECT ?entity ?dateTime
+WHERE { ?entity a prov:Entity ;
+                  pho:aboutPerson pho:self ;
+				  prov:generatedAtTime ?dateTime .
+}

@@ -1,0 +1,4 @@
+SELECT ?gender
+WHERE {
+    pho:self fhir:gender ?gender .
+}

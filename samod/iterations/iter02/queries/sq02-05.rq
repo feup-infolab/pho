@@ -1,0 +1,6 @@
+SELECT ?id ?specialty
+WHERE { ?appointment a fhir:Appointment;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:specialty ?specialty .
+}

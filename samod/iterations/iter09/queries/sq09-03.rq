@@ -1,0 +1,6 @@
+SELECT ?entity ?agentName
+WHERE { ?entity a prov:Entity ;
+                  pho:aboutPerson pho:self ;
+				  prov:attributedTo ?agent .
+        ?agent pho:name ?agentName .
+}

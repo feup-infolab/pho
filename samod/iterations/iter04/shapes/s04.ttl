@@ -1,0 +1,430 @@
+@prefix pho-sh: <http://example.org/shapes#>.
+@prefix pho: <http://example.org/core/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix time: <http://www.w3.org/2006/time#>.
+
+# Shape for fhir:MedicationRequest
+pho-sh:MedicationRequestShape a sh:NodeShape;
+  sh:targetClass fhir:MedicationRequest;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A medication request must have a subject."@en;
+    sh:message "Uma requisição de um medicamento deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "A medication request's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito de uma requisição de medicamento deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # Exactly one medication
+  sh:property [
+    sh:path fhir:medication;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A medication request must have a medication."@en;
+    sh:message "Uma requisição de um medicamento deve ter um medicamento."@pt;
+  ];
+  # Medication must be a pho:MedicationCode
+  sh:property [
+    sh:path fhir:medication;
+    sh:class pho:MedicationCode;
+    sh:message "A medication in a medication request must be an instance of pho:MedicationCode."@en;
+    sh:message "O medicamento de uma requisição de medicamento deve ser uma instância de pho:MedicationCode."@pt;
+  ];
+  # At most one encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:maxCount 1;
+    sh:message "A medication request may be linked to at most one encounter."@en;
+    sh:message "Uma requisição de medicamento pode estar associada, no máximo, a uma consulta."@pt;
+  ];
+  # Encounter must be a fhir:Encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:class fhir:Encounter;
+    sh:message "A medication request's associated encounter must be an instance of fhir:Encounter."@en;
+    sh:message "Uma consulta associada a uma requisição de medicamento deve ser uma instância de fhir:Encounter."@pt;
+  ];
+  # At most one requester
+  sh:property [
+    sh:path fhir:requester;
+    sh:maxCount 1;
+    sh:message "A medication request may be have at most one requester."@en;
+    sh:message "Uma requisição de medicamento pode ter, no máximo, um requisitante."@pt;
+  ];
+  # Requester must be a fhir:Practitioner
+  sh:property [
+    sh:path fhir:requester;
+    sh:class fhir:Practitioner;
+    sh:message "A medication requester must be an instance of fhir:Practitioner."@en;
+    sh:message "Um requisitante de medicamento deve ser uma instância de fhir:Practitioner."@pt;
+  ];
+  # Dosage instruction must be a fhir:Dosage
+  sh:property [
+    sh:path fhir:dosageInstruction;
+    sh:class fhir:Dosage;
+    sh:message "A medication request's dosage instruction must be an instance of fhir:Dosage."@en;
+    sh:message "Uma instrução de dosagem de um requisito de medicamento deve ser uma instância de fhir:Dosage."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A medication request can have at most one identifier."@en;
+    sh:message "Uma requisição de medicamento pode ter no máximo um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An medication request's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma requisição de medicamento deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:MedicationAdministration
+pho-sh:MedicationAdministrationShape a sh:NodeShape;
+  sh:targetClass fhir:MedicationAdministration;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A medication administration must have a subject."@en;
+    sh:message "Uma administração de um medicamento deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "A medication administration's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito de uma administração de medicamento deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # Exactly one medication
+  sh:property [
+    sh:path fhir:medication;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A medication administration must have a medication."@en;
+    sh:message "Uma administração de um medicamento deve ter um medicamento."@pt;
+  ];
+  # Medication must be a pho:MedicationCode
+  sh:property [
+    sh:path fhir:medication;
+    sh:class pho:MedicationCode;
+    sh:message "A medication in a medication administration must be an instance of pho:MedicationCode."@en;
+    sh:message "O medicamento de uma administração de medicamento deve ser uma instância de pho:MedicationCode."@pt;
+  ];
+  # Exactly one occurrence
+  sh:property [
+    sh:path fhir:occurence;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A medication administration must have an occurrence instant."@en;
+    sh:message "Uma administração de um medicamento deve ter um instante de ocurrência."@pt;
+  ];
+  # Occurrence must be a time:Instant
+  sh:property [
+    sh:path fhir:occurence;
+    sh:class time:Instant;
+    sh:message "A medication administration's occurrence must be an instance of time:Instant."@en;
+    sh:message "A ocorrência de uma administração de medicamento deve ser uma instância de time:Instant."@pt;
+  ];
+  # At most one encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:maxCount 1;
+    sh:message "A medication administration may be linked to at most one encounter."@en;
+    sh:message "Uma administração de medicamento pode estar associada, no máximo, a uma consulta."@pt;
+  ];
+  # Encounter must be a fhir:Encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:class fhir:Encounter;
+    sh:message "A medication administration's associated encounter must be an instance of fhir:Encounter."@en;
+    sh:message "Uma consulta associada a uma administração de medicamento deve ser uma instância de fhir:Encounter."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A medication administration can have at most one identifier."@en;
+    sh:message "Uma administração de medicamento pode ter no máximo um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An medication administration's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma administração de medicamento deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Dosage
+pho-sh:DosageShape a sh:NodeShape;
+  sh:targetClass fhir:Dosage;
+  # Dose and rate must be a fhir:SimpleQuantity
+  sh:property [
+    sh:path fhir:doseAndRate;
+    sh:class fhir:SimpleQuantity;
+    sh:message "A dosage's dose and rate must be an instance of fhir:SimpleQuantity."@en;
+    sh:message "A dose e débito de uma dosagem deve ser uma instância de fhir:SimpleQuantity."@pt;
+  ];
+  # Additional instruction must be a pho:AdditionalDosageInstruction
+  sh:property [
+    sh:path fhir:additionalInstruction;
+    sh:class pho:AdditionalDosageInstruction;
+    sh:message "A dosage's additional instruction must be an instance of pho:AdditionalDosageInstruction."@en;
+    sh:message "A instrução adicional de uma dosagem deve ser uma instância de pho:AdditionalDosageInstruction."@pt;
+  ];
+  # At most one text
+  sh:property [
+    sh:path pho:text;
+    sh:maxCount 1;
+    sh:message "A dosage may have at most one text."@en;
+    sh:message "Uma dosagem pode ter, no máximo, um texto."@pt;
+  ];
+  # Text must be an xsd:string
+  sh:property [
+    sh:path pho:text;
+    sh:datatype xsd:string;
+    sh:message "A dosage's text must be of datatype xsd:string."@en;
+    sh:message "O texto de uma dosagem deve ser do tipo de dados xsd:string."@pt;
+  ];
+  # At most one sequence
+  sh:property [
+    sh:path pho:sequence;
+    sh:maxCount 1;
+    sh:message "A dosage may have at most one sequence."@en;
+    sh:message "Uma dosagem pode ter, no máximo, uma sequência."@pt;
+  ];
+  # Sequence must be an xsd:integer
+  sh:property [
+    sh:path pho:sequence;
+    sh:datatype xsd:integer;
+    sh:message "A dosage's sequence must be of datatype xsd:integer."@en;
+    sh:message "A sequência de uma dosagem deve ser do tipo de dados xsd:integer."@pt;
+  ];
+  # At most one patient instruction
+  sh:property [
+    sh:path pho:patientInstruction;
+    sh:maxCount 1;
+    sh:message "A dosage may have at most one patient instruction."@en;
+    sh:message "Uma dosagem pode ter, no máximo, uma instrução para o utente."@pt;
+  ];
+  # Patient instruction must be an xsd:string
+  sh:property [
+    sh:path pho:patientInstruction;
+    sh:datatype xsd:string;
+    sh:message "A dosage's patient instruction must be of datatype xsd:string."@en;
+    sh:message "A instrução para o utente de uma dosagem deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:SimpleQuantity
+pho-sh:SimpleQuantityShape a sh:NodeShape;
+  sh:targetClass fhir:SimpleQuantity;
+  # Timing must be a fhir:Timing
+  sh:property [
+    sh:path fhir:timing;
+    sh:class fhir:Timing;
+    sh:message "A simple quantity's timing must be an instance of fhir:Timing."@en;
+    sh:message "O tempo de uma quantidade simples deve ser uma instância de fhir:Timing."@pt;
+  ];
+  # At most one value
+  sh:property [
+    sh:path pho:value;
+    sh:maxCount 1;
+    sh:message "A simple quantity may have at most one value."@en;
+    sh:message "Uma quantidade simples pode ter, no máximo, um valor."@pt;
+  ];
+  # Value must be an xsd:decimal
+  sh:property [
+    sh:path pho:value;
+    sh:datatype xsd:decimal;
+    sh:message "A simple quantity's value must be of datatype xsd:decimal."@en;
+    sh:message "O valor de uma quantidade simples deve ser do tipo de dados xsd:decimal."@pt;
+  ];
+  # At most one unit
+  sh:property [
+    sh:path pho:unit;
+    sh:maxCount 1;
+    sh:message "A simple quantity may have at most one unit."@en;
+    sh:message "Uma quantidade simples pode ter, no máximo, uma unidade."@pt;
+  ];
+  # Unit must be an xsd:string
+  sh:property [
+    sh:path pho:unit;
+    sh:datatype xsd:string;
+    sh:message "A simple quantity's unit must be of datatype xsd:string."@en;
+    sh:message "A unidade de uma quantidade simples deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Timing
+pho-sh:TimingShape a sh:NodeShape;
+  sh:targetClass fhir:Timing;
+  # Repeat must be a pho:TimingRepeat
+  sh:property [
+    sh:path fhir:repeat;
+    sh:class pho:TimingRepeat;
+    sh:message "A timing's repeat must be an instance of pho:TimingRepeat."@en;
+    sh:message "Uma repetição de tempo deve ser uma instância de pho:TimingRepeat."@pt;
+  ].
+
+# Shape for pho:TimingRepeat
+pho-sh:TimingRepeatShape a sh:NodeShape;
+  sh:targetClass pho:TimingRepeat;
+  # At most one period unit
+  sh:property [
+    sh:path fhir:periodUnit;
+    sh:maxCount 1;
+    sh:message "A timing repeat may have at most one period unit."@en;
+    sh:message "Uma repetição de tempo pode ter, no máximo, uma unidade de período."@pt;
+  ];
+  # Period unit must be a pho:UnitsOfTime
+  sh:property [
+    sh:path fhir:periodUnit;
+    sh:class pho:UnitsOfTime;
+    sh:message "A timing repeat's period unit must be an instance of pho:UnitsOfTime."@en;
+    sh:message "A unidade de período de uma repetição de tempo deve ser uma instância de pho:UnitsOfTime."@pt;
+  ];
+  # At most one frequency
+  sh:property [
+    sh:path pho:frequency;
+    sh:maxCount 1;
+    sh:message "A timing repeat may have at most one frequency."@en;
+    sh:message "Uma repetição de tempo pode ter, no máximo, uma frequência."@pt;
+  ];
+  # Frequency must be an xsd:positiveInteger
+  sh:property [
+    sh:path pho:frequency;
+    sh:datatype xsd:positiveInteger;
+    sh:message "A timing repeat's frequency must be of datatype xsd:positiveInteger."@en;
+    sh:message "A frequência de uma repetição de tempo deve ser do tipo de dados xsd:positiveInteger."@pt;
+  ];
+  # At most one period
+  sh:property [
+    sh:path pho:period;
+    sh:maxCount 1;
+    sh:message "A timing repeat may have at most one period."@en;
+    sh:message "Uma repetição de tempo pode ter, no máximo, um período."@pt;
+  ];
+  # Period must be an xsd:decimal
+  sh:property [
+    sh:path pho:period;
+    sh:maxCount 1;
+    sh:message "A timing repeat's period must be of datatype xsd:decimal."@en;
+    sh:message "O período de uma repetição de tempo deve ser do tipo de dados xsd:decimal."@pt;
+  ].
+
+# Shape for fhir:Encounter
+pho-sh:EncounterShape a sh:NodeShape;
+  sh:targetClass fhir:Encounter;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An encounter must have a subject."@en;
+    sh:message "Uma consulta deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "An encounter's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito numa consulta deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An encounter can have at most one identifier."@en;
+    sh:message "Uma consulta pode ter no máximo um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An encounter's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma consulta deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for time:Instant
+pho-sh:InstantShape a sh:NodeShape;
+  sh:targetClass time:Instant;
+  # Exactly one date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An instant must have a date."@en;
+    sh:message "Um instante deve ter uma data"@pt;
+  ];
+  # Date must be an xsd:date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:datatype xsd:date;
+    sh:message "An instant's date must be of datetype xsd:date."@en;
+    sh:message "A data de um instante deve ser do tipo de dados xsd:date."@pt;
+  ].
+
+# Shape for fhir:Person
+pho-sh:PersonShape a sh:NodeShape;
+  sh:targetClass fhir:Person;
+  # Exactly one human name
+  sh:property [
+    sh:path pho:humanName;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A person must have a name."@en;
+    sh:message "Uma pessoa deve ter um nome."@pt;
+  ];
+  # Human name must be an xsd:string
+  sh:property [
+    sh:path pho:humanName;
+    sh:datatype xsd:string;
+    sh:message "A person's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma pessoa deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Patient
+pho-sh:PatientShape a sh:NodeShape;
+  sh:targetClass fhir:Patient;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A patient may have at most one identifier."@en;
+    sh:message "Um utente só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A patient's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um utente deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Practitioner
+pho-sh:PractitionerShape a sh:NodeShape;
+  sh:targetClass fhir:Practitioner;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A practitioner may have at most one identifier."@en;
+    sh:message "Um profissional só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A practitioner's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um profissional deve ser do tipo de dados xsd:string."@pt;
+  ].
+

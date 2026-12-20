@@ -1,0 +1,78 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:allergy_dcaaca7d-ebef-039b-4953-b70610672cc2 a fhir:AllergyIntolerance ;
+    pho:id "dcaaca7d-ebef-039b-4953-b70610672cc2" ;
+    pho:recordedDate "1966-05-28T20:08:43+01:00"^^xsd:dateTime ;
+    fhir:category pho_data:environment ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/84489001> ;
+    fhir:criticality pho_data:low ;
+    fhir:subject pho:self ;
+    fhir:type pho_data:allergy .
+
+pho_data:allergy_dcaaca7d-ebef-039b-79a9-415380ee4c2f a fhir:AllergyIntolerance ;
+    pho:id "dcaaca7d-ebef-039b-79a9-415380ee4c2f" ;
+    pho:recordedDate "1966-05-28T20:08:43+01:00"^^xsd:dateTime ;
+    fhir:category pho_data:food ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/735029006> ;
+    fhir:criticality pho_data:low ;
+    fhir:subject pho:self ;
+    fhir:type pho_data:allergy .
+
+pho_data:allergy_dcaaca7d-ebef-039b-c007-476631e0ceda a fhir:AllergyIntolerance ;
+    pho:id "dcaaca7d-ebef-039b-c007-476631e0ceda" ;
+    pho:recordedDate "1966-05-28T20:08:43+01:00"^^xsd:dateTime ;
+    fhir:category pho_data:medication ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/10831> ;
+    fhir:criticality pho_data:low ;
+    fhir:subject pho:self ;
+    fhir:type pho_data:allergy .
+
+pho_data:allergy_dcaaca7d-ebef-039b-d90f-66733cf8910c a fhir:AllergyIntolerance ;
+    pho:id "dcaaca7d-ebef-039b-d90f-66733cf8910c" ;
+    pho:recordedDate "1966-05-28T20:08:43+01:00"^^xsd:dateTime ;
+    fhir:category pho_data:environment ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/609328004> ;
+    fhir:criticality pho_data:low ;
+    fhir:subject pho:self ;
+    fhir:type pho_data:allergy .
+
+pho_data:food a pho:AllergyIntoleranceCategory .
+
+pho_data:medication a pho:AllergyIntoleranceCategory .
+
+<http://snomed.info/sct/10831> a pho:AllergyIntoleranceCode ;
+    rdfs:label "Sulfamethoxazole / Trimethoprim" .
+
+<http://snomed.info/sct/609328004> a pho:AllergyIntoleranceCode ;
+    rdfs:label "Allergic disposition (finding)" .
+
+<http://snomed.info/sct/735029006> a pho:AllergyIntoleranceCode ;
+    rdfs:label "Shellfish (substance)" .
+
+<http://snomed.info/sct/84489001> a pho:AllergyIntoleranceCode ;
+    rdfs:label "Mold (organism)" .
+
+pho_data:environment a pho:AllergyIntoleranceCategory .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Bárbara Branca Fernandes" ;
+    pho:id "dcaaca7d-ebef-039b-b092-75e8dbf4f849" .
+
+pho_data:active a pho:ClinicalStatus .
+
+pho_data:allergy a pho:AllergyIntoleranceType .
+
+pho_data:low a pho:AllergyIntoleranceCriticality .
+

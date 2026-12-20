@@ -1,0 +1,711 @@
+@base <http://example.org/core/>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix pho: <http://example.org/core/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix time: <http://www.w3.org/2006/time#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix mod: <https://w3id.org/mod#>.
+
+<> rdf:type owl:Ontology;
+  rdfs:label "PHO Core Modelet - Iteration 5"@en,
+    "PHO Minimodelo de Base - Iteração 5"@pt;
+  mod:createdWith <https://chowlk.linkeddata.es/>.
+
+#################################
+#    Object Properties
+#################################
+## fhir:code
+fhir:code rdf:type owl:ObjectProperty;
+  rdfs:label "Code"@en, "Código"@pt;
+  rdfs:comment "A code or name that describes this diagnostic report."@en,
+    "Um código ou nome que descreve este relatório de diagnóstico."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:specialty
+fhir:specialty rdf:type owl:ObjectProperty;
+  rdfs:comment "A especialidade do profissional de saúde necessária para prestar o serviço solicitado na reserva."@pt,
+    "The specialty of a practitioner that would be required to perform the service requested in this appointment."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Especialidade"@pt, "Specialty"@en.
+
+## fhir:performer
+fhir:performer rdf:type owl:ObjectProperty;
+  rdfs:label "Performer"@en, "Executante";
+  rdfs:comment "Responsible Diagnostic Service."@en,
+    "Serviço de diagnóstico responsável"@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:subject
+fhir:subject rdf:type owl:ObjectProperty;
+  rdfs:comment "Identifica o utente ou o grupo que motivou a criação do episódio."@pt,
+    "The patient or group related to this appointment/encounter. In some use-cases the patient MAY not be present, such as a case meeting about a patient between several practitioners or a careteam."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Subject"@en, "Sujeito"@pt.
+
+## fhir:referrer
+fhir:referrer rdf:type owl:ObjectProperty;
+  rdfs:label "Referrer"@en, "Profissional referenciador"@pt;
+  rdfs:comment "O profissional que solicitou o exame/que encaminhou o utente."@pt,
+    "The requesting/referring practitioner."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:encounter
+fhir:encounter rdf:type owl:ObjectProperty;
+  rdfs:label "Encounter"@en, "Consulta"@pt;
+  rdfs:comment "The Encounter during which this Condition was created."@en,
+    "A Consulta durante o qual esta Condição foi criada."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:result
+fhir:result rdf:type owl:ObjectProperty;
+  rdfs:label "Result"@en, "Resultado"@pt;
+  rdfs:comment "[Observations](observation.html) that are part of this diagnostic report."@en,
+    "[Observações](observação.html) que fazem parte deste relatório de diagnóstico."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:resultsInterpreter
+fhir:resultsInterpreter rdf:type owl:ObjectProperty;
+  rdfs:domain fhir:DiagnosticReport;
+  rdfs:range fhir:Practitioner;
+  rdfs:label "Results interpreter"@en, "Interpretador de resultados"@pt;
+  rdfs:comment "The practitioner or organization that is responsible for the report's conclusions and interpretations."@en,
+    "O profissional ou a organização responsável pelas conclusões e interpretações do relatório."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:started
+fhir:started rdf:type owl:ObjectProperty;
+  rdfs:domain fhir:ImagingStudy;
+  rdfs:range time:Instant;
+  rdfs:label "Started"@en, "Começou"@pt;
+  rdfs:comment "When the study was started"@en,
+    "Quando o estudo teve início"@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:presentedForm
+fhir:presentedForm rdf:type owl:ObjectProperty;
+  rdfs:domain fhir:DiagnosticReport;
+  rdfs:range fhir:Attachment;
+  rdfs:label "Presented form"@en, "Formato apresentado"@pt;
+  rdfs:comment "Rich text representation of the entire result as issued by the diagnostic service. Multiple formats are allowed but they SHALL be semantically equivalent."@en,
+    "Representação em texto rico do resultado completo, tal como emitido pelo serviço de diagnóstico. São permitidos vários formatos, mas estes DEVEM ser semanticamente equivalentes."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:study
+fhir:study rdf:type owl:ObjectProperty;
+  rdfs:label "Study"@en, "Estudo"@pt;
+  rdfs:comment "One or more links to full details of any study performed during the diagnostic investigation."@en,
+    "Um ou mais links para os detalhes completos de qualquer estudo realizado durante a investigação diagnóstica."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:procedure
+fhir:procedure rdf:type owl:ObjectProperty;
+  rdfs:label "Procedure"@en, "Procedimento"@pt;
+  rdfs:comment "This field corresponds to the DICOM Procedure Code Sequence (0008,1032). This is different from the FHIR Procedure resource that may include the ImagingStudy."@en,
+    "Este campo corresponde à sequência de códigos de procedimento DICOM (0008,1032). É diferente do recurso «Procedimento» do FHIR, que pode incluir o «ImagingStudy»."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:modality
+fhir:modality rdf:type owl:ObjectProperty;
+  rdfs:label "Modality"@en, "Modalidade"@pt;
+  rdfs:comment "A list of all the distinct values of series.modality. This may include both acquisition and non-acquisition modalities."@en,
+    "Uma lista de todos os valores distintos de \"series.modality\". Esta lista pode incluir tanto modalidades de aquisição como modalidades que não envolvem aquisição."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:category
+fhir:category rdf:type owl:ObjectProperty;
+  rdfs:label "Category"@en, "Categoria"@pt;
+  rdfs:comment "Classification of  type of observation."@en,
+    "Classificação do tipo de observação."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:referenceRange
+fhir:referenceRange rdf:type owl:ObjectProperty;
+  rdfs:label "Reference range"@en, "Intervalo de valores de referência";
+  rdfs:comment "Provides guide for interpretation."@en,
+    "Fornece orientações para a interpretação."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:value
+fhir:value rdf:type owl:ObjectProperty;
+  rdfs:label "Value"@en, "Valor"@pt;
+  rdfs:comment "The value of the measured amount. The value includes an implicit precision in the presentation of the value."@en,
+    "O valor da quantidade medida. Esse valor inclui uma precisão implícita na sua apresentação."@pt;
+  rdfs:isDefinedBy fhir:.
+
+#################################
+#    Data Properties
+#################################
+pho:description rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:ImagingStudy;
+  rdfs:range xsd:string;
+  rdfs:label "Description"@en, "Descrição"@pt;
+  rdfs:comment "The Imaging Manager description of the study. Institution-generated description or classification of the Study (component) performed."@en,
+    "Descrição do estudo pelo Gestor de Imagiologia. Descrição ou classificação, elaborada pela instituição, do estudo (componente) realizado."@pt.
+
+## pho:name
+pho:name rdf:type owl:DatatypeProperty;
+  rdfs:range xsd:string;
+  rdfs:label "Name"@en, "Nome"@pt;
+  rdfs:comment "Associates a resource with its structured name representation."@en,
+    "Associa um recurso a uma representação estruturada do seu nome."@pt.
+
+## pho:humanName
+pho:humanName rdf:type owl:DatatypeProperty;
+  rdfs:subPropertyOf pho:name;
+  rdfs:domain fhir:Person;
+  rdfs:range xsd:string;
+  rdfs:comment "A string that represents a person's legal or preferred name."@en,
+    "Uma sequência de caracteres que representa o nome legal ou preferido de uma pessoa."@pt;
+  rdfs:label "Human name"@en, "Nome humano"@pt.
+
+## pho:id
+pho:id rdf:type owl:DatatypeProperty;
+  rdfs:domain [
+    rdf:type owl:Class;
+    owl:unionOf (
+      fhir:Patient
+      fhir:Organization
+      fhir:Practitioner
+      fhir:Encounter
+      fhir:Observation
+      fhir:ImagingStudy
+      fhir:DiagnosticReport
+    );
+  ];
+  rdfs:range xsd:string;
+  rdfs:comment "Any combination of letters, numerals, \"-\" and \".\", with a length limit of 64 characters.  (This might be an integer, an unprefixed OID, UUID or any other identifier pattern that meets these constraints.)  Ids are case-insensitive."@en,
+    "Qualquer combinação de letras, algarismos, \"-\" e \".\", com um limite de 64 caracteres. (Pode tratar-se de um número inteiro, de um OID sem prefixo, de um UUID ou de qualquer outro padrão de identificador que cumpra estas restrições). Os identificadores não distinguem maiúsculas de minúsculas."@pt;
+  rdfs:label "Identificador"@pt, "Identifier"@en;
+  rdfs:isDefinedBy fhir:.
+
+## pho:url
+pho:url rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Attachment;
+  rdfs:range xsd:anyURI;
+  rdfs:label "URL";
+  rdfs:comment "A location where the data can be accessed."@en,
+    "Um local onde os dados possam ser acedidos."@pt.
+
+## pho:title
+pho:title rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Attachment;
+  rdfs:range xsd:string;
+  rdfs:label "Title"@en, "Título"@pt;
+  rdfs:comment "Label to display in place of the data"@en,
+    "Rótulo a apresentar no lugar dos dados"@pt.
+
+## pho:conclusion
+pho:conclusion rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:DiagnosticReport;
+  rdfs:range xsd:string;
+  rdfs:label "Conclusion"@en, "Conclusão"@pt;
+  rdfs:comment "Concise and clinically contextualized summary conclusion (interpretation/impression) of the diagnostic report."@en,
+    "Conclusão resumida (interpretação/impressão) concisa e contextualizada clinicamente do relatório de diagnóstico."@pt.
+
+## pho:value
+pho:value rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Quantity;
+  rdfs:range xsd:decimal;
+  rdfs:comment "Numerical value (with implicit precision)."@en,
+    "Valor numérico (com precisão implícita)."@pt;
+  rdfs:label "Value"@en, "Valor"@pt.
+
+## pho:unit
+pho:unit rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Quantity;
+  rdfs:range xsd:string;
+  rdfs:comment "Unit representation."@en, "Representação da unidade."@pt;
+  rdfs:label "Unit"@en, "Unidade"@pt.
+
+## prov:generatedAtTime
+prov:generatedAtTime rdf:type owl:DatatypeProperty;
+  rdfs:domain prov:Entity;
+  rdfs:range xsd:dateTime;
+  rdfs:label "Generated at time"@en, "Gerado em data e hora"@pt;
+  rdfs:comment "The time at which an entity was completely created and is available for use."@en,
+    "O momento em que uma entidade foi totalmente criada e está disponível para utilização."@pt;
+  rdfs:isDefinedBy prov:.
+
+## time:inXSDDateTimeStamp
+time:inXSDDateTimeStamp rdf:type owl:DatatypeProperty;
+  rdfs:domain time:Instant;
+  rdfs:range xsd:dateTimeStamp;
+  rdfs:comment "Position of an instant, expressed using xsd:dateTimeStamp, in which the time-zone field is mandatory."@en,
+    "Posição de um instante, expressa com xsd:dateTimeStamp, em que o campo de fuso horário é obrigatório."@pt;
+  rdfs:isDefinedBy time:;
+  rdfs:label "Date time stamp"@en, "Marca temporal"@pt.
+
+#################################
+#    Classes
+#################################
+## pho:DiagnosticReportCode
+pho:DiagnosticReportCode rdf:type owl:Class;
+  rdfs:label "Diagnostic report code"@en,
+    "Código de relatório de diagnóstico";
+  rdfs:comment "Name/Code for this diagnostic report"@en,
+    "Nome/Código deste relatório de diagnóstico"@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:ObservationCode
+pho:ObservationCode rdf:type owl:Class;
+  rdfs:label "Observation code"@en, "Código de observação"@pt;
+  rdfs:comment "Describes what will be observed. Sometimes this is called the observation \"name\"."@en,
+  "Descreve o que será observado. Por vezes, isto é designado por \"nome\" da observação."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:Specialty
+pho:Specialty rdf:type owl:Class;
+  rdfs:subClassOf fhir:CodeableConcept;
+  rdfs:comment "A especialidade do profissional de saúde necessária para prestar o serviço solicitado na reserva."@pt,
+    "The specialty of a practitioner that would be required to perform the service requested in this appointment."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Especialidade"@pt, "Specialty"@en.
+
+## fhir:CodeableConcept
+fhir:CodeableConcept rdf:type owl:Class;
+  rdfs:subClassOf fhir:DataType;
+  rdfs:comment "A concept that may be defined by a formal reference to a terminology or ontology or may be provided by text."@en,
+    "Um conceito que pode ser definido através de uma referência formal a uma terminologia ou ontologia, ou que pode ser descrito por texto."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Codeable concept"@en, "Conceito codificável"@pt.
+
+## pho:Modality
+pho:Modality rdf:type owl:Class;
+  rdfs:label "Modality"@en, "Modalidade"@pt;
+  rdfs:comment "A list of all the distinct values of series.modality. This may include both acquisition and non-acquisition modalities."@en,
+    "Uma lista de todos os valores distintos de \"series.modality\". Esta lista pode incluir tanto modalidades de aquisição como modalidades que não envolvem aquisição."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:ObservationCategory
+pho:ObservationCategory rdf:type owl:Class;
+  rdfs:label "Observation category"@en, "Categoria de observação"@pt;
+  rdfs:comment "Classification of  type of observation."@en,
+    "Classificação do tipo de observação."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:ImagingProcedure
+pho:ImagingProcedure rdf:type owl:Class;
+  rdfs:label "Imaging procedure"@en, "Procedimento de imagiologia"@pt;
+  rdfs:comment "This field corresponds to the DICOM Procedure Code Sequence (0008,1032). This is different from the FHIR Procedure resource that may include the ImagingStudy."@en,
+    "Este campo corresponde à sequência de códigos de procedimento DICOM (0008,1032). É diferente do recurso \"Procedimento\" do FHIR, que pode incluir o \"ImagingStudy\"."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## prov:Agent
+prov:Agent rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Agent"@en, "Agente"@pt;
+  rdfs:comment "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity."@en,
+    "Um agente é algo que possui algum tipo de responsabilidade pela ocorrência de uma atividade, pela existência de uma entidade ou pela atividade de outro agente."@pt.
+
+## fhir:Organization
+fhir:Organization rdf:type owl:Class;
+  rdfs:subClassOf prov:Agent;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:name;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:comment "A formally or informally recognized grouping of people or organizations formed for the purpose of achieving some form of collective action.  Includes companies, institutions, corporations, departments, community groups, healthcare practice groups, payer/insurer, etc."@en,
+    "Um agrupamento de pessoas ou organizações, reconhecido formal ou informalmente, constituído com o objetivo de desempenhar algum tipo de ação coletiva. Inclui empresas, instituições, sociedades, departamentos, grupos comunitários, grupos de profissionais de saúde, seguradoras, etc."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Organization"@en, "Organização"@pt.
+
+## fhir:Person
+fhir:Person rdf:type owl:Class;
+  rdfs:subClassOf prov:Agent;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:humanName;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:comment "Demographics and administrative information about a person independent of a specific health-related context."@en,
+    "Informações demográficas e administrativas sobre uma pessoa, indepentes de um contexto específico relacionado com a saúde."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Person"@en, "Pessoa"@pt.
+
+## fhir:Patient
+fhir:Patient rdf:type owl:Class;
+  rdfs:subClassOf fhir:Person;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  owl:equivalentClass [
+    rdf:type owl:Class;
+    owl:oneOf ( pho:self );
+  ];
+  rdfs:comment "Dados demográficos e outras informações administrativas sobre uma pessoa ou um animal que receba cuidados ou outros serviços relacionados com a saúde."@pt,
+    "Demographics and other administrative information about an individual or animal receiving care or other health-related services."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Patient"@en, "Utente"@pt.
+
+## fhir:Practitioner
+fhir:Practitioner rdf:type owl:Class;
+  rdfs:subClassOf fhir:Person;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  owl:disjointWith fhir:Patient;
+  rdfs:comment "A person who is directly or indirectly involved in the provisioning of healthcare or related services."@en,
+    "Uma pesoa que está direta ou indiretamente envolvida na prestação de cuidados de saúde ou de serviços relacionados."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Practitioner"@en, "Profissional"@pt.
+
+## prov:Activity
+prov:Activity rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Activity"@en, "Atividade"@pt;
+  rdfs:comment "An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities."@en,
+    "Uma atividade é algo que ocorre ao longo de um período de tempo e que atua sobre ou em conjunto com entidades; pode incluir o consumo, processamento, transformação, modificação, relocalização, utilização ou geração de entidades."@pt.
+
+## fhir:Encounter
+fhir:Encounter rdf:type owl:Class;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:specialty;
+    owl:allValuesFrom pho:Specialty;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf prov:Activity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:comment "An interaction between healthcare provider(s), and/or patient(s) for the purpose of providing healthcare service(s) or assessing the health status of patient(s)."@en,
+    "Uma interação entre profissionais ou entre utentes e profissionais com o objetivo de avaliar o estado de saúde de um utente. A definição transversal deste recurso permite, assim, a existência de uma visão única relativamente aos atributos que o caracterizam e que se afiguram como relevantes no âmbito da partilha de informação entre sistemas."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Consulta"@pt, "Encounter"@en.
+
+## prov:Entity
+prov:Entity rdf:type owl:Class;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty prov:generatedAtTime;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Entity"@en, "Entidade"@pt;
+  rdfs:comment "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary."@en,
+    "Uma entidade é uma coisa física, digital, conceptual ou de outro tipo, com alguns aspetos fixos; as entidades podem ser reais ou imaginárias."@pt.
+
+## fhir:Observation
+fhir:Observation rdf:type owl:Class;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf prov:Entity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:allValuesFrom fhir:Encounter;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:category;
+    owl:allValuesFrom pho:ObservationCategory;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:allValuesFrom pho:ObservationCode;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:referenceRange;
+    owl:allValuesFrom fhir:Range;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:value;
+    owl:allValuesFrom fhir:Quantity;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:value;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:label "Observation"@en, "Observação"@pt;
+  rdfs:comment "Measurements and simple assertions made about a patient, device or other subject."@en,
+    "Medidas e afirmaçoes simples relativas a um utente, dispositivo ou outro sujeito."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:ImagingStudy
+fhir:ImagingStudy rdf:type owl:Class;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:referrer;
+    owl:allValuesFrom fhir:Practitioner;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:referrer;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf prov:Activity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:allValuesFrom fhir:Encounter;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:started;
+    owl:allValuesFrom time:Instant;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:started;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:procedure;
+    owl:allValuesFrom pho:ImagingProcedure;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:modality;
+    owl:allValuesFrom pho:Modality;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:description;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Imaging study"@en, "Estudo de imagiologia"@pt;
+  rdfs:comment "Representation of the content produced in a DICOM imaging study. A study comprises a set of series, each of which includes a set of Service-Object Pair Instances (SOP Instances - images or other data) acquired or produced in a common context.  A series is of only one modality (e.g. X-ray, CT, MR, ultrasound), but a study may have multiple series of different modalities."@en,
+    "Representação do conteúdo produzido num estudo de imagiologia DICOM. Um estudo é composto por um conjunto de séries, cada uma incluindo um conjunto de instâncias pares de objeto-serviço (instâncias SOP - imagens ou outros dados) adquiridas ou produzidas num contexto comum. Uma série é de uma só modalidade (por exemplo, raios X, TC, RM, ecografia), mas um estudo pode ter várias séries de modalidades diferentes."@pt.
+
+## fhir:Attachment
+fhir:Attachment rdf:type owl:Class;
+  rdfs:subClassOf prov:Entity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:url;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:title;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Attachment"@en, "Anexo"@pt;
+  rdfs:comment "For referring to data content defined in other formats."@en,
+    "Para fazer referência a conteúdos de dados definidos noutros formatos."@pt.
+
+## fhir:DiagnosticReport
+fhir:DiagnosticReport rdf:type owl:Class;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:allValuesFrom pho:DiagnosticReportCode;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:result;
+    owl:allValuesFrom fhir:Observation;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:resultsInterpreter;
+    owl:allValuesFrom fhir:Practitioner;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:performer;
+    owl:allValuesFrom [
+      rdf:type owl:Class;
+      owl:unionOf ( fhir:Organization fhir:Practitioner );
+    ];
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:presentedForm;
+    owl:allValuesFrom fhir:Attachment;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:study;
+    owl:allValuesFrom fhir:ImagingStudy;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:allValuesFrom fhir:Encounter;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf prov:Entity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:conclusion;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Diagnostic report"@en, "Relatório de diagnóstico"@pt;
+  rdfs:comment "The findings and interpretation of diagnostic tests performed on patients, groups of patients, products, substances, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports."@en,
+    "Os resultados e a interpretação dos exames de diagnóstico realizados em utentes, grupos de utentes, produtos, substâncias, dispositivos e locais, e/ou amostras deles derivadas. O relatório inclui o contexto clínico, como informações sobre o profissional que solicitou o exame, e uma combinação de resultados individuais, imagens, interpretações textuais e codificadas, bem como a representação formatada de relatórios de diagnóstico."@pt.
+
+## fhir:Range
+fhir:Range rdf:type owl:Class;
+  rdfs:label "Range"@en, "Intervalo de valores"@pt;
+  rdfs:comment "A set of ordered Quantities defined by a low and high limit."@en,
+    "Um conjunto de quantidades ordenadas, definido por um limite mínimo e um limite máximo."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:subClassOf fhir:DataType.
+
+## fhir:Quantity
+fhir:Quantity rdf:type owl:Class;
+  rdfs:label "Quantity"@en, "Quantidade"@pt;
+  rdfs:comment "A measured amount (or an amount that can potentially be measured). Note that measured amounts include amounts that are not precisely quantified, including amounts involving arbitrary units and floating currencies."@en,
+    "Uma quantidade medida (ou uma quantidade que possa potencialmente ser medida). Note-se que as quantidades medidas incluem quantidades que não estão quantificadas com precisão, incluindo quantidades que envolvem unidades arbitrárias e moedas flutuantes."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:subClassOf fhir:DataType;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:value;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:unit;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ].
+
+## time:TemporalEntity
+time:TemporalEntity rdf:type owl:Class;
+  rdfs:comment "A temporal interval or instant."@en,
+    "Um intervalo de tempo ou instante."@pt;
+  rdfs:isDefinedBy time:;
+  rdfs:label "Entidade temporal"@pt, "Temporal entity"@en.
+
+## time:Instant
+time:Instant rdf:type owl:Class;
+  rdfs:subClassOf time:TemporalEntity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty time:inXSDDate;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:comment "A temporal entity with zero extent or duration."@en,
+    "Uma entidade temporal com extensão ou duração nula."@pt;
+  rdfs:isDefinedBy time:;
+  rdfs:label "Time instant"@en, "Instante"@pt.
+
+## fhir:DataType
+fhir:DataType rdf:type owl:Class;
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "The base class for all re-useable types defined as part of the FHIR Specification."@en,
+    "A classe base para todos os tipos reutilizáveis definidos no âmbito da Especificação FHIR."@pt;
+  rdfs:label "Data type"@en, "Tipo de dados"@pt.
+
+#################################
+#    Instances
+#################################
+## pho:self
+pho:self rdf:type owl:NamedIndividual.
+
+#################################
+#    General Axioms
+#################################
+[ rdf:type owl:AllDisjointClasses;
+  owl:members (
+    prov:Activity
+    prov:Entity
+    time:TemporalEntity
+    fhir:DataType
+    prov:Agent
+  );
+].
+
+[ rdf:type owl:AllDisjointClasses;
+  owl:members (
+    pho:Modality
+    pho:ImagingProcedure
+    pho:DiagnosticReportCode
+    pho:Specialty
+    pho:ObservationCategory
+  );
+].
+

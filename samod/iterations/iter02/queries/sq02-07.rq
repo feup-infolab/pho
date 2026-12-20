@@ -1,0 +1,6 @@
+SELECT ?id ?appointmentType
+WHERE { ?appointment a fhir:Appointment;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:appointmentType ?appointmentType .
+}

@@ -1,0 +1,4 @@
+SELECT ?activity
+WHERE { ?activity a prov:Activity;
+					pho:aboutPerson pho:self .
+}

@@ -1,0 +1,5 @@
+morph-kgc==2.10.0
+rdflib==7.6.0
+pyshacl==0.40.2
+pytest==9.2.0
+owlrl==7.6.2

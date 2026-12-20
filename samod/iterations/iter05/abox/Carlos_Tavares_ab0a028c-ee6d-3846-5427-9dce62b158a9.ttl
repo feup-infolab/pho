@@ -1,0 +1,589 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:diagnosticReport_ab0a028c-ee6d-3846-03ff-15c56da47583 a fhir:DiagnosticReport ;
+    pho:id "ab0a028c-ee6d-3846-03ff-15c56da47583" ;
+    fhir:code <http://loinc.org/72109-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:result pho_data:observation_ab0a028c-ee6d-3846-0db6-d7e4154601c6 ;
+    fhir:subject pho:self .
+
+pho_data:diagnosticReport_ab0a028c-ee6d-3846-0862-2e46f4ee9e24 a fhir:DiagnosticReport ;
+    pho:id "ab0a028c-ee6d-3846-0862-2e46f4ee9e24" ;
+    fhir:code <http://loinc.org/58410-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:result pho_data:observation_ab0a028c-ee6d-3846-05c9-1337183fb2a4,
+        pho_data:observation_ab0a028c-ee6d-3846-0e8e-04374e4307df,
+        pho_data:observation_ab0a028c-ee6d-3846-5e28-6ab069eebd06,
+        pho_data:observation_ab0a028c-ee6d-3846-8d59-f9c92108bba2,
+        pho_data:observation_ab0a028c-ee6d-3846-b6a5-da11881d8c0e,
+        pho_data:observation_ab0a028c-ee6d-3846-bf2b-7e7578b6abf0,
+        pho_data:observation_ab0a028c-ee6d-3846-e03a-bc379ec47a3b,
+        pho_data:observation_ab0a028c-ee6d-3846-e435-1e6207dcee11,
+        pho_data:observation_ab0a028c-ee6d-3846-e9e2-b8235da1322c,
+        pho_data:observation_ab0a028c-ee6d-3846-ee00-c20e0d115805,
+        pho_data:observation_ab0a028c-ee6d-3846-ee3d-55b229e28886 ;
+    fhir:subject pho:self .
+
+pho_data:diagnosticReport_ab0a028c-ee6d-3846-18b1-b0b71840d71b a fhir:DiagnosticReport ;
+    pho:id "ab0a028c-ee6d-3846-18b1-b0b71840d71b" ;
+    fhir:code <http://loinc.org/51990-0> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:result pho_data:observation_ab0a028c-ee6d-3846-278d-2bb247308da1,
+        pho_data:observation_ab0a028c-ee6d-3846-5148-0b59ef270c49,
+        pho_data:observation_ab0a028c-ee6d-3846-65d9-ae1d11960717,
+        pho_data:observation_ab0a028c-ee6d-3846-ae39-2adfc7359f84,
+        pho_data:observation_ab0a028c-ee6d-3846-e34a-2d9641af1617,
+        pho_data:observation_ab0a028c-ee6d-3846-e7f4-6d995e73831b,
+        pho_data:observation_ab0a028c-ee6d-3846-ef7e-841c95fe82f7,
+        pho_data:observation_ab0a028c-ee6d-3846-fdbb-61baa2c5da7b ;
+    fhir:subject pho:self .
+
+pho_data:diagnosticReport_ab0a028c-ee6d-3846-48e7-6f7e93111dd6 a fhir:DiagnosticReport ;
+    pho:id "ab0a028c-ee6d-3846-48e7-6f7e93111dd6" ;
+    fhir:code <http://loinc.org/69737-5> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:result pho_data:observation_ab0a028c-ee6d-3846-5cc7-1534cffb004d ;
+    fhir:subject pho:self .
+
+pho_data:diagnosticReport_ab0a028c-ee6d-3846-926c-df4a5f9758a8 a fhir:DiagnosticReport ;
+    pho:id "ab0a028c-ee6d-3846-926c-df4a5f9758a8" ;
+    fhir:code <http://loinc.org/55757-9> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:result pho_data:observation_ab0a028c-ee6d-3846-2378-645905277647 ;
+    fhir:subject pho:self .
+
+pho_data:imagingStudy_ab0a028c-ee6d-3846-5b81-d82afa90136f a fhir:ImagingStudy ;
+    pho:id "ab0a028c-ee6d-3846-5b81-d82afa90136f" ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-1881-bdecc585f38b ;
+    fhir:procedure <http://snomed.info/sct/241046008> ;
+    fhir:started pho_data:instant_2025-08-12T17%3A05%3A14%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:observation_ab0a028c-ee6d-3846-421a-8f359ea8f92b a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-421a-8f359ea8f92b" ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code <http://loinc.org/9279-1> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-421a-8f359ea8f92b .
+
+pho_data:observation_ab0a028c-ee6d-3846-78d5-69cdbee2211b a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-78d5-69cdbee2211b" ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code <http://loinc.org/8867-4> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-78d5-69cdbee2211b .
+
+pho_data:observation_ab0a028c-ee6d-3846-83e4-d102d6c3162c a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-83e4-d102d6c3162c" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/4548-4> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-83e4-d102d6c3162c .
+
+pho_data:observation_ab0a028c-ee6d-3846-856a-1c5635f33bdb a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-856a-1c5635f33bdb" ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code <http://loinc.org/85354-9> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-856a-1c5635f33bdb .
+
+pho_data:observation_ab0a028c-ee6d-3846-8d08-1170fce03fd1 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-8d08-1170fce03fd1" ;
+    fhir:category pho_data:social-history ;
+    fhir:code <http://loinc.org/72166-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-8d08-1170fce03fd1 .
+
+pho_data:observation_ab0a028c-ee6d-3846-9459-c766dd3e8e3f a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-9459-c766dd3e8e3f" ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code <http://loinc.org/29463-7> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-9459-c766dd3e8e3f .
+
+pho_data:observation_ab0a028c-ee6d-3846-9abc-7673ebb8335b a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-9abc-7673ebb8335b" ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code <http://loinc.org/8302-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-9abc-7673ebb8335b .
+
+pho_data:observation_ab0a028c-ee6d-3846-b218-b19bf94ec792 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-b218-b19bf94ec792" ;
+    fhir:category pho_data:survey ;
+    fhir:code <http://loinc.org/93025-5> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-b218-b19bf94ec792 .
+
+pho_data:observation_ab0a028c-ee6d-3846-ddcf-f4287ba99a92 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-ddcf-f4287ba99a92" ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code <http://loinc.org/39156-5> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-ddcf-f4287ba99a92 .
+
+pho_data:observation_ab0a028c-ee6d-3846-fb57-f9dcf8bf477e a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-fb57-f9dcf8bf477e" ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code <http://loinc.org/72514-3> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-fb57-f9dcf8bf477e .
+
+pho_data:encounter_ab0a028c-ee6d-3846-1881-bdecc585f38b a fhir:Encounter ;
+    pho:id "ab0a028c-ee6d-3846-1881-bdecc585f38b" ;
+    fhir:subject pho:self .
+
+pho_data:instant_2025-08-12T17%3A05%3A14%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-12"^^xsd:date .
+
+pho_data:observation_ab0a028c-ee6d-3846-05c9-1337183fb2a4 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-05c9-1337183fb2a4" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/4544-3> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-05c9-1337183fb2a4 .
+
+pho_data:observation_ab0a028c-ee6d-3846-0db6-d7e4154601c6 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-0db6-d7e4154601c6" ;
+    fhir:category pho_data:survey ;
+    fhir:code <http://loinc.org/75626-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-0db6-d7e4154601c6 .
+
+pho_data:observation_ab0a028c-ee6d-3846-0e8e-04374e4307df a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-0e8e-04374e4307df" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/789-8> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-0e8e-04374e4307df .
+
+pho_data:observation_ab0a028c-ee6d-3846-2378-645905277647 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-2378-645905277647" ;
+    fhir:category pho_data:survey ;
+    fhir:code <http://loinc.org/55758-7> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-2378-645905277647 .
+
+pho_data:observation_ab0a028c-ee6d-3846-278d-2bb247308da1 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-278d-2bb247308da1" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/2947-0> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-278d-2bb247308da1 .
+
+pho_data:observation_ab0a028c-ee6d-3846-5148-0b59ef270c49 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-5148-0b59ef270c49" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/20565-8> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-5148-0b59ef270c49 .
+
+pho_data:observation_ab0a028c-ee6d-3846-5cc7-1534cffb004d a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-5cc7-1534cffb004d" ;
+    fhir:category pho_data:survey ;
+    fhir:code <http://loinc.org/70274-6> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-5cc7-1534cffb004d .
+
+pho_data:observation_ab0a028c-ee6d-3846-5e28-6ab069eebd06 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-5e28-6ab069eebd06" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/785-6> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-5e28-6ab069eebd06 .
+
+pho_data:observation_ab0a028c-ee6d-3846-65d9-ae1d11960717 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-65d9-ae1d11960717" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/6299-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-65d9-ae1d11960717 .
+
+pho_data:observation_ab0a028c-ee6d-3846-8d59-f9c92108bba2 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-8d59-f9c92108bba2" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/32623-1> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-8d59-f9c92108bba2 .
+
+pho_data:observation_ab0a028c-ee6d-3846-ae39-2adfc7359f84 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-ae39-2adfc7359f84" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/38483-4> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-ae39-2adfc7359f84 .
+
+pho_data:observation_ab0a028c-ee6d-3846-b6a5-da11881d8c0e a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-b6a5-da11881d8c0e" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/718-7> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-b6a5-da11881d8c0e .
+
+pho_data:observation_ab0a028c-ee6d-3846-bf2b-7e7578b6abf0 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-bf2b-7e7578b6abf0" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/786-4> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-bf2b-7e7578b6abf0 .
+
+pho_data:observation_ab0a028c-ee6d-3846-e03a-bc379ec47a3b a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-e03a-bc379ec47a3b" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/787-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-e03a-bc379ec47a3b .
+
+pho_data:observation_ab0a028c-ee6d-3846-e34a-2d9641af1617 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-e34a-2d9641af1617" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/49765-1> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-e34a-2d9641af1617 .
+
+pho_data:observation_ab0a028c-ee6d-3846-e435-1e6207dcee11 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-e435-1e6207dcee11" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/777-3> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-e435-1e6207dcee11 .
+
+pho_data:observation_ab0a028c-ee6d-3846-e7f4-6d995e73831b a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-e7f4-6d995e73831b" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/2339-0> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-e7f4-6d995e73831b .
+
+pho_data:observation_ab0a028c-ee6d-3846-e9e2-b8235da1322c a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-e9e2-b8235da1322c" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/6690-2> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-e9e2-b8235da1322c .
+
+pho_data:observation_ab0a028c-ee6d-3846-ee00-c20e0d115805 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-ee00-c20e0d115805" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/788-0> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-ee00-c20e0d115805 .
+
+pho_data:observation_ab0a028c-ee6d-3846-ee3d-55b229e28886 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-ee3d-55b229e28886" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/32207-3> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-ee3d-55b229e28886 .
+
+pho_data:observation_ab0a028c-ee6d-3846-ef7e-841c95fe82f7 a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-ef7e-841c95fe82f7" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/6298-4> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-ef7e-841c95fe82f7 .
+
+pho_data:observation_ab0a028c-ee6d-3846-fdbb-61baa2c5da7b a fhir:Observation ;
+    pho:id "ab0a028c-ee6d-3846-fdbb-61baa2c5da7b" ;
+    fhir:category pho_data:laboratory ;
+    fhir:code <http://loinc.org/2069-3> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_ab0a028c-ee6d-3846-fdbb-61baa2c5da7b .
+
+pho_data:quantity_ab0a028c-ee6d-3846-05c9-1337183fb2a4 a fhir:Quantity ;
+    pho:unit "%" ;
+    pho:value 46.046 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-0db6-d7e4154601c6 a fhir:Quantity ;
+    pho:unit "{score}" ;
+    pho:value 1.0 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-0e8e-04374e4307df a fhir:Quantity ;
+    pho:unit "10*6/uL" ;
+    pho:value 5.2744 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-2378-645905277647 a fhir:Quantity ;
+    pho:unit "{score}" ;
+    pho:value 2.0 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-278d-2bb247308da1 a fhir:Quantity ;
+    pho:unit "mmol/L" ;
+    pho:value 137.13 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-421a-8f359ea8f92b a fhir:Quantity ;
+    pho:unit "/min" ;
+    pho:value 15.0 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-5148-0b59ef270c49 a fhir:Quantity ;
+    pho:unit "mmol/L" ;
+    pho:value 24.61 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-5cc7-1534cffb004d a fhir:Quantity ;
+    pho:unit "{score}" ;
+    pho:value 5.0 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-5e28-6ab069eebd06 a fhir:Quantity ;
+    pho:unit "pg" ;
+    pho:value 30.253 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-65d9-ae1d11960717 a fhir:Quantity ;
+    pho:unit "mg/dL" ;
+    pho:value 19.14 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-78d5-69cdbee2211b a fhir:Quantity ;
+    pho:unit "/min" ;
+    pho:value 91.0 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-83e4-d102d6c3162c a fhir:Quantity ;
+    pho:unit "%" ;
+    pho:value 6.15 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-856a-1c5635f33bdb a fhir:Quantity .
+
+pho_data:quantity_ab0a028c-ee6d-3846-8d08-1170fce03fd1 a fhir:Quantity .
+
+pho_data:quantity_ab0a028c-ee6d-3846-8d59-f9c92108bba2 a fhir:Quantity ;
+    pho:unit "fL" ;
+    pho:value 9.4737 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-9459-c766dd3e8e3f a fhir:Quantity ;
+    pho:unit "kg" ;
+    pho:value 90.6 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-9abc-7673ebb8335b a fhir:Quantity ;
+    pho:unit "cm" ;
+    pho:value 184.5 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-ae39-2adfc7359f84 a fhir:Quantity ;
+    pho:unit "mg/dL" ;
+    pho:value 1.41 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-b218-b19bf94ec792 a fhir:Quantity .
+
+pho_data:quantity_ab0a028c-ee6d-3846-b6a5-da11881d8c0e a fhir:Quantity ;
+    pho:unit "g/dL" ;
+    pho:value 14.307 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-bf2b-7e7578b6abf0 a fhir:Quantity ;
+    pho:unit "g/dL" ;
+    pho:value 34.783 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-ddcf-f4287ba99a92 a fhir:Quantity ;
+    pho:unit "kg/m2" ;
+    pho:value 26.62 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-e03a-bc379ec47a3b a fhir:Quantity ;
+    pho:unit "fL" ;
+    pho:value 80.099 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-e34a-2d9641af1617 a fhir:Quantity ;
+    pho:unit "mg/dL" ;
+    pho:value 8.61 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-e435-1e6207dcee11 a fhir:Quantity ;
+    pho:unit "10*3/uL" ;
+    pho:value 318.61 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-e7f4-6d995e73831b a fhir:Quantity ;
+    pho:unit "mg/dL" ;
+    pho:value 83.15 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-e9e2-b8235da1322c a fhir:Quantity ;
+    pho:unit "10*3/uL" ;
+    pho:value 4.5931 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-ee00-c20e0d115805 a fhir:Quantity ;
+    pho:unit "fL" ;
+    pho:value 41.028 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-ee3d-55b229e28886 a fhir:Quantity ;
+    pho:unit "fL" ;
+    pho:value 14.843 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-ef7e-841c95fe82f7 a fhir:Quantity ;
+    pho:unit "mmol/L" ;
+    pho:value 4.32 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-fb57-f9dcf8bf477e a fhir:Quantity ;
+    pho:unit "{score}" ;
+    pho:value 3.0 .
+
+pho_data:quantity_ab0a028c-ee6d-3846-fdbb-61baa2c5da7b a fhir:Quantity ;
+    pho:unit "mmol/L" ;
+    pho:value 103.38 .
+
+pho_data:social-history a pho:ObservationCategory ;
+    rdfs:label "Social history" .
+
+<http://loinc.org/20565-8> a pho:ObservationCode ;
+    rdfs:label "Carbon dioxide, total [Moles/volume] in Blood" .
+
+<http://loinc.org/2069-3> a pho:ObservationCode ;
+    rdfs:label "Chloride [Moles/volume] in Blood" .
+
+<http://loinc.org/2339-0> a pho:ObservationCode ;
+    rdfs:label "Glucose [Mass/volume] in Blood" .
+
+<http://loinc.org/29463-7> a pho:ObservationCode ;
+    rdfs:label "Body Weight" .
+
+<http://loinc.org/2947-0> a pho:ObservationCode ;
+    rdfs:label "Sodium [Moles/volume] in Blood" .
+
+<http://loinc.org/32207-3> a pho:ObservationCode ;
+    rdfs:label "Platelet distribution width [Entitic volume] in Blood by Automated count" .
+
+<http://loinc.org/32623-1> a pho:ObservationCode ;
+    rdfs:label "Platelet [Entitic mean volume] in Blood by Automated count" .
+
+<http://loinc.org/38483-4> a pho:ObservationCode ;
+    rdfs:label "Creatinine [Mass/volume] in Blood" .
+
+<http://loinc.org/39156-5> a pho:ObservationCode ;
+    rdfs:label "Body mass index (BMI) [Ratio]" .
+
+<http://loinc.org/4544-3> a pho:ObservationCode ;
+    rdfs:label "Hematocrit [Volume Fraction] of Blood by Automated count" .
+
+<http://loinc.org/4548-4> a pho:ObservationCode ;
+    rdfs:label "Hemoglobin A1c/Hemoglobin.total in Blood" .
+
+<http://loinc.org/49765-1> a pho:ObservationCode ;
+    rdfs:label "Calcium [Mass/volume] in Blood" .
+
+<http://loinc.org/51990-0> a pho:DiagnosticReportCode ;
+    rdfs:label "Basic metabolic panel - Blood" .
+
+<http://loinc.org/55757-9> a pho:DiagnosticReportCode ;
+    rdfs:label "Patient Health Questionnaire 2 item (PHQ-2) [Reported]" .
+
+<http://loinc.org/55758-7> a pho:ObservationCode ;
+    rdfs:label "Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]" .
+
+<http://loinc.org/58410-2> a pho:DiagnosticReportCode ;
+    rdfs:label "CBC panel - Blood by Automated count" .
+
+<http://loinc.org/6298-4> a pho:ObservationCode ;
+    rdfs:label "Potassium [Moles/volume] in Blood" .
+
+<http://loinc.org/6299-2> a pho:ObservationCode ;
+    rdfs:label "Urea nitrogen [Mass/volume] in Blood" .
+
+<http://loinc.org/6690-2> a pho:ObservationCode ;
+    rdfs:label "Leukocytes [#/volume] in Blood by Automated count" .
+
+<http://loinc.org/69737-5> a pho:DiagnosticReportCode ;
+    rdfs:label "Generalized anxiety disorder 7 item (GAD-7)" .
+
+<http://loinc.org/70274-6> a pho:ObservationCode ;
+    rdfs:label "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]" .
+
+<http://loinc.org/718-7> a pho:ObservationCode ;
+    rdfs:label "Hemoglobin [Mass/volume] in Blood" .
+
+<http://loinc.org/72109-2> a pho:DiagnosticReportCode ;
+    rdfs:label "Alcohol Use Disorder Identification Test - Consumption [AUDIT-C]" .
+
+<http://loinc.org/72166-2> a pho:ObservationCode ;
+    rdfs:label "Tobacco smoking status" .
+
+<http://loinc.org/72514-3> a pho:ObservationCode ;
+    rdfs:label "Pain severity - 0-10 verbal numeric rating [Score] - Reported" .
+
+<http://loinc.org/75626-2> a pho:ObservationCode ;
+    rdfs:label "Total score [AUDIT-C]" .
+
+<http://loinc.org/777-3> a pho:ObservationCode ;
+    rdfs:label "Platelets [#/volume] in Blood by Automated count" .
+
+<http://loinc.org/785-6> a pho:ObservationCode ;
+    rdfs:label "MCH [Entitic mass] by Automated count" .
+
+<http://loinc.org/786-4> a pho:ObservationCode ;
+    rdfs:label "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count" .
+
+<http://loinc.org/787-2> a pho:ObservationCode ;
+    rdfs:label "MCV [Entitic mean volume] in Red Blood Cells by Automated count" .
+
+<http://loinc.org/788-0> a pho:ObservationCode ;
+    rdfs:label "Erythrocyte [DistWidth] in Blood by Automated count" .
+
+<http://loinc.org/789-8> a pho:ObservationCode ;
+    rdfs:label "Erythrocytes [#/volume] in Blood by Automated count" .
+
+<http://loinc.org/8302-2> a pho:ObservationCode ;
+    rdfs:label "Body Height" .
+
+<http://loinc.org/85354-9> a pho:ObservationCode ;
+    rdfs:label "Blood pressure panel with all children optional" .
+
+<http://loinc.org/8867-4> a pho:ObservationCode ;
+    rdfs:label "Heart rate" .
+
+<http://loinc.org/9279-1> a pho:ObservationCode ;
+    rdfs:label "Respiratory rate" .
+
+<http://loinc.org/93025-5> a pho:ObservationCode ;
+    rdfs:label "Protocol for Responding to and Assessing Patients' Assets, Risks, and Experiences [PRAPARE]" .
+
+<http://snomed.info/sct/241046008> a pho:ImagingProcedure ;
+    rdfs:label "Dental plain X-ray bitewing (procedure)" .
+
+pho_data:survey a pho:ObservationCategory ;
+    rdfs:label "Survey" .
+
+pho_data:vital-signs a pho:ObservationCategory ;
+    rdfs:label "Vital signs" .
+
+pho_data:laboratory a pho:ObservationCategory ;
+    rdfs:label "Laboratory" .
+
+pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 a fhir:Encounter ;
+    pho:id "ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02" ;
+    fhir:subject pho:self .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Carlos Fernão Tavares" ;
+    pho:id "ab0a028c-ee6d-3846-5427-9dce62b158a9" .
+

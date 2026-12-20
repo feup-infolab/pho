@@ -1,0 +1,10 @@
+SELECT ?id ?start ?end
+WHERE { ?procedure a fhir:Procedure;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+                     fhir:occurrence ?interval.
+        ?interval time:hasBeginning ?instantStart;
+                  time:hasEnd ?instantEnd .
+        ?instantEnd time:inXSDDate ?end .
+        ?instantStart time:inXSDDate ?start .
+}

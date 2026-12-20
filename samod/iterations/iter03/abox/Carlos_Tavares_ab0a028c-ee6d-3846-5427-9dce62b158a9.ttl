@@ -1,0 +1,107 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:condition_ab0a028c-ee6d-3846-5972-a1e2dbcf9421 a fhir:Condition ;
+    pho:id "ab0a028c-ee6d-3846-5972-a1e2dbcf9421" ;
+    pho:recordedDate "2025-07-29T17:28:30+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:resolved ;
+    fhir:code <http://snomed.info/sct/66383009> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:onset pho_data:instant_2025-07-29T17%3A28%3A30%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:condition_ab0a028c-ee6d-3846-a245-ade5205b04ab a fhir:Condition ;
+    pho:id "ab0a028c-ee6d-3846-a245-ade5205b04ab" ;
+    pho:recordedDate "2023-07-18T14:57:44+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/59621000> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-a3cc-d0d2970a4788 ;
+    fhir:onset pho_data:instant_2023-07-18T14%3A57%3A44%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:condition_ab0a028c-ee6d-3846-f147-8fe4cc3dabcd a fhir:Condition ;
+    pho:id "ab0a028c-ee6d-3846-f147-8fe4cc3dabcd" ;
+    pho:recordedDate "2017-07-11T17:47:48+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:resolved ;
+    fhir:code <http://snomed.info/sct/66383009> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-a932-ba00eed39d00 ;
+    fhir:onset pho_data:instant_2017-07-11T17%3A47%3A48%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:condition_ab0a028c-ee6d-3846-f717-a5597378dc56 a fhir:Condition ;
+    pho:id "ab0a028c-ee6d-3846-f717-a5597378dc56" ;
+    pho:recordedDate "2025-07-29T15:45:38+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/446654005> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 ;
+    fhir:onset pho_data:instant_2025-07-29T15%3A45%3A38%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:condition_ab0a028c-ee6d-3846-f98a-c4cf2ab71f3b a fhir:Condition ;
+    pho:id "ab0a028c-ee6d-3846-f98a-c4cf2ab71f3b" ;
+    pho:recordedDate "2025-08-12T17:55:58+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:resolved ;
+    fhir:code <http://snomed.info/sct/278588009> ;
+    fhir:encounter pho_data:encounter_ab0a028c-ee6d-3846-1881-bdecc585f38b ;
+    fhir:onset pho_data:instant_2025-08-12T17%3A55%3A58%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:encounter_ab0a028c-ee6d-3846-1881-bdecc585f38b a fhir:Encounter ;
+    pho:id "ab0a028c-ee6d-3846-1881-bdecc585f38b" ;
+    fhir:subject pho:self .
+
+pho_data:encounter_ab0a028c-ee6d-3846-a3cc-d0d2970a4788 a fhir:Encounter ;
+    pho:id "ab0a028c-ee6d-3846-a3cc-d0d2970a4788" ;
+    fhir:subject pho:self .
+
+pho_data:encounter_ab0a028c-ee6d-3846-a932-ba00eed39d00 a fhir:Encounter ;
+    pho:id "ab0a028c-ee6d-3846-a932-ba00eed39d00" ;
+    fhir:subject pho:self .
+
+pho_data:instant_2017-07-11T17%3A47%3A48%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2017-07-11"^^xsd:date .
+
+pho_data:instant_2023-07-18T14%3A57%3A44%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2023-07-18"^^xsd:date .
+
+pho_data:instant_2025-07-29T15%3A45%3A38%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-29"^^xsd:date .
+
+pho_data:instant_2025-07-29T17%3A28%3A30%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-29"^^xsd:date .
+
+pho_data:instant_2025-08-12T17%3A55%3A58%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-12"^^xsd:date .
+
+<http://snomed.info/sct/278588009> a pho:ConditionCode ;
+    rdfs:label "Fractured dental filling (finding)" .
+
+<http://snomed.info/sct/446654005> a pho:ConditionCode ;
+    rdfs:label "Refugee (person)" .
+
+<http://snomed.info/sct/59621000> a pho:ConditionCode ;
+    rdfs:label "Essential hypertension (disorder)" .
+
+pho_data:active a pho:ClinicalStatus .
+
+pho_data:encounter_ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02 a fhir:Encounter ;
+    pho:id "ab0a028c-ee6d-3846-3f0c-e7e9a3ecdb02" ;
+    fhir:subject pho:self .
+
+<http://snomed.info/sct/66383009> a pho:ConditionCode ;
+    rdfs:label "Gingivitis (disorder)" .
+
+pho_data:resolved a pho:ClinicalStatus .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Carlos Fernão Tavares" ;
+    pho:id "ab0a028c-ee6d-3846-5427-9dce62b158a9" .
+

@@ -1,0 +1,7 @@
+SELECT ?id ?organizationName
+WHERE { ?encounter a fhir:Encounter;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:serviceProvider ?organization .
+		?organization pho:name ?organizationName .
+}

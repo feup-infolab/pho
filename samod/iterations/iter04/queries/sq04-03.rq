@@ -1,0 +1,7 @@
+SELECT ?id ?additionalInstruction
+WHERE { ?prescription a fhir:MedicationPrescription;
+			fhir:subject pho:self ;
+                        pho:id ?id ;
+		        fhir:dosageInstruction ?dosage .
+        ?dosage fhir:additionalInstruction ?additionalInstruction .
+}

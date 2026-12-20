@@ -1,0 +1,5 @@
+SELECT ?id
+WHERE { ?procedure a fhir:Procedure;
+					 fhir:subject pho:self ;
+		             pho:id ?id .
+}

@@ -1,0 +1,114 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:procedure_dcaaca7d-ebef-039b-02a0-f7ed49fa4d5e a fhir:Procedure ;
+    pho:id "dcaaca7d-ebef-039b-02a0-f7ed49fa4d5e" ;
+    fhir:code <http://snomed.info/sct/763302001> ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:occurrence pho_data:interval_dcaaca7d-ebef-039b-02a0-f7ed49fa4d5e ;
+    fhir:subject pho:self .
+
+pho_data:procedure_dcaaca7d-ebef-039b-4e3a-2e646f9a5ac3 a fhir:Procedure ;
+    pho:id "dcaaca7d-ebef-039b-4e3a-2e646f9a5ac3" ;
+    fhir:code <http://snomed.info/sct/428211000124100> ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:occurrence pho_data:interval_dcaaca7d-ebef-039b-4e3a-2e646f9a5ac3 ;
+    fhir:subject pho:self .
+
+pho_data:procedure_dcaaca7d-ebef-039b-6596-402413dfdd09 a fhir:Procedure ;
+    pho:id "dcaaca7d-ebef-039b-6596-402413dfdd09" ;
+    fhir:code <http://snomed.info/sct/710841007> ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:occurrence pho_data:interval_dcaaca7d-ebef-039b-6596-402413dfdd09 ;
+    fhir:subject pho:self .
+
+pho_data:procedure_dcaaca7d-ebef-039b-71ea-7aee263393d3 a fhir:Procedure ;
+    pho:id "dcaaca7d-ebef-039b-71ea-7aee263393d3" ;
+    fhir:code <http://snomed.info/sct/73761001> ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-0116-57f52c88f92d ;
+    fhir:occurrence pho_data:interval_dcaaca7d-ebef-039b-71ea-7aee263393d3 ;
+    fhir:subject pho:self .
+
+pho_data:procedure_dcaaca7d-ebef-039b-b63f-9830e6569ea3 a fhir:Procedure ;
+    pho:id "dcaaca7d-ebef-039b-b63f-9830e6569ea3" ;
+    fhir:code <http://snomed.info/sct/710824005> ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:occurrence pho_data:interval_dcaaca7d-ebef-039b-b63f-9830e6569ea3 ;
+    fhir:subject pho:self .
+
+pho_data:encounter_dcaaca7d-ebef-039b-0116-57f52c88f92d a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-0116-57f52c88f92d" ;
+    fhir:subject pho:self .
+
+pho_data:instant_2025-01-06T11%3A03%3A11%2B00%3A00 a time:Instant ;
+    time:inXSDDate "2025-01-06"^^xsd:date .
+
+pho_data:instant_2025-01-06T11%3A29%3A57%2B00%3A00 a time:Instant ;
+    time:inXSDDate "2025-01-06"^^xsd:date .
+
+pho_data:instant_2025-08-27T11%3A08%3A43%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-27"^^xsd:date .
+
+pho_data:instant_2025-08-27T12%3A48%3A29%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-27"^^xsd:date .
+
+pho_data:interval_dcaaca7d-ebef-039b-02a0-f7ed49fa4d5e a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-08-27T12%3A19%3A38%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-08-27T12%3A48%3A29%2B01%3A00 .
+
+pho_data:interval_dcaaca7d-ebef-039b-4e3a-2e646f9a5ac3 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-08-27T12%3A05%3A39%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-08-27T12%3A19%3A38%2B01%3A00 .
+
+pho_data:interval_dcaaca7d-ebef-039b-6596-402413dfdd09 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-08-27T11%3A42%3A26%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-08-27T12%3A05%3A39%2B01%3A00 .
+
+pho_data:interval_dcaaca7d-ebef-039b-71ea-7aee263393d3 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-01-06T11%3A03%3A11%2B00%3A00 ;
+    time:hasEnd pho_data:instant_2025-01-06T11%3A29%3A57%2B00%3A00 .
+
+pho_data:interval_dcaaca7d-ebef-039b-b63f-9830e6569ea3 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-08-27T11%3A08%3A43%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-08-27T11%3A42%3A26%2B01%3A00 .
+
+<http://snomed.info/sct/428211000124100> a pho:ProcedureCode ;
+    rdfs:label "Assessment of substance use (procedure)" .
+
+<http://snomed.info/sct/710824005> a pho:ProcedureCode ;
+    rdfs:label "Assessment of health and social care needs (procedure)" .
+
+<http://snomed.info/sct/710841007> a pho:ProcedureCode ;
+    rdfs:label "Assessment of anxiety (procedure)" .
+
+<http://snomed.info/sct/73761001> a pho:ProcedureCode ;
+    rdfs:label "Colonoscopy (procedure)" .
+
+<http://snomed.info/sct/763302001> a pho:ProcedureCode ;
+    rdfs:label "Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure)" .
+
+pho_data:instant_2025-08-27T11%3A42%3A26%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-27"^^xsd:date .
+
+pho_data:instant_2025-08-27T12%3A05%3A39%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-27"^^xsd:date .
+
+pho_data:instant_2025-08-27T12%3A19%3A38%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-08-27"^^xsd:date .
+
+pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-9330-cf3bb3b92d85" ;
+    fhir:subject pho:self .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Bárbara Branca Fernandes" ;
+    pho:id "dcaaca7d-ebef-039b-b092-75e8dbf4f849" .
+

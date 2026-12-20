@@ -1,0 +1,13 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho:self pho:birthDate "1992-02-18"^^xsd:date ;
+    pho:humanName "Carlos Fernão Tavares" ;
+    pho:id "ab0a028c-ee6d-3846-5427-9dce62b158a9" ;
+    fhir:gender pho_data:male .

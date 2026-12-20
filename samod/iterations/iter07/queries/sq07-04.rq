@@ -1,0 +1,6 @@
+SELECT ?id ?sex
+WHERE { ?familyMemberHistory a fhir:FamilyMemberHistory;
+							   fhir:patient pho:self ;
+		            		   pho:id ?id ;
+                    		   fhir:sex ?sex .
+}

@@ -1,0 +1,11 @@
+SELECT ?id ?age ?unit
+WHERE { ?familyMemberHistory a fhir:FamilyMemberHistory;
+					           fhir:patient pho:self ;
+		                       pho:id ?id ;
+                               fhir:condition ?condition .
+        ?condition fhir:onset ?onsetAge .
+        ?onsetAge pho:value ?age .
+        OPTIONAL {
+            ?onsetAge pho:unit ?unit .
+        }
+}

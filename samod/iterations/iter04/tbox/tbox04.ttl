@@ -1,0 +1,568 @@
+@base <http://example.org/core/>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix pho: <http://example.org/core/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix time: <http://www.w3.org/2006/time#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix mod: <https://w3id.org/mod#>.
+
+<> rdf:type owl:Ontology;
+  rdfs:label "PHO Core Modelet - Iteration 4"@en,
+    "PHO Minimodelo de Base - Iteração 4"@pt;
+  mod:createdWith <https://chowlk.linkeddata.es/>.
+
+#################################
+#    Object Properties
+#################################
+## fhir:subject
+fhir:subject rdf:type owl:ObjectProperty;
+  rdfs:comment "Identifica o utente ou o grupo que motivou a criação do episódio."@pt,
+    "The patient or group related to this appointment/encounter. In some use-cases the patient MAY not be present, such as a case meeting about a patient between several practitioners or a careteam."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Subject"@en, "Sujeito"@pt.
+
+## fhir:medication
+fhir:medication rdf:type owl:ObjectProperty;
+  rdfs:comment "Administered medication."@en, "Medicamento administrado."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Medication"@en, "Medicamento"@pt.
+
+## fhir:occurence
+fhir:occurence rdf:type owl:ObjectProperty;
+  rdfs:comment "Specific date/time or interval of time during which the administration took place (or did not take place)."@en,
+    "Data e hora específicas ou intervalo de tempo durante o qual a administração ocorreu (ou não ocorreu)."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Occurence"@en, "Ocurrência"@pt.
+
+## fhir:encounter
+fhir:encounter rdf:type owl:ObjectProperty;
+  rdfs:label "Encounter"@en, "Consulta"@pt;
+  rdfs:comment "The Encounter during which this Condition was created."@en,
+    "A Consulta durante o qual esta Condição foi criada."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:requester
+fhir:requester rdf:type owl:ObjectProperty;
+  rdfs:comment "Who requested the Request."@en,
+    "Quem requisitou a prescrição."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Requester"@en, "Requisitante"@pt.
+
+## fhir:doseAndRate
+fhir:doseAndRate rdf:type owl:ObjectProperty;
+  rdfs:comment "Amount of medication administered, to be administered or typical amount to be administered."@en,
+    "Quantidade de medicamento administrada, a administrar ou quantidade habitual a administrar."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Dose and rate"@en, "Dose e débito"@pt.
+
+## fhir:dosageInstruction
+fhir:dosageInstruction rdf:type owl:ObjectProperty;
+  rdfs:comment "Specific instructions for how the medication should be taken."@en,
+    "Instruções específicas sobre como o medicamento deve ser tomado."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Dose instruction"@en, "Instrução de dose"@pt.
+
+## fhir:timing
+fhir:timing rdf:type owl:ObjectProperty;
+  rdfs:comment "When medication should be administered."@en,
+    "Quando se deve administrar a medicação."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Timing"@en, "Tempo"@pt.
+
+## fhir:repeat
+fhir:repeat rdf:type owl:ObjectProperty;
+  rdfs:comment "A set of rules that describe when the event is scheduled."@en,
+    "Um conjunto de regras que descrevem quando o evento está agendado."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Repeat"@en, "Repetição"@pt.
+
+## fhir:periodUnit
+fhir:periodUnit rdf:type owl:ObjectProperty;
+  rdfs:comment "The units of time for the period in UCUM units."@en,
+    "As unidades de tempo para o período, expressas em unidades UCUM."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Period unit"@en, "Unidade de período"@pt.
+
+## fhir:additionalInstruction
+fhir:additionalInstruction rdf:type owl:ObjectProperty;
+  rdfs:comment "Supplemental instructions to the patient on how to take the medication  (e.g. \"with meals\" or\"take half to one hour before food\") or warnings for the patient about the medication (e.g. \"may cause drowsiness\" or \"avoid exposure of skin to direct sunlight or sunlamps\")."@en,
+    "Instruções adicionais para o utente sobre como tomar o medicamento  (por exemplo, \"com as refeições\" ou \"tomar meia a uma hora antes das refeições\") ou avisos para o utente sobre o medicamento (por exemplo, \"pode causar sonolência\" ou \"evitar a exposição da pele à luz solar direta ou a lâmpadas de sol\")."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Additional instruction"@en, "Instrução adicional"@pt.
+
+#################################
+#    Data Properties
+#################################
+## time:inXSDDate
+time:inXSDDate rdf:type owl:DatatypeProperty;
+  rdfs:domain time:Instant;
+  rdfs:range xsd:date;
+  rdfs:isDefinedBy time:;
+  rdfs:label "Date"@en, "Data"@pt;
+  rdfs:comment "Position of an instant, expressed using xsd:date."@en,
+    "Posição de um instante, expresso através de xsd:date."@pt.
+
+## pho:humanName
+pho:humanName rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Person;
+  rdfs:range xsd:string;
+  rdfs:comment "A string that represents a person's legal or preferred name."@en,
+    "Uma sequência de caracteres que representa o nome legal ou preferido de uma pessoa."@pt;
+  rdfs:label "Human name"@en, "Nome humano"@pt.
+
+## pho:id
+pho:id rdf:type owl:DatatypeProperty;
+  rdfs:domain [
+    rdf:type owl:Class;
+    owl:unionOf (
+      fhir:MedicationAdministration
+      fhir:MedicationRequest
+      fhir:Patient
+      fhir:Practitioner
+      fhir:Encounter
+    );
+  ];
+  rdfs:range xsd:string;
+  rdfs:comment "Any combination of letters, numerals, \"-\" and \".\", with a length limit of 64 characters.  (This might be an integer, an unprefixed OID, UUID or any other identifier pattern that meets these constraints.)  Ids are case-insensitive."@en,
+    "Qualquer combinação de letras, algarismos, \"-\" e \".\", com um limite de 64 caracteres. (Pode tratar-se de um número inteiro, de um OID sem prefixo, de um UUID ou de qualquer outro padrão de identificador que cumpra estas restrições). Os identificadores não distinguem maiúsculas de minúsculas."@pt;
+  rdfs:label "Identificador"@pt, "Identifier"@en;
+  rdfs:isDefinedBy fhir:.
+
+## pho:text
+pho:text rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Dosage;
+  rdfs:range xsd:string;
+  rdfs:comment "Free text dosage instructions."@en,
+    "Instruções de dosagem em texto livre."@pt;
+  rdfs:label "Text"@en, "Texto"@pt.
+
+## pho:sequence
+pho:sequence rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Dosage;
+  rdfs:range xsd:integer;
+  rdfs:comment "The order of the dosage instructions."@en,
+    "A ordem das instruções de dosagem."@pt;
+  rdfs:label "Sequence"@en, "Sequência"@pt.
+
+## pho:patientInstruction
+pho:patientInstruction rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Dosage;
+  rdfs:range xsd:string;
+  rdfs:comment "Instructions in terms that are understood by the patient or consumer."@en,
+    "Instruções redigidas em termos compreensíveis para o utente."@pt;
+  rdfs:label "Patient instruction"@en, "Instrução para o utente"@pt.
+
+## pho:value
+pho:value rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:SimpleQuantity;
+  rdfs:range xsd:decimal;
+  rdfs:comment "Numerical value (with implicit precision)."@en,
+    "Valor numérico (com precisão implícita)."@pt;
+  rdfs:label "Value"@en, "Valor"@pt.
+
+## pho:unit
+pho:unit rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:SimpleQuantity;
+  rdfs:range xsd:string;
+  rdfs:comment "Unit representation."@en, "Representação da unidade."@pt;
+  rdfs:label "Unit"@en, "Unidade"@pt.
+
+## pho:frequency
+pho:frequency rdf:type owl:DatatypeProperty;
+  rdfs:domain pho:TimingRepeat;
+  rdfs:range xsd:positiveInteger;
+  rdfs:comment "Indicates the number of repetitions that should occur within a period. I.e. Event occurs frequency times per period."@en,
+    "Indica o número de repetições que devem ocorrer num determinado período. Ou seja, o evento ocorre \"frequência\" vezes por período."@pt;
+  rdfs:label "Frequency"@en, "Frequência"@pt.
+
+## pho:period
+pho:period rdf:type owl:DatatypeProperty;
+  rdfs:domain pho:TimingRepeat;
+  rdfs:range xsd:decimal;
+  rdfs:comment "The duration to which the frequency applies. I.e. Event occurs frequency times per period."@en,
+    "O período de tempo a que a frequência se aplica. Ou seja, o evento ocorre \"frequência\" vezes por período."@pt;
+  rdfs:label "Period"@en, "Período"@pt.
+
+#################################
+#    Classes
+#################################
+## fhir:MedicationRequest
+fhir:MedicationRequest rdf:type owl:Class;
+  rdfs:subClassOf prov:Entity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:medication;
+    owl:allValuesFrom pho:MedicationCode;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:medication;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:allValuesFrom fhir:Encounter;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:requester;
+    owl:allValuesFrom fhir:Practitioner;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:requester;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:dosageInstruction;
+    owl:allValuesFrom fhir:Dosage;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "An order or request for both supply of the medication and the instructions for administration of the medication to a patient. The resource is called \"MedicationRequest\" rather than \"MedicationPrescription\" or \"MedicationOrder\" to generalize the use across inpatient and outpatient settings, including care plans, etc., and to harmonize with workflow patterns."@en,
+    "Uma prescrição ou pedido que abrange tanto o fornecimento do medicamento como as instruções para a sua administração a um utente. O recurso denomina-se \"MedicationRequest\" em vez de \"MedicationPrescription\" ou \"MedicationOrder\" para generalizar a sua utilização em contextos de internamento e de ambulatório, incluindo planos de cuidados, etc., e para se harmonizar com os padrões de fluxo de trabalho."@pt;
+  rdfs:label "Medication request"@en, "Requisição de medicamento"@pt.
+
+## pho:MedicationPrescription
+pho:MedicationPrescription rdf:type owl:Class;
+  rdfs:subClassOf fhir:MedicationRequest;
+  rdfs:label "Medication prescription"@en, "Prescrição"@pt;
+  rdfs:comment "Instructions for administration of the medication to a patient."@en,
+    "Instruções para administração de medicação a utente."@pt,
+    "Um agente é algo que possui algum tipo de responsabilidade pela ocorrência de uma atividade, pela existência de uma entidade ou pela atividade de outro agente."@pt.
+
+## prov:Agent
+prov:Agent rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Agent"@en, "Agente"@pt;
+  rdfs:comment "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity."@en,
+    "Um agente é algo que possui algum tipo de responsabilidade pela ocorrência de uma atividade, pela existência de uma entidade ou pela atividade de outro agente."@pt.
+
+## time:TemporalEntity
+time:TemporalEntity rdf:type owl:Class;
+  rdfs:comment "A temporal interval or instant."@en,
+    "Um intervalo de tempo ou instante."@pt;
+  rdfs:isDefinedBy time:;
+  rdfs:label "Entidade temporal"@pt, "Temporal entity"@en.
+
+## prov:Activity
+prov:Activity rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Activity"@en, "Atividade"@pt;
+  rdfs:comment "An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities."@en,
+    "Uma atividade é algo que ocorre ao longo de um período de tempo e que atua sobre ou em conjunto com entidades; pode incluir o consumo, processamento, transformação, modificação, relocalização, utilização ou geração de entidades."@pt.
+
+## pho:MedicationCode
+pho:MedicationCode rdf:type owl:Class;
+  rdfs:comment "Medication to be taken."@en, "Medicação a tomar."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Medication code"@en, "Código do medicamento";
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## fhir:CodeableConcept
+fhir:CodeableConcept rdf:type owl:Class;
+  rdfs:subClassOf fhir:DataType;
+  rdfs:comment "A concept that may be defined by a formal reference to a terminology or ontology or may be provided by text."@en,
+    "Um conceito que pode ser definido através de uma referência formal a uma terminologia ou ontologia, ou que pode ser descrito por texto."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Codeable concept"@en, "Conceito codificável"@pt.
+
+## prov:Entity
+prov:Entity rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Entity"@en, "Entidade"@pt;
+  rdfs:comment "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary."@en,
+    "Uma entidade é uma coisa física, digital, conceptual ou de outro tipo, com alguns aspetos fixos; as entidades podem ser reais ou imaginárias."@pt.
+
+## time:Instant
+time:Instant rdf:type owl:Class;
+  rdfs:subClassOf time:TemporalEntity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty time:inXSDDate;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:comment "A temporal entity with zero extent or duration."@en,
+    "Uma entidade temporal com extensão ou duração nula."@pt;
+  rdfs:isDefinedBy time:;
+  rdfs:label "Time instant"@en, "Instante"@pt.
+
+## fhir:Person
+fhir:Person rdf:type owl:Class;
+  rdfs:subClassOf prov:Agent;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:humanName;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:comment "Demographics and administrative information about a person independent of a specific health-related context."@en,
+    "Informações demográficas e administrativas sobre uma pessoa, indepentes de um contexto específico relacionado com a saúde."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Person"@en, "Pessoa"@pt.
+
+## fhir:MedicationAdministration
+fhir:MedicationAdministration rdf:type owl:Class;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:medication;
+    owl:allValuesFrom pho:MedicationCode;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:medication;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:occurence;
+    owl:allValuesFrom time:Instant;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:occurence;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:allValuesFrom fhir:Encounter;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:encounter;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf prov:Activity;
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "When a patient actually consumes a medicine, or it is otherwise administered to them."@en,
+    "Quando um utente ingere efetivamente um medicamento ou este lhe é administrado de outra forma."@pt;
+  rdfs:label "Medication Administration"@en, "Administração de medicamento"@pt.
+
+## fhir:Patient
+fhir:Patient rdf:type owl:Class;
+  rdfs:subClassOf fhir:Person;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  owl:equivalentClass [
+    rdf:type owl:Class;
+    owl:oneOf ( pho:self );
+  ];
+  rdfs:comment "Dados demográficos e outras informações administrativas sobre uma pessoa ou um animal que receba cuidados ou outros serviços relacionados com a saúde."@pt,
+    "Demographics and other administrative information about an individual or animal receiving care or other health-related services."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Patient"@en, "Utente"@pt.
+
+## fhir:Practitioner
+fhir:Practitioner rdf:type owl:Class;
+  rdfs:subClassOf fhir:Person;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  owl:disjointWith fhir:Patient;
+  rdfs:comment "A person who is directly or indirectly involved in the provisioning of healthcare or related services."@en,
+    "Uma pesoa que está direta ou indiretamente envolvida na prestação de cuidados de saúde ou de serviços relacionados."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Practitioner"@en, "Profissional"@pt.
+
+## fhir:Encounter
+fhir:Encounter rdf:type owl:Class;
+  rdfs:subClassOf prov:Activity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:allValuesFrom fhir:Patient;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:subject;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:comment "An interaction between healthcare provider(s), and/or patient(s) for the purpose of providing healthcare service(s) or assessing the health status of patient(s)."@en,
+    "Uma interação entre profissionais ou entre utentes e profissionais com o objetivo de avaliar o estado de saúde de um utente. A definição transversal deste recurso permite, assim, a existência de uma visão única relativamente aos atributos que o caracterizam e que se afiguram como relevantes no âmbito da partilha de informação entre sistemas."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Consulta"@pt, "Encounter"@en.
+
+## fhir:Dosage
+fhir:Dosage rdf:type owl:Class;
+  rdfs:subClassOf fhir:DataType;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:doseAndRate;
+    owl:allValuesFrom fhir:SimpleQuantity;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:additionalInstruction;
+    owl:allValuesFrom pho:AdditionalDosageInstruction;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:text;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:sequence;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:patientInstruction;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "Indicates how the medication is/was taken or should be taken by the patient."@en,
+    "Indica como o medicamento é/foi tomado ou deve ser tomado pelo utente."@pt;
+  rdfs:label "Dosage"@en, "Dosagem"@pt.
+
+## fhir:DataType
+fhir:DataType rdf:type owl:Class;
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "The base class for all re-useable types defined as part of the FHIR Specification."@en,
+    "A classe base para todos os tipos reutilizáveis definidos no âmbito da Especificação FHIR."@pt;
+  rdfs:label "Data type"@en, "Tipo de dados"@pt.
+
+## fhir:SimpleQuantity
+fhir:SimpleQuantity rdf:type owl:Class;
+  rdfs:subClassOf fhir:DataType;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:timing;
+    owl:allValuesFrom fhir:Timing;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:value;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:unit;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "A fixed measured amount."@en, "Uma quantidade fixa e medida."@pt;
+  rdfs:label "Simple quantity"@en, "Quantidade simples"@pt.
+
+## fhir:Timing
+fhir:Timing rdf:type owl:Class;
+  rdfs:subClassOf fhir:DataType;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:repeat;
+    owl:allValuesFrom pho:TimingRepeat;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "Specifies an event that may occur multiple times. Timing schedules are used to record when things are planned, expected or requested to occur. The most common usage is in dosage instructions for medications."@en,
+    "Especifica um evento que pode ocorrer várias vezes. Os horários são utilizados para registar quando se planeia, espera ou solicita que algo ocorra. A utilização mais comum é nas instruções de dosagem de medicamentos."@pt;
+  rdfs:label "Timing"@en, "Tempo"@pt.
+
+## pho:TimingRepeat
+pho:TimingRepeat rdf:type owl:Class;
+  rdfs:subClassOf fhir:DataType;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:periodUnit;
+    owl:allValuesFrom pho:UnitsOfTime;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:periodUnit;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:frequency;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:period;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:isDefinedBy fhir:;
+  rdfs:comment "A set of rules that describe when the event is scheduled."@en,
+    "Um conjunto de regras que descrevem quando o evento está agendado."@pt;
+  rdfs:label "Timing repeat"@en, "Repetição de tempo"@pt.
+
+## pho:AdditionalDosageInstruction
+pho:AdditionalDosageInstruction rdf:type owl:Class;
+  rdfs:comment "Supplemental instruction or warnings to the patient - e.g. \"with meals\", \"may cause \"."@en,
+    "Instruções ou avisos adicionais para o utente - por exemplo, \"com as refeições\", \"pode causar...\"."@pt;
+  rdfs:label "Additional dosage instruction"@en,
+    "Instrução de dosagem adicional"@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:UnitsOfTime
+pho:UnitsOfTime rdf:type owl:Class;
+  rdfs:comment "A unit of time (units from UCUM)."@en,
+    "Uma unidade de tempo (unidades da UCUM)."@pt;
+  rdfs:label "Units of time"@en, "Unidades de tempo"@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+#################################
+#    Instances
+#################################
+## pho:self
+pho:self rdf:type owl:NamedIndividual.
+
+#################################
+#    General Axioms
+#################################
+[ rdf:type owl:AllDisjointClasses;
+  owl:members (
+    prov:Agent
+    time:TemporalEntity
+    prov:Activity
+    fhir:DataType
+    prov:Entity
+  );
+].
+
+[ rdf:type owl:AllDisjointClasses;
+  owl:members (
+    pho:MedicationCode
+    pho:AdditionalDosageInstruction
+    pho:UnitsOfTime
+  );
+].
+

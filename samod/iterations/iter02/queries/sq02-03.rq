@@ -1,0 +1,8 @@
+SELECT ?id ?locationName
+WHERE { ?appointment a fhir:Appointment;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:location ?location .
+		?location fhir:partOf* ?relatedLocation .
+		?relatedLocation pho:locationName ?locationName .
+}

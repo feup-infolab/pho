@@ -1,0 +1,10 @@
+SELECT ?id ?start ?end
+WHERE { ?encounter a fhir:Encounter;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 fhir:actualPeriod ?interval .
+		?interval time:hasBeginning ?instantStart ;
+                  time:hasEnd ?instantEnd;.
+        ?instantStart time:inXSDDateTimeStamp ?start .
+        ?instantEnd time:inXSDDateTimeStamp ?end .
+}

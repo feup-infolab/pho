@@ -1,0 +1,6 @@
+SELECT ?id ?class
+WHERE { ?encounter a fhir:Encounter;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 w5:class ?class .
+}

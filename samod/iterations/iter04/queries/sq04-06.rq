@@ -1,0 +1,12 @@
+SELECT ?id ?frequency ?period ?periodUnit
+WHERE { ?prescription a fhir:MedicationPrescription;
+					 fhir:subject pho:self ;
+                     pho:id ?id ;
+		             fhir:dosageInstruction ?dosage .
+        ?dosage fhir:doseAndRate ?simpleQuantity .
+        ?simpleQuantity fhir:timing ?timing .
+        ?timing fhir:repeat ?timingRepeat .
+        ?timingRepeat pho:frequency ?frequency ;
+                      pho:period ?period ;
+                      pho:periodUnit ?periodUnit .
+}

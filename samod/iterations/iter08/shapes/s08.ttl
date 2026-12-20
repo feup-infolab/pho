@@ -1,0 +1,123 @@
+@prefix pho-sh: <http://example.org/shapes#>.
+@prefix pho: <http://example.org/core/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix fhir: <http://hl7.org/fhir/>.
+
+# Shape for fhir:AllergyIntolerance
+pho-sh:AllergyIntoleranceShape a sh:NodeShape;
+  sh:targetClass fhir:AllergyIntolerance;
+  # Category must be a pho:AllergyIntoleranceCategory
+  sh:property [
+    sh:path fhir:category;
+    sh:class pho:AllergyIntoleranceCategory;
+    sh:message "The category of an allergy intolerance must be an instance of pho:AllergyIntoleranceCategory."@en;
+    sh:message "A categoria de uma alergia deve ser uma instância de pho:AllergyIntoleranceCategory."@pt;
+  ];
+  # At most one clinical status
+  sh:property [
+    sh:path fhir:clinicalStatus;
+    sh:maxCount 1;
+    sh:message "An allergy intolerance may have at most one clinical status."@en;
+    sh:message "Uma alergia pode ter, no máximo, um estado clínicio."@pt;
+  ];
+  # Clinical status must be pho:ClinicalStatus
+  sh:property [
+    sh:path fhir:clinicalStatus;
+    sh:class pho:ClinicalStatus;
+    sh:message "The clinical status of an allergy intolerance must be an instance of pho:ClinicalStatus."@en;
+    sh:message "O estado clínico de uma alergia deve ser uma instância de pho:ClinicalStatus."@pt;
+  ];
+  # At most one code
+  sh:property [
+    sh:path fhir:code;
+    sh:maxCount 1;
+    sh:message "An allergy intolerance may have at most one code."@en;
+    sh:message "Uma alergia pode ter, no máximo, um código."@pt;
+  ];
+  # Code must be a pho:AllergyIntoleranceCode
+  sh:property [
+    sh:path fhir:code;
+    sh:class pho:AllergyIntoleranceCode;
+    sh:message "The code of an allergy intolerance must be an instance of pho:AllergyIntoleranceCode."@en;
+    sh:message "O código de uma alergia deve ser uma instância de pho:AllergyIntoleranceCode."@pt;
+  ];
+  # At most one type
+  sh:property [
+    sh:path fhir:type;
+    sh:maxCount 1;
+    sh:message "An allergy intolerance may have at most one type."@en;
+    sh:message "Uma alergia pode ter, no máximo, um tipo."@pt;
+  ];
+  # Type must be a pho:AllergyIntoleranceType
+  sh:property [
+    sh:path fhir:type;
+    sh:class pho:AllergyIntoleranceType;
+    sh:message "The type of an allergy intolerance must be an instance of pho:AllergyIntoleranceType."@en;
+    sh:message "O tipo de uma alergia deve ser uma instância de pho:AllergyIntoleranceType."@pt;
+  ];
+  # At most one criticality
+  sh:property [
+    sh:path fhir:criticality;
+    sh:maxCount 1;
+    sh:message "An allergy intolerance may have at most one criticality."@en;
+    sh:message "Uma alergia pode ter, no máximo, uma criticidade."@pt;
+  ];
+  # Criticality must be pho:AllergyIntoleranceCriticality
+  sh:property [
+    sh:path fhir:criticality;
+    sh:class pho:AllergyIntoleranceCriticality;
+    sh:message "An allergy intolerance's criticality must be an instance of pho:AllergyIntoleranceCriticality."@en;
+    sh:message "A criticidade de uma alergia deve ser uma instância de pho:AllergyIntoleranceCriticality."@pt;
+  ];
+  # At most one recorded date
+  sh:property [
+    sh:path pho:recordedDate;
+    sh:maxCount 1;
+    sh:message "An allergy intolerance may have at most one recorded date."@en;
+    sh:message "Uma alergia pode ter, no máximo, uma data em que foi registada."@pt;
+  ];
+  # Recorded date must be xsd:dateTime
+  sh:property [
+    sh:path pho:recordedDate;
+    sh:message "The recorded date of an allergy intolerance must be of datetype xsd:dateTime."@en;
+    sh:message "A data registada de uma alergia deve ser do tipo de dados xsd:dateTime."@pt;
+  ].
+
+# Shape for fhir:Person
+pho-sh:PersonShape a sh:NodeShape;
+  sh:targetClass fhir:Person;
+  # Exactly one human name
+  sh:property [
+    sh:path pho:humanName;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A person must have a name."@en;
+    sh:message "Uma pessoa deve ter um nome."@pt;
+  ];
+  # Human name must be an xsd:string
+  sh:property [
+    sh:path pho:humanName;
+    sh:datatype xsd:string;
+    sh:message "A person's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma pessoa deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Patient
+pho-sh:PatientShape a sh:NodeShape;
+  sh:targetClass fhir:Patient;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A patient may have at most one identifier."@en;
+    sh:message "Um utente só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A patient's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um utente deve ser do tipo de dados xsd:string."@pt;
+  ].
+

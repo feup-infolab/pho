@@ -1,0 +1,218 @@
+@prefix pho-sh: <http://example.org/shapes#>.
+@prefix pho: <http://example.org/core/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+
+# Shape for fhir:FamilyMemberHistory
+pho-sh:FamilyMemberHistoryShape a sh:NodeShape;
+  sh:targetClass fhir:FamilyMemberHistory;
+  # Exactly one patient
+  sh:property [
+    sh:path fhir:patient;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:message "A family member history must refer to patient."@en;
+    sh:message "Um antecedente familiar deve referir-se a um paciente."@pt;
+  ];
+  # Patient must be a fhir:Patient
+  sh:property [
+    sh:path fhir:patient;
+    sh:class fhir:Patient;
+    sh:message "The patient a family member history refers to must be an instance of fhir:Patient."@en;
+    sh:message "O utente a que um antecedente familiar se refere deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # Condition must be a pho:FamilyMemberCondition
+  sh:property [
+    sh:path fhir:condition;
+    sh:class pho:FamilyMemberCondition;
+    sh:message "A conditioned referenced in a family member history must be an instance of pho:FamilyMemberCondition."@en;
+    sh:message "A condição referenciada num antecedente familiar deve ser uma instância de pho:FamilyMemberCondition."@pt;
+  ];
+  # At most one indication of deceased age
+  sh:property [
+    sh:path fhir:deceased;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:message "A family member history may at most have one deceased age."@en;
+    sh:message "Um antecedente familiar pode ter, no máximo, uma idade de falecimento."@pt;
+  ];
+  # Deceased age must be a fhir:Age
+  sh:property [
+    sh:path fhir:deceased;
+    sh:class fhir:Age;
+    sh:message "The patient a family member history refers to must be an instance of fhir:Patient."@en;
+    sh:message "O utente a que um antecedente familiar se refere deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # At most one sex
+  sh:property [
+    sh:path fhir:sex;
+    sh:maxCount 1;
+    sh:message "A family member history may at most have one referred sex."@en;
+    sh:message "Um antecedente familiar pode ter, no máximo, um sexo biológico referido."@pt;
+  ];
+  # Sex must be a pho:Gender
+  sh:property [
+    sh:path fhir:sex;
+    sh:class pho:Gender;
+    sh:message "The sex referred in a family member history must be an instance of pho:Gender."@en;
+    sh:message "O sexo biológico referido num antecedente familiar deve ser uma instância de pho:Gender."@pt;
+  ];
+  # Exactly one relationship
+  sh:property [
+    sh:path fhir:relationship;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:message "A family member history must have a relationship with the individual."@en;
+    sh:message "Um antecedente familiar deve referir a relação com o indíviduo."@pt;
+  ];
+  # Relationship must be a pho:Gender
+  sh:property [
+    sh:path fhir:relationship;
+    sh:class pho:Relationship;
+    sh:message "The relationship with the individual referred in a family member history must be an instance of pho:Relationship."@en;
+    sh:message "A relação com o indivíduo referida num antecedente familiar deve ser uma instância de pho:Relationship."@pt;
+  ];
+  # At most one generation
+  sh:property [
+    sh:path prov:generatedAtTime;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:message "A family member history may refer the time it was generated."@en;
+    sh:message "Um antecedente familiar pode ter, no máximo, uma data em que foi gerado."@pt;
+  ];
+  # Relationship must be a pho:Gender
+  sh:property [
+    sh:path prov:generatedAtTime;
+    sh:datatype xsd:dateTime;
+    sh:message "The date a family member history was generated must be of datatype xsd:dateTime."@en;
+    sh:message "A data em que o antecedente familiar foi gerado deve ser do tipo de dados xsd:dateTime."@pt;
+  ].
+
+# Shape for fhir:Quantity
+pho-sh:QuantityShape a sh:NodeShape;
+  sh:targetClass fhir:Quantity;
+  # At most one value
+  sh:property [
+    sh:path pho:value;
+    sh:maxCount 1;
+    sh:message "A quantity may have at most one value."@en;
+    sh:message "Uma quantidade pode ter, no máximo, um valor."@pt;
+  ];
+  # Value must be a xsd:decimal
+  sh:property [
+    sh:path pho:value;
+    sh:datatype xsd:decimal;
+    sh:message "The value of a quantity must be of datatype xsd:decimal."@en;
+    sh:message "O valor de uma quantidade deve ser do tipo de dados xsd:decimal."@pt;
+  ];
+  # At most one unit
+  sh:property [
+    sh:path pho:unit;
+    sh:maxCount 1;
+    sh:message "A quantity may have at most one unit."@en;
+    sh:message "Uma quantidade pode ter, no máximo, uma unidade."@pt;
+  ];
+  # Unit must be an xsd:string
+  sh:property [
+    sh:path pho:unit;
+    sh:datatype xsd:string;
+    sh:message "The unit of a quantity must be of datatype xsd:string."@en;
+    sh:message "A unidade de uma quantidade deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Age
+pho-sh:AgeShape a sh:NodeShape;
+  sh:targetClass fhir:Age;
+  # Value must be a xsd:positiveInteger
+  sh:property [
+    sh:path pho:value;
+    sh:datatype xsd:positiveInteger;
+    sh:message "The value of an age must be of datatype xsd:positiveInteger."@en;
+    sh:message "O valor de uma idade deve ser do tipo de dados xsd:positiveInteger."@pt;
+  ].
+
+# Shape for pho:FamilyMemberCondition
+pho-sh:FamilyMemberConditionShape a sh:NodeShape;
+  sh:targetClass pho:FamilyMemberCondition;
+  # At most one onset
+  sh:property [
+    sh:path fhir:onset;
+    sh:maxCount 1;
+    sh:message "A family member condition may have at most one onset age."@en;
+    sh:message "A condição de um familiar pode ter, no máximo, uma idade de surgimento."@pt;
+  ];
+  # Onset must be a fhir:Age
+  sh:property [
+    sh:path fhir:onset;
+    sh:class fhir:Age;
+    sh:message "The onset of a family member condition must be an instance of fhir:Age."@en;
+    sh:message "O surgimento de uma condição de um familiar deve ser uma instância de fhir:Age."@pt;
+  ];
+  # Outcome must be a pho:ConditionOutcome
+  sh:property [
+    sh:path fhir:outcome;
+    sh:class pho:ConditionOutcome;
+    sh:message "The outcome of a family member condition must be an instance of pho:ConditionOutcome."@en;
+    sh:message "O desfecho clínico de uma condição de um familiar deve ser uma instância de pho:ConditionOutcome."@pt;
+  ];
+  # Code must be a pho:ConditionCode
+  sh:property [
+    sh:path fhir:code;
+    sh:class pho:ConditionCode;
+    sh:message "The code of a family member condition must be an instance of pho:ConditionCode."@en;
+    sh:message "O código de uma condição de um familiar deve ser uma instância de pho:ConditionCode."@pt;
+  ];
+  # At most one contributed to death indication
+  sh:property [
+    sh:path pho:contributedToDeath;
+    sh:maxCount 1;
+    sh:message "A family member condition may have at most one indication of whether it contributed to the family member's death."@en;
+    sh:message "Uma condição de um familiar pode ter, no máximo, uma indicação sobre se contribui para o seu falecimento."@pt;
+  ];
+  # Contributed to death indication must be a xsd:boolean
+  sh:property [
+    sh:path pho:contributedToDeath;
+    sh:datatype xsd:boolean;
+    sh:message "The indication on whether a family member's condition contributed to their death must be of datatype xsd:boolean."@en;
+    sh:message "A indicação sobre se uma condição de um familiar contribui para o seu falecimento deve ser do tipo de dados xsd:boolean."@pt;
+  ].
+
+# Shape for fhir:Person
+pho-sh:PersonShape a sh:NodeShape;
+  sh:targetClass fhir:Person;
+  # Exactly one human name
+  sh:property [
+    sh:path pho:humanName;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A person must have a name."@en;
+    sh:message "Uma pessoa deve ter um nome."@pt;
+  ];
+  # Human name must be an xsd:string
+  sh:property [
+    sh:path pho:humanName;
+    sh:datatype xsd:string;
+    sh:message "A person's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma pessoa deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Patient
+pho-sh:PatientShape a sh:NodeShape;
+  sh:targetClass fhir:Patient;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A patient may have at most one identifier."@en;
+    sh:message "Um utente só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A patient's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um utente deve ser do tipo de dados xsd:string."@pt;
+  ].
+

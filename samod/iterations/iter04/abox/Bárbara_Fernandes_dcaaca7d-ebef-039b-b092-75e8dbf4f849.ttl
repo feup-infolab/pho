@@ -1,0 +1,138 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:prescription_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a fhir:MedicationPrescription ;
+    pho:id "dcaaca7d-ebef-039b-82e7-f8a381cd1e18" ;
+    fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 ;
+    fhir:medication <http://www.nlm.nih.gov/research/umls/rxnorm/314231> ;
+    fhir:requester pho_data:practitioner_9999993998 ;
+    fhir:subject pho:self .
+
+pho_data:prescription_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a fhir:MedicationPrescription ;
+    pho:id "dcaaca7d-ebef-039b-839f-5a7a35edaa76" ;
+    fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-839f-5a7a35edaa76 ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:medication <http://www.nlm.nih.gov/research/umls/rxnorm/310798> ;
+    fhir:requester pho_data:practitioner_9999986695 ;
+    fhir:subject pho:self .
+
+pho_data:prescription_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a fhir:MedicationPrescription ;
+    pho:id "dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4" ;
+    fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:medication <http://www.nlm.nih.gov/research/umls/rxnorm/314076> ;
+    fhir:requester pho_data:practitioner_9999986695 ;
+    fhir:subject pho:self .
+
+pho_data:prescription_dcaaca7d-ebef-039b-eed6-1ad6a022c893 a fhir:MedicationPrescription ;
+    pho:id "dcaaca7d-ebef-039b-eed6-1ad6a022c893" ;
+    fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-eed6-1ad6a022c893 ;
+    fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
+    fhir:medication <http://www.nlm.nih.gov/research/umls/rxnorm/308136> ;
+    fhir:requester pho_data:practitioner_9999986695 ;
+    fhir:subject pho:self .
+
+pho_data:dosage_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a fhir:Dosage ;
+    pho:sequence 1 ;
+    fhir:doseAndRate pho_data:quant_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 .
+
+pho_data:dosage_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a fhir:Dosage ;
+    pho:sequence 1 ;
+    fhir:doseAndRate pho_data:quant_dcaaca7d-ebef-039b-839f-5a7a35edaa76 .
+
+pho_data:dosage_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a fhir:Dosage ;
+    pho:sequence 1 ;
+    fhir:doseAndRate pho_data:quant_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 .
+
+pho_data:dosage_dcaaca7d-ebef-039b-eed6-1ad6a022c893 a fhir:Dosage ;
+    pho:sequence 1 ;
+    fhir:doseAndRate pho_data:quant_dcaaca7d-ebef-039b-eed6-1ad6a022c893 .
+
+pho_data:encounter_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5" ;
+    fhir:subject pho:self .
+
+pho_data:practitioner_9999993998 a fhir:Practitioner ;
+    pho:humanName "Dr. Fábio Castro" ;
+    pho:id "9999993998" .
+
+pho_data:quant_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a fhir:SimpleQuantity ;
+    pho:value 1.0 ;
+    fhir:timing pho_data:timing_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 .
+
+pho_data:quant_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a fhir:SimpleQuantity ;
+    pho:value 1.0 ;
+    fhir:timing pho_data:timing_dcaaca7d-ebef-039b-839f-5a7a35edaa76 .
+
+pho_data:quant_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a fhir:SimpleQuantity ;
+    pho:value 1.0 ;
+    fhir:timing pho_data:timing_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 .
+
+pho_data:quant_dcaaca7d-ebef-039b-eed6-1ad6a022c893 a fhir:SimpleQuantity ;
+    pho:value 1.0 ;
+    fhir:timing pho_data:timing_dcaaca7d-ebef-039b-eed6-1ad6a022c893 .
+
+pho_data:timingRepeat_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a pho:TimingRepeat ;
+    pho:frequency "1"^^xsd:positiveInteger ;
+    pho:period 1.0 ;
+    pho:periodUnit "d" .
+
+pho_data:timingRepeat_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a pho:TimingRepeat ;
+    pho:frequency "1"^^xsd:positiveInteger ;
+    pho:period 1.0 ;
+    pho:periodUnit "d" .
+
+pho_data:timingRepeat_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a pho:TimingRepeat ;
+    pho:frequency "1"^^xsd:positiveInteger ;
+    pho:period 1.0 ;
+    pho:periodUnit "d" .
+
+pho_data:timingRepeat_dcaaca7d-ebef-039b-eed6-1ad6a022c893 a pho:TimingRepeat ;
+    pho:frequency "1"^^xsd:positiveInteger ;
+    pho:period 1.0 ;
+    pho:periodUnit "d" .
+
+pho_data:timing_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a fhir:Timing ;
+    fhir:repeat pho_data:timingRepeat_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 .
+
+pho_data:timing_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a fhir:Timing ;
+    fhir:repeat pho_data:timingRepeat_dcaaca7d-ebef-039b-839f-5a7a35edaa76 .
+
+pho_data:timing_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a fhir:Timing ;
+    fhir:repeat pho_data:timingRepeat_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 .
+
+pho_data:timing_dcaaca7d-ebef-039b-eed6-1ad6a022c893 a fhir:Timing ;
+    fhir:repeat pho_data:timingRepeat_dcaaca7d-ebef-039b-eed6-1ad6a022c893 .
+
+<http://www.nlm.nih.gov/research/umls/rxnorm/308136> a pho:MedicationCode ;
+    rdfs:label "amLODIPine 2.5 MG Oral Tablet" .
+
+<http://www.nlm.nih.gov/research/umls/rxnorm/310798> a pho:MedicationCode ;
+    rdfs:label "Hydrochlorothiazide 25 MG Oral Tablet" .
+
+<http://www.nlm.nih.gov/research/umls/rxnorm/314076> a pho:MedicationCode ;
+    rdfs:label "lisinopril 10 MG Oral Tablet" .
+
+<http://www.nlm.nih.gov/research/umls/rxnorm/314231> a pho:MedicationCode ;
+    rdfs:label "Simvastatin 10 MG Oral Tablet" .
+
+pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 a fhir:Encounter ;
+    pho:id "dcaaca7d-ebef-039b-9330-cf3bb3b92d85" ;
+    fhir:subject pho:self .
+
+pho_data:practitioner_9999986695 a fhir:Practitioner ;
+    pho:humanName "Dr. Marília Rodrigues" ;
+    pho:id "9999986695" .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Bárbara Branca Fernandes" ;
+    pho:id "dcaaca7d-ebef-039b-b092-75e8dbf4f849" .
+

@@ -1,0 +1,9 @@
+SELECT ?age
+WHERE {
+    pho:self pho:birthDate ?dob .
+    BIND (
+        YEAR(?currentDate) - YEAR(?dob) -
+        IF((MONTH(?currentDate) < MONTH(?dob)) || (MONTH(?currentDate) = MONTH(?dob) && DAY(?currentDate) < DAY(?dob)), 1, 0)
+    AS ?age
+    )
+}

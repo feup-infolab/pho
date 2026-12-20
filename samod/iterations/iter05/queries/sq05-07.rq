@@ -1,0 +1,7 @@
+SELECT ?id ?url
+WHERE { ?diagnosticReport a fhir:DiagnosticReport;
+                            fhir:subject pho:self ;
+		            pho:id ?id ;
+                            fhir:presentedForm ?attachment .
+        ?attachment pho:url ?url .
+}

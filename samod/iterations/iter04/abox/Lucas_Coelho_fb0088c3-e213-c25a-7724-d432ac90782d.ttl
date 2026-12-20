@@ -1,0 +1,55 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:medAdmin_56e02eb2-3e57-0c76-4888-281b174f1675 a fhir:MedicationAdministration ;
+    pho:id "56e02eb2-3e57-0c76-4888-281b174f1675" ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:medication <http://www.nlm.nih.gov/research/umls/rxnorm/1535362> ;
+    fhir:occurence pho_data:instant_2025-07-06T09%3A09%3A10%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:prescription_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:MedicationPrescription ;
+    pho:id "fb0088c3-e213-c25a-8cfe-48f16a770a8f" ;
+    fhir:dosageInstruction pho_data:dosage_fb0088c3-e213-c25a-8cfe-48f16a770a8f ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:medication <http://www.nlm.nih.gov/research/umls/rxnorm/1535362> ;
+    fhir:requester pho_data:practitioner_9999994194 ;
+    fhir:subject pho:self .
+
+pho_data:dosage_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:Dosage ;
+    fhir:doseAndRate pho_data:quant_fb0088c3-e213-c25a-8cfe-48f16a770a8f .
+
+pho_data:instant_2025-07-06T09%3A09%3A10%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:practitioner_9999994194 a fhir:Practitioner ;
+    pho:humanName "Dra. Fabiana Ferreira" ;
+    pho:id "9999994194" .
+
+pho_data:quant_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:SimpleQuantity ;
+    fhir:timing pho_data:timing_fb0088c3-e213-c25a-8cfe-48f16a770a8f .
+
+pho_data:timingRepeat_fb0088c3-e213-c25a-8cfe-48f16a770a8f a pho:TimingRepeat .
+
+pho_data:timing_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:Timing ;
+    fhir:repeat pho_data:timingRepeat_fb0088c3-e213-c25a-8cfe-48f16a770a8f .
+
+pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 a fhir:Encounter ;
+    pho:id "fb0088c3-e213-c25a-8269-f48a262293a8" ;
+    fhir:subject pho:self .
+
+<http://www.nlm.nih.gov/research/umls/rxnorm/1535362> a pho:MedicationCode ;
+    rdfs:label "sodium fluoride 0.0272 MG/MG Oral Gel" .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Lucas Evandro Coelho" ;
+    pho:id "fb0088c3-e213-c25a-7724-d432ac90782d" .
+

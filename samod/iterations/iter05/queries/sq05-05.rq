@@ -1,0 +1,9 @@
+SELECT ?id ?value ?unit
+WHERE { ?diagnosticReport a fhir:DiagnosticReport;
+						    fhir:subject pho:self ;
+		            	    pho:id ?id ;
+                            fhir:result ?observation .
+        ?observation fhir:value ?quantity.
+        ?quantity pho:value ?value ;
+                  pho:unit ?unit ;
+}

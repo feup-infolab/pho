@@ -1,0 +1,9 @@
+SELECT ?id ?start ?end
+WHERE { ?appointment a fhir:Appointment;
+					 fhir:subject pho:self;
+		             pho:id ?id;
+		             fhir:start ?appointmentStart ;
+					 fhir:end ?appointmentEnd .
+        ?appointmentStart time:inXSDDateTimeStamp ?start .
+		?appointmentEnd time:inXSDDateTimeStamp ?end .
+}

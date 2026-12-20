@@ -1,0 +1,75 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:familyMemberHistory_791a32d1-ea78-42ed-bb92-14f16bd4df59 a fhir:FamilyMemberHistory ;
+    pho:id "791a32d1-ea78-42ed-bb92-14f16bd4df59" ;
+    fhir:condition pho_data:condition_791a32d1-ea78-42ed-bb92-14f16bd4df59 ;
+    fhir:deceased pho_data:deceasedAge_791a32d1-ea78-42ed-bb92-14f16bd4df59 ;
+    fhir:patient pho:self ;
+    fhir:relationship pho_data:MTH ;
+    fhir:sex pho_data:female ;
+    prov:generatedAtTime "2024-12-07T00:00:00"^^xsd:dateTime .
+
+pho_data:familyMemberHistory_efce2739-a35a-44f1-8e35-f6b0d4d0bc1d a fhir:FamilyMemberHistory ;
+    pho:id "efce2739-a35a-44f1-8e35-f6b0d4d0bc1d" ;
+    fhir:condition pho_data:condition_efce2739-a35a-44f1-8e35-f6b0d4d0bc1d ;
+    fhir:deceased pho_data:deceasedAge_efce2739-a35a-44f1-8e35-f6b0d4d0bc1d ;
+    fhir:patient pho:self ;
+    fhir:relationship pho_data:FTH ;
+    fhir:sex pho_data:male ;
+    prov:generatedAtTime "2020-12-18T00:00:00"^^xsd:dateTime .
+
+pho_data:FTH a pho:Relationship ;
+    rdfs:label "father" .
+
+pho_data:MTH a pho:Relationship ;
+    rdfs:label "mother" .
+
+pho_data:condition_791a32d1-ea78-42ed-bb92-14f16bd4df59 a pho:FamilyMemberCondition ;
+    fhir:code <http://snomed.info/sct/59621000> ;
+    fhir:onset pho_data:onsetAge_791a32d1-ea78-42ed-bb92-14f16bd4df59 .
+
+pho_data:condition_efce2739-a35a-44f1-8e35-f6b0d4d0bc1d a pho:FamilyMemberCondition ;
+    pho:contributedToDeath true ;
+    fhir:code <http://snomed.info/sct/22298006> ;
+    fhir:onset pho_data:onsetAge_efce2739-a35a-44f1-8e35-f6b0d4d0bc1d ;
+    fhir:outcome <http://snomed.info/sct/419099009> .
+
+pho_data:deceasedAge_791a32d1-ea78-42ed-bb92-14f16bd4df59 a fhir:Age .
+
+pho_data:deceasedAge_efce2739-a35a-44f1-8e35-f6b0d4d0bc1d a fhir:Age ;
+    pho:unit "a" .
+
+pho_data:female a pho:Gender ;
+    rdfs:label "Female" .
+
+pho_data:male a pho:Gender ;
+    rdfs:label "Male" .
+
+pho_data:onsetAge_791a32d1-ea78-42ed-bb92-14f16bd4df59 a fhir:Age ;
+    pho:unit "a" ;
+    pho:value "52"^^xsd:positiveInteger .
+
+pho_data:onsetAge_efce2739-a35a-44f1-8e35-f6b0d4d0bc1d a fhir:Age .
+
+<http://snomed.info/sct/22298006> a pho:ConditionCode ;
+    rdfs:label "Myocardial infarction (disorder)" .
+
+<http://snomed.info/sct/419099009> a pho:ConditionOutcome ;
+    rdfs:label "Dead" .
+
+<http://snomed.info/sct/59621000> a pho:ConditionCode ;
+    rdfs:label "Essential hypertension (disorder)" .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Carlos Fernão Tavares" ;
+    pho:id "ab0a028c-ee6d-3846-5427-9dce62b158a9" .
+

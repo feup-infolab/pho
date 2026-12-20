@@ -1,0 +1,7 @@
+SELECT ?id ?contributedToDeath
+WHERE { ?familyMemberHistory a fhir:FamilyMemberHistory;
+							   fhir:patient pho:self ;
+		            		   pho:id ?id ;
+                    		   fhir:condition ?condition .
+        ?condition pho:contributedToDeath ?contributedToDeath .
+}

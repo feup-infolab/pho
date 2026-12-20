@@ -1,0 +1,7 @@
+SELECT ?id ?practitioner
+WHERE { ?appointment a fhir:Appointment;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 prov:qualifiedAssociation ?association .
+		?association prov:agent ?practitioner .
+}

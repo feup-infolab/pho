@@ -1,0 +1,50 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:allergy_3800c261-2187-5c81-4da2-3d38283c4b9e a fhir:AllergyIntolerance ;
+    pho:id "3800c261-2187-5c81-4da2-3d38283c4b9e" ;
+    pho:recordedDate "1997-03-14T01:49:43+00:00"^^xsd:dateTime ;
+    fhir:category pho_data:environment ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/609328004> ;
+    fhir:criticality pho_data:low ;
+    fhir:subject pho:self ;
+    fhir:type pho_data:allergy .
+
+pho_data:allergy_3800c261-2187-5c81-ca36-abb83bb434b3 a fhir:AllergyIntolerance ;
+    pho:id "3800c261-2187-5c81-ca36-abb83bb434b3" ;
+    pho:recordedDate "1997-03-14T01:49:43+00:00"^^xsd:dateTime ;
+    fhir:category pho_data:medication ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code <http://snomed.info/sct/10831> ;
+    fhir:criticality pho_data:low ;
+    fhir:subject pho:self ;
+    fhir:type pho_data:allergy .
+
+pho_data:environment a pho:AllergyIntoleranceCategory .
+
+pho_data:medication a pho:AllergyIntoleranceCategory .
+
+<http://snomed.info/sct/10831> a pho:AllergyIntoleranceCode ;
+    rdfs:label "Sulfamethoxazole / Trimethoprim" .
+
+<http://snomed.info/sct/609328004> a pho:AllergyIntoleranceCode ;
+    rdfs:label "Allergic disposition (finding)" .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Fernanda Azevedo" ;
+    pho:id "3800c261-2187-5c81-7931-03e97df07901" .
+
+pho_data:active a pho:ClinicalStatus .
+
+pho_data:allergy a pho:AllergyIntoleranceType .
+
+pho_data:low a pho:AllergyIntoleranceCriticality .
+

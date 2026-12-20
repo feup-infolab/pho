@@ -1,0 +1,76 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    snomed: "http://snomed.info/sct/"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [a, fhir:Patient]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+
+    procedureMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Procedure\")].resource"]
+        s: pho_data:procedure_$(id)
+        po:
+            - [a, fhir:Procedure]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:occurrence, pho_data:interval_$(id)~iri]
+            - [fhir:code, snomed:$(code.coding.code)~iri]
+            - [fhir:subject, pho:self]
+            - [fhir:encounter, pho_data:encounter_$(encounter.reference)~iri]
+
+    procedureCodeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Procedure\")].resource"]
+        s: snomed:$(code.coding.code)
+        po:
+            - [a, pho:ProcedureCode]
+            - [rdfs:label, $(code.coding.display), xsd:string]
+
+    encounterMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Procedure\")].resource"]
+        s: pho_data:encounter_$(encounter.reference)
+        po:
+            - [a, fhir:Encounter]
+            - [pho:id, $(encounter.reference), xsd:string]
+            - [fhir:subject, pho:self]
+
+    intervalMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Procedure\")].resource"]
+        s: pho_data:interval_$(id)
+        po:
+            - [a, fhir:ProperInterval]
+            - [time:hasBeginning, pho_data:instant_$(performedPeriod.start)~iri]
+            - [time:hasEnd, pho_data:instant_$(performedPeriod.end)~iri]
+
+    procedureStartMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Procedure\")].resource"]
+        s: pho_data:instant_$(performedPeriod.start)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDate, $(performedPeriod.start), xsd:date]
+
+    procedureEndMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Procedure\")].resource"]
+        s: pho_data:instant_$(performedPeriod.end)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDate, $(performedPeriod.end), xsd:date]

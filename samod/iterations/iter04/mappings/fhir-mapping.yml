@@ -1,0 +1,136 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    snomed: "http://snomed.info/sct/"
+    rxnorm: "http://www.nlm.nih.gov/research/umls/rxnorm/"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [a, fhir:Patient]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+
+    medicationPrescriptionMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:prescription_$(id)
+        po:
+            - [a, fhir:MedicationPrescription]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:encounter, pho_data:encounter_$(encounter.reference)~iri]
+            - [fhir:dosageInstruction, pho_data:dosage_$(id)~iri]
+            - [fhir:requester, pho_data:practitioner_$(requester.reference)~iri]
+            - [fhir:subject, pho:self]
+            - [fhir:medication, rxnorm:$(medicationCodeableConcept.coding.code)~iri]
+
+    medicationCodePrescriptionMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: rxnorm:$(medicationCodeableConcept.coding.code)
+        po:
+            - [a, pho:MedicationCode]
+            - [rdfs:label, $(medicationCodeableConcept.coding.display), xsd:string]
+
+    medicationCodeAdministrationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationAdministration\")].resource"]
+        s: rxnorm:$(medicationCodeableConcept.coding.code)
+        po:
+            - [a, pho:MedicationCode]
+            - [rdfs:label, $(medicationCodeableConcept.coding.display), xsd:string]
+
+
+    medicationAdministrationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationAdministration\")].resource"]
+        s: pho_data:medAdmin_$(id)
+        po:
+            - [a, fhir:MedicationAdministration]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:encounter, pho_data:encounter_$(context.reference)~iri]
+            - [fhir:occurence, pho_data:instant_$(effectiveDateTime)~iri]
+            - [fhir:subject, pho:self]
+            - [fhir:medication, rxnorm:$(medicationCodeableConcept.coding.code)~iri]
+
+    medicationAdministrationOccurenceMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationAdministration\")].resource"]
+        s: pho_data:instant_$(effectiveDateTime)
+        po:
+            - [a, time:Instant]
+            - [time:inXSDDate, $(effectiveDateTime), xsd:date]
+
+    dosageMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:dosage_$(id)
+        po:
+            - [a, fhir:Dosage]
+            - [pho:sequence, $(dosageInstruction.sequence), xsd:integer]
+            - [fhir:doseAndRate, pho_data:quant_$(id)~iri]
+
+    simpleQuantityMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:quant_$(id)
+        po:
+            - [a, fhir:SimpleQuantity]
+            - [pho:value, $(dosageInstruction.doseAndRate.doseQuantity.value), xsd:decimal]
+            - [fhir:timing, pho_data:timing_$(id)~iri]
+
+    timingMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:timing_$(id)
+        po:
+            - [a, fhir:Timing]
+            - [fhir:repeat, pho_data:timingRepeat_$(id)]
+
+    timingRepeatMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:timingRepeat_$(id)
+        po:
+            - [a, pho:TimingRepeat]
+            - [pho:frequency, $(dosageInstruction.timing.repeat.frequency), xsd:positiveInteger]
+            - [pho:period, $(dosageInstruction.timing.repeat.period), xsd:decimal]
+            - [pho:periodUnit, $(dosageInstruction.timing.repeat.periodUnit), xsd:string]
+
+    encounterMedPrescriptionMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:encounter_$(encounter.reference)
+        po:
+            - [a, fhir:Encounter]
+            - [fhir:subject, pho:self~iri]
+            - [pho:id, $(encounter.reference), xsd:string]
+
+    encounterMedAdministrationMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationAdministration\")].resource"]
+        s: pho_data:encounter_$(context.reference)
+        po:
+            - [a, fhir:Encounter]
+            - [fhir:subject, pho:self~iri]
+            - [pho:id, $(context.reference), xsd:string]
+
+    requesterMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
+        s: pho_data:practitioner_$(requester.reference)
+        po:
+            - [a, fhir:Practitioner]
+            - [pho:id, $(requester.reference), xsd:string]
+            - [pho:humanName, $(requester.display), xsd:string]

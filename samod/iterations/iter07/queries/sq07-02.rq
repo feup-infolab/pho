@@ -1,0 +1,6 @@
+SELECT ?id ?date
+WHERE { ?familyMemberHistory a fhir:FamilyMemberHistory;
+							   fhir:patient pho:self ;
+							   pho:id ?id ;
+							   prov:generatedAtTime ?date .
+}

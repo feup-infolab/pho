@@ -1,0 +1,36 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <http://example.org/core/> .
+@prefix pho_data: <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pho_data: a owl:Ontology ;
+    owl:imports pho: .
+
+pho_data:condition_fb0088c3-e213-c25a-d37d-4ccb1eeab6a3 a fhir:Condition ;
+    pho:id "fb0088c3-e213-c25a-d37d-4ccb1eeab6a3" ;
+    pho:recordedDate "2025-07-06T08:29:12+01:00"^^xsd:dateTime ;
+    fhir:clinicalStatus pho_data:resolved ;
+    fhir:code <http://snomed.info/sct/109570002> ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:onset pho_data:instant_2025-07-06T08%3A29%3A12%2B01%3A00 ;
+    fhir:subject pho:self .
+
+pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 a fhir:Encounter ;
+    pho:id "fb0088c3-e213-c25a-8269-f48a262293a8" ;
+    fhir:subject pho:self .
+
+pho_data:instant_2025-07-06T08%3A29%3A12%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:resolved a pho:ClinicalStatus .
+
+<http://snomed.info/sct/109570002> a pho:ConditionCode ;
+    rdfs:label "Primary dental caries (disorder)" .
+
+pho:self a fhir:Patient ;
+    pho:humanName "Lucas Evandro Coelho" ;
+    pho:id "fb0088c3-e213-c25a-7724-d432ac90782d" .
+

@@ -1,0 +1,4 @@
+SELECT ?entity
+WHERE { ?entity a prov:Entity;
+				  pho:aboutPerson pho:self .
+}

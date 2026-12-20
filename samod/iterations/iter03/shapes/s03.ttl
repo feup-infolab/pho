@@ -1,0 +1,186 @@
+@prefix pho-sh: <http://example.org/shapes#>.
+@prefix pho: <http://example.org/core/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix time: <http://www.w3.org/2006/time#>.
+
+# Shape for fhir:Condition
+pho-sh:ConditionShape a sh:NodeShape;
+  sh:targetClass fhir:Condition;
+  # At most one encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:maxCount 1;
+    sh:message "A condition may be linked to at most one encounter."@en;
+    sh:message "Uma condição só pode estar associada, no máximo, a uma consulta."@pt;
+  ];
+  # Encounter must be a fhir:Encounter
+  sh:property [
+    sh:path fhir:encounter;
+    sh:class fhir:Encounter;
+    sh:message "The encounter in which a condition was recorded must be an instance of fhir:Encounter."@en;
+    sh:message "A consulta em que uma condição foi registada deve ser uma instância de fhir:Encounter."@pt;
+  ];
+  # At most one recorded date
+  sh:property [
+    sh:path pho:recordedDate;
+    sh:maxCount 1;
+    sh:message "A condition may have at most one date in which it was recorded."@en;
+    sh:message "Uma condição só pode ter, no máximo, uma data em que foi registada."@pt;
+  ];
+  # Recorded date must be an xsd:dateTime
+  sh:property [
+    sh:path pho:recordedDate;
+    sh:datatype xsd:dateTime;
+    sh:message "A condition's recorded date must be of datatype xsd:dateTime."@en;
+    sh:message "A data de registo de uma condição deve ser do tipo de dados xsd:dateTime"@pt;
+  ];
+  # At most one onset date
+  sh:property [
+    sh:path fhir:onset;
+    sh:maxCount 1;
+    sh:message "A condition may have at most one onset."@en;
+    sh:message "Uma condição pode ter, no máximo, um início."@pt;
+  ];
+  # Onset must be a time:Instant
+  sh:property [
+    sh:path fhir:onset;
+    sh:class time:Instant;
+    sh:message "A condition's onset must be an instance of time:Instant."@en;
+    sh:message "O início de uma condição deve ser uma instância de time:Instant"@pt;
+  ];
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:message "A condition must have a subject."@en;
+    sh:message "Uma condição deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "An condition's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito numa condição deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # Exactly one clinical status
+  sh:property [
+    sh:path fhir:clinicalStatus;
+    sh:minCount 1;
+    sh:maxCount 1;
+    sh:message "A condition must have a clinical status."@en;
+    sh:message "Uma condição deve ter um estado clínico."@pt;
+  ];
+  # Clinical status must be a pho:ClinicalStatus
+  sh:property [
+    sh:path fhir:clinicalStatus;
+    sh:class pho:ClinicalStatus;
+    sh:message "A condition's clinical status must be an instance of pho:ClinicalStatus."@en;
+    sh:message "O estado clínico de uma condição deve ser uma instância de pho:ClinicalStatus."@pt;
+  ];
+  # At most one condition code
+  sh:property [
+    sh:path fhir:code;
+    sh:maxCount 1;
+    sh:message "A condition may have at most one code."@en;
+    sh:message "Uma condição pode ter, no máximo, um código."@pt;
+  ];
+  # Condition code must be a pho:ConditionCode
+  sh:property [
+    sh:path fhir:code;
+    sh:class pho:ConditionCode;
+    sh:message "A condition's code must be an instance of pho:ConditionCode."@en;
+    sh:message "O código de uma condição deve ser uma instância de pho:ConditionCode."@pt;
+  ].
+
+# Shape for time:Instant
+pho-sh:InstantShape a sh:NodeShape;
+  sh:targetClass time:Instant;
+  # Exactly one date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An instant must have a date."@en;
+    sh:message "Um instante deve ter uma data"@pt;
+  ];
+  # Date must be an xsd:date
+  sh:property [
+    sh:path time:inXSDDate;
+    sh:datatype xsd:date;
+    sh:message "An instant's date must be of datetype xsd:date."@en;
+    sh:message "A data de um instante deve ser do tipo de dados xsd:date."@pt;
+  ].
+
+# Shape for fhir:Encounter
+pho-sh:EncounterShape a sh:NodeShape;
+  sh:targetClass fhir:Encounter;
+  # Exactly one subject
+  sh:property [
+    sh:path fhir:subject;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "An encounter must have a subject."@en;
+    sh:message "Uma consulta deve ter um sujeito."@pt;
+  ];
+  # Subject must be a fhir:Patient
+  sh:property [
+    sh:path fhir:subject;
+    sh:class fhir:Patient;
+    sh:message "An encounter's subject must be an instance of fhir:Patient."@en;
+    sh:message "O sujeito numa consulta deve ser uma instância de fhir:Patient."@pt;
+  ];
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "An encounter can have at most one identifier."@en;
+    sh:message "Uma consulta pode ter no máximo um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "An encounter's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de uma consulta deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Person
+pho-sh:PersonShape a sh:NodeShape;
+  sh:targetClass fhir:Person;
+  # Exactly one human name
+  sh:property [
+    sh:path pho:humanName;
+    sh:maxCount 1;
+    sh:minCount 1;
+    sh:message "A person must have a name."@en;
+    sh:message "Uma pessoa deve ter um nome."@pt;
+  ];
+  # Human name must be an xsd:string
+  sh:property [
+    sh:path pho:humanName;
+    sh:datatype xsd:string;
+    sh:message "A person's name must be of datatype xsd:string."@en;
+    sh:message "O nome de uma pessoa deve ser do tipo de dados xsd:string."@pt;
+  ].
+
+# Shape for fhir:Patient
+pho-sh:PatientShape a sh:NodeShape;
+  sh:targetClass fhir:Patient;
+  # At most one identifier
+  sh:property [
+    sh:path pho:id;
+    sh:maxCount 1;
+    sh:message "A patient may have at most one identifier."@en;
+    sh:message "Um utente só pode ter, no máximo, um identificador."@pt;
+  ];
+  # Identifier must be an xsd:string
+  sh:property [
+    sh:path pho:id;
+    sh:datatype xsd:string;
+    sh:message "A patient's identifier must be of datatype xsd:string."@en;
+    sh:message "O identificador de um utente deve ser do tipo de dados xsd:string."@pt;
+  ].
+

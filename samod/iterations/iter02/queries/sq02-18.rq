@@ -1,0 +1,8 @@
+SELECT ?id ?practitionerName
+WHERE { ?encounter a fhir:Encounter;
+					 fhir:subject pho:self ;
+		             pho:id ?id ;
+					 prov:qualifiedAssociation ?association .
+		?association prov:agent ?practitioner .
+	    ?practitioner pho:humanName ?practitionerName .
+}

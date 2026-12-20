@@ -1,0 +1,73 @@
+base: "http://example.org/data/"
+
+prefixes:
+    owl: "http://www.w3.org/2002/07/owl#"
+    rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xml: "http://www.w3.org/XML/1998/namespace"
+    xsd: "http://www.w3.org/2001/XMLSchema#"
+    fhir: "http://hl7.org/fhir/"
+    rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+    snomed: "http://snomed.info/sct/"
+    pho: "http://example.org/core/"
+    pho_data: "http://example.org/data/"
+
+mappings:
+    patientMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"Patient\")].resource"]
+        s: pho:self
+        po:
+            - [a, fhir:Patient]
+            - [pho:id, $(id), xsd:string]
+            - [pho:humanName, $(name.fullName), xsd:string]
+
+    allergyMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"AllergyIntolerance\")].resource"]
+        s: pho_data:allergy_$(id)
+        po:
+            - [a, fhir:AllergyIntolerance]
+            - [pho:id, $(id), xsd:string]
+            - [fhir:clinicalStatus, pho_data:$(clinicalStatus.coding.code)~iri]
+            - [fhir:code, snomed:$(code.coding.code)~iri]
+            - [fhir:category, pho_data:$(category)~iri]
+            - [fhir:type, pho_data:$(type)~iri]
+            - [fhir:criticality, pho_data:$(criticality)~iri]
+            - [pho:recordedDate, $(recordedDate), xsd:dateTime]
+            - [fhir:subject, pho:self]
+
+    allergyStatusMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"AllergyIntolerance\")].resource"]
+        s: pho_data:$(clinicalStatus.coding.code)
+        po:
+            - [a, pho:ClinicalStatus]
+
+    allergyCodeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"AllergyIntolerance\")].resource"]
+        s: snomed:$(code.coding.code)
+        po:
+            - [a, pho:AllergyIntoleranceCode]
+            - [rdfs:label, $(code.coding.display), xsd:string]
+
+    allergyCategoryMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"AllergyIntolerance\")].resource"]
+        s: pho_data:$(category)
+        po:
+            - [a, pho:AllergyIntoleranceCategory]
+
+    allergyTypeMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"AllergyIntolerance\")].resource"]
+        s: pho_data:$(type)
+        po:
+            - [a, pho:AllergyIntoleranceType]
+
+    allergyCriticalityMapping:
+        sources:
+            - [~jsonpath, "$.entry[?(@.resource.resourceType==\"AllergyIntolerance\")].resource"]
+        s: pho_data:$(criticality)
+        po:
+            - [a, pho:AllergyIntoleranceCriticality]

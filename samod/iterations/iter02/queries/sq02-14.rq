@@ -1,0 +1,7 @@
+SELECT ?encounterId ?appointmentId
+WHERE { ?encounter a fhir:Encounter;
+					 fhir:subject pho:self ;
+		             pho:id ?encounterId ;
+					 fhir:appointment ?appointment .
+		?appointment pho:id ?appointmentId.
+}

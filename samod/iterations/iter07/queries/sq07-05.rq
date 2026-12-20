@@ -1,0 +1,6 @@
+SELECT ?id ?age
+WHERE { ?familyMemberHistory a fhir:FamilyMemberHistory;
+							   fhir:patient pho:self ;
+		            		   pho:id ?id ;
+                    		   fhir:deceased ?age .
+}

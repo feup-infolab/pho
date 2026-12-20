@@ -1,0 +1,4 @@
+SELECT ?id
+WHERE { ?encounter a fhir:Encounter;
+		             pho:id ?id .
+}

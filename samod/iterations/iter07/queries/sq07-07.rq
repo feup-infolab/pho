@@ -1,0 +1,7 @@
+SELECT ?id ?outcome
+WHERE { ?familyMemberHistory a fhir:FamilyMemberHistory;
+							   fhir:patient pho:self ;
+		            		   pho:id ?id ;
+                    		   fhir:condition ?condition .
+        ?condition fhir:outcome ?outcome .
+}

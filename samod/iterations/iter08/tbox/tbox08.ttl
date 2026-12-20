@@ -1,0 +1,229 @@
+@base <http://example.org/core/>.
+@prefix fhir: <http://hl7.org/fhir/>.
+@prefix pho: <http://example.org/core/>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix mod: <https://w3id.org/mod#>.
+
+<> rdf:type owl:Ontology;
+  rdfs:label "PHO Core Modelet - Iteration 8"@en;
+  mod:createdWith <https://chowlk.linkeddata.es/>.
+
+rdfs:label a owl:AnnotationProperty.
+#################################
+#    Object Properties
+#################################
+## fhir:clinicalStatus
+fhir:clinicalStatus rdf:type owl:ObjectProperty;
+  rdfs:label "Clinical status"@en, "Estado clínico"@pt;
+  rdfs:comment "The clinical status of the allergy or intolerance."@en,
+    "O quadro clínico da alergia ou intolerância."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:code
+fhir:code rdf:type owl:ObjectProperty;
+  rdfs:label "Code"@en, "Código"@pt;
+  rdfs:comment "Code for an allergy or intolerance statement (either a positive or a negated/excluded statement).  This may be a code for a substance or pharmaceutical product that is considered to be responsible for the adverse reaction risk (e.g., \"Latex\"), an allergy or intolerance condition (e.g., \"Latex allergy\"), or a negated/excluded code for a specific substance or class (e.g., \"No latex allergy\") or a general or categorical negated statement (e.g.,  \"No known allergy\", \"No known drug allergies\")."@en, "Código para uma declaração de alergia ou intolerância (seja uma declaração afirmativa ou negativa/excluída).  Pode tratar-se de um código para uma substância ou produto farmacêutico considerado responsável pelo risco de reação adversa (por exemplo, \"Látex\"), de uma condição de alergia ou intolerância (por exemplo, \"Alergia ao látex\") ou de um código de negação/exclusão para uma substância ou classe específica (por exemplo, \" Sem alergia ao látex\") ou uma declaração de exclusão geral ou categórica (por exemplo, \"Sem alergias conhecidas\", \"Sem alergias conhecidas a medicamentos\""@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:type
+fhir:type rdf:type owl:ObjectProperty;
+  rdfs:label "Type"@en, "Tipo"@pt;
+  rdfs:comment "Identification of the underlying physiological mechanism for the reaction risk."@en, "Identificação do mecanismo fisiológico subjacente ao risco de reação."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:category
+fhir:category rdf:type owl:ObjectProperty;
+  rdfs:label "Category"@en, "Categoria"@pt;
+  rdfs:comment "Category of the identified substance."@en, "Categoria da substância identificada."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## fhir:criticality
+fhir:criticality rdf:type owl:ObjectProperty;
+  rdfs:label "Criticality"@en, "Criticidade"@pt;
+  rdfs:comment "Estimate of the potential clinical harm, or seriousness, of the reaction to the identified substance."@en, "Avaliação do potencial dano clínico, ou da gravidade, da reação à substância identificada."@pt;
+  rdfs:isDefinedBy fhir:.
+
+#################################
+#    Data Properties
+#################################
+## pho:humanName
+pho:humanName rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:Person;
+  rdfs:range xsd:string;
+  rdfs:comment "A string that represents a person's legal or preferred name."@en,
+    "Uma sequência de caracteres que representa o nome legal ou preferido de uma pessoa."@pt;
+  rdfs:label "Human name"@en, "Nome humano"@pt.
+
+## pho:id
+pho:id rdf:type owl:DatatypeProperty;
+  rdfs:range xsd:string;
+  rdfs:comment "Any combination of letters, numerals, \"-\" and \".\", with a length limit of 64 characters.  (This might be an integer, an unprefixed OID, UUID or any other identifier pattern that meets these constraints.)  Ids are case-insensitive."@en,
+    "Qualquer combinação de letras, algarismos, \"-\" e \".\", com um limite de 64 caracteres. (Pode tratar-se de um número inteiro, de um OID sem prefixo, de um UUID ou de qualquer outro padrão de identificador que cumpra estas restrições). Os identificadores não distinguem maiúsculas de minúsculas."@pt;
+  rdfs:label "Identificador"@pt, "Identifier"@en;
+  rdfs:isDefinedBy fhir:.
+
+## pho:recordedDate
+pho:recordedDate rdf:type owl:DatatypeProperty;
+  rdfs:domain fhir:AllergyIntolerance;
+  rdfs:range xsd:dateTime;
+  rdfs:label "Recorded date"@en, "Data registada"@pt;
+  rdfs:comment "The recordedDate represents when this particular AllergyIntolerance record was created in the system, which is often a system-generated date."@en,
+    "A \"recordedDate\" representa a data em que este registo específico de Alergia foi criado no sistema, sendo frequentemente uma data gerada pelo sistema."@pt;
+  rdfs:isDefinedBy fhir:.
+
+#################################
+#    Classes
+#################################
+## fhir:Person
+fhir:Person rdf:type owl:Class;
+  rdfs:comment "Demographics and administrative information about a person independent of a specific health-related context."@en,
+    "Informações demográficas e administrativas sobre uma pessoa, indepentes de um contexto específico relacionado com a saúde."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Person"@en, "Pessoa"@pt;
+  rdfs:subClassOf prov:Agent;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:humanName;
+    owl:cardinality "1"^^xsd:nonNegativeInteger;
+  ].
+
+## fhir:Patient
+fhir:Patient rdf:type owl:Class;
+  rdfs:subClassOf fhir:Person;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:id;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  owl:equivalentClass [
+    rdf:type owl:Class;
+    owl:oneOf ( pho:self );
+  ];
+  rdfs:comment "Dados demográficos e outras informações administrativas sobre uma pessoa ou um animal que receba cuidados ou outros serviços relacionados com a saúde."@pt,
+    "Demographics and other administrative information about an individual or animal receiving care or other health-related services."@en;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Patient"@en, "Utente"@pt.
+
+## prov:Agent
+prov:Agent rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Agent"@en, "Agente"@pt;
+  rdfs:comment "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity."@en,
+    "Um agente é algo que possui algum tipo de responsabilidade pela ocorrência de uma atividade, pela existência de uma entidade ou pela atividade de outro agente."@pt.
+
+## fhir:CodeableConcept
+fhir:CodeableConcept rdf:type owl:Class;
+  rdfs:comment "A concept that may be defined by a formal reference to a terminology or ontology or may be provided by text."@en,
+    "Um conceito que pode ser definido através de uma referência formal a uma terminologia ou ontologia, ou que pode ser descrito por texto."@pt;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Codeable concept"@en, "Conceito codificável"@pt.
+
+## fhir:AllergyIntolerance
+fhir:AllergyIntolerance rdf:type owl:Class;
+  rdfs:subClassOf prov:Entity;
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:clinicalStatus;
+    owl:allValuesFrom pho:ClinicalStatus;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:clinicalStatus;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:allValuesFrom pho:AllergyIntoleranceCode;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:code;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:type;
+    owl:allValuesFrom pho:AllergyIntoleranceType;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:type;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:category;
+    owl:allValuesFrom pho:AllergyIntoleranceCategory;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:criticality;
+    owl:allValuesFrom pho:AllergyIntoleranceCriticality;
+  ], [
+    rdf:type owl:Restriction;
+    owl:onProperty fhir:criticality;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:subClassOf [
+    rdf:type owl:Restriction;
+    owl:onProperty pho:recordedDate;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger;
+  ];
+  rdfs:label "Allergy intolerance"@en, "Alergia"@pt;
+  rdfs:comment "Risk of harmful or undesirable, physiological response which is unique to an individual and associated with exposure to a substance."@en, "Risco de uma resposta fisiológica prejudicial ou indesejável, que é específica de um indivíduo e está associada à exposição a uma substância."@pt;
+  rdfs:isDefinedBy fhir:.
+
+## prov:Entity
+prov:Entity rdf:type owl:Class;
+  rdfs:isDefinedBy prov:;
+  rdfs:label "Entity"@en, "Entidade"@pt;
+  rdfs:comment "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary."@en,
+    "Uma entidade é uma coisa física, digital, conceptual ou de outro tipo, com alguns aspetos fixos; as entidades podem ser reais ou imaginárias."@pt.
+
+## pho:AllergyIntoleranceType
+pho:AllergyIntoleranceType rdf:type owl:Class;
+  rdfs:label "Allergy intolerance type"@en, "Tipo de alergia"@pt;
+  rdfs:comment "Identification of the underlying physiological mechanism for the reaction risk."@en, "Identificação do mecanismo fisiológico subjacente ao risco de reação."@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:AllergyIntoleranceCategory
+pho:AllergyIntoleranceCategory rdf:type owl:Class;
+  rdfs:label "Allergy intolerance category"@en, "Categoria de alergia"@pt;
+  rdfs:comment "Category of the identified substance."@en, "Categoria da substância identificada."@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:AllergyIntoleranceCode
+pho:AllergyIntoleranceCode rdf:type owl:Class;
+  rdfs:label "Allergy intolerance code"@en, "Código de alergia"@pt;
+  rdfs:comment "Code for an allergy or intolerance statement (either a positive or a negated/excluded statement).  This may be a code for a substance or pharmaceutical product that is considered to be responsible for the adverse reaction risk (e.g., \"Latex\"), an allergy or intolerance condition (e.g., \"Latex allergy\"), or a negated/excluded code for a specific substance or class (e.g., \"No latex allergy\") or a general or categorical negated statement (e.g.,  \"No known allergy\", \"No known drug allergies\")."@en, "Código para uma declaração de alergia ou intolerância (seja uma declaração afirmativa ou negativa/excluída).  Pode tratar-se de um código para uma substância ou produto farmacêutico considerado responsável pelo risco de reação adversa (por exemplo, \"Látex\"), de uma condição de alergia ou intolerância (por exemplo, \"Alergia ao látex\") ou de um código de negação/exclusão para uma substância ou classe específica (por exemplo, \" Sem alergia ao látex\") ou uma declaração de exclusão geral ou categórica (por exemplo, \"Sem alergias conhecidas\", \"Sem alergias conhecidas a medicamentos\""@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:ClinicalStatus
+pho:ClinicalStatus rdf:type owl:Class;
+  rdfs:isDefinedBy fhir:;
+  rdfs:label "Clinical status"@en, "Estado clínico"@pt;
+  rdfs:comment "The clinical status of the allergy intolerance."@en,
+    "O estado clínico da alergia."@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+## pho:AllergyIntoleranceCriticality
+pho:AllergyIntoleranceCriticality rdf:type owl:Class;
+  rdfs:label "Allergy intolerance criticality"@en, "Criticidade de alergia"@pt;
+  rdfs:comment "Estimate of the potential clinical harm, or seriousness, of the reaction to the identified substance."@en, "Avaliação do potencial dano clínico, ou da gravidade, da reação à substância identificada."@pt;
+  rdfs:subClassOf fhir:CodeableConcept.
+
+#################################
+#    Instances
+#################################
+## pho:self
+pho:self rdf:type owl:NamedIndividual.
+
+#################################
+#    General Axioms
+#################################
+[ rdf:type owl:AllDisjointClasses;
+  owl:members ( prov:Agent fhir:CodeableConcept prov:Entity );
+].
+
