@@ -1,1 +1,54 @@
-Personal Health Knowledge Graph Explorer.
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal Health Knowledge Graph Explorer</title><link rel="stylesheet" href="style.css">
+<script src="lib/vis-network.min.js"></script></head><body>
+<script>if(location.protocol==="file:")document.addEventListener("DOMContentLoaded",()=>{document.body.insertAdjacentHTML("afterbegin",'<p style="padding:16px;color:#c0392b"><b>This page must be served over HTTP.</b> Browsers block ES modules and data files on file://. Run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>, or publish to GitHub Pages.</p>')})</script>
+
+<div id="top"></div>
+<main>
+  <p class="status" id="status"></p>
+  <div class="graph-layout"><div id="graph"></div><aside id="side"><h3>Details</h3><p class="status">Click a node to inspect it.</p></aside></div>
+</main>
+<script type="module">
+import { header, setupUser, short } from './app.js';
+document.getElementById('top').innerHTML = header('graph');
+const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+const LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let network;
+
+function draw(store) {
+  const nodes = new Map(), edges = [], props = new Map(), types = new Map(), labels = new Map();
+  for (const q of store.match(null, null, null, null)) {
+    const s = q.subject.value, p = q.predicate.value, o = q.object;
+    if (p === LABEL && o.termType === 'Literal') labels.set(s, o.value);
+    if (p === RDF_TYPE) types.set(s, short(o.value));
+    if (o.termType === 'Literal') {
+      if (!props.has(s)) props.set(s, []); props.get(s).push([short(p), o.value]);
+      if (!nodes.has(s)) nodes.set(s, 1);
+    } else if (p !== RDF_TYPE) {
+      nodes.set(s, 1); nodes.set(o.value, 1);
+      edges.push({ from: s, to: o.value, label: short(p), arrows: 'to' });
+    } else nodes.set(s, 1);
+  }
+  const palette = ['#4477AA','#EE6677','#228833','#CCBB44','#66CCEE','#AA3377'];
+  const typeColor = {}; let ci = 0;
+  const vn = [...nodes.keys()].map(id => {
+    const t = types.get(id) || 'untyped'; typeColor[t] ??= palette[ci++ % palette.length];
+    return { id, label: labels.get(id) || short(id).replace(/^ex:/, ''), color: typeColor[t], font: { color: '#fff' }, shape: 'box' };
+  });
+  network?.destroy();
+  network = new vis.Network(document.getElementById('graph'),
+    { nodes: new vis.DataSet(vn), edges: new vis.DataSet(edges) },
+    { physics: { stabilization: true, barnesHut: { springLength: 140 } }, edges: { font: { size: 10, align: 'middle' }, smooth: true } });
+  const side = document.getElementById('side');
+  const legend = Object.entries(typeColor).map(([t,c]) => `<span style="color:${c}">■</span> ${esc(t)}`).join('<br>');
+  side.innerHTML = `<h3>Details</h3><p class="status">Click a node to inspect it.</p><h3>Legend</h3>${legend}`;
+  network.on('click', ev => {
+    if (!ev.nodes.length) return;
+    const id = ev.nodes[0], rows = props.get(id) || [];
+    side.innerHTML = `<h3>${esc(labels.get(id) || short(id))}</h3><p class="status">${esc(id)}<br>${esc(types.get(id) || '')}</p><dl>${
+      rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><h3>Legend</h3>${legend}`;
+  });
+}
+setupUser(draw);
+</script></body></html>

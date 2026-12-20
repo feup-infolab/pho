@@ -1,0 +1,52 @@
+:root {
+  --bg: #f5f5f6;
+  --fg: #18181b;
+  --muted: #68686f;
+  --line: #d4d4d8;
+  --card: #ffffff;
+  --accent: #44AA99;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151517;
+    --fg: #e4e4e7;
+    --muted: #93939c;
+    --line: #323236;
+    --card: #1e1e21;
+    --accent: #4fb99f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.user{display:flex;gap:8px;align-items:center}
+select,button,textarea,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
+nav.tabs { display:flex; gap:0; padding:0 16px; border-bottom:1px solid var(--fg); }
+nav.tabs a {
+  padding:6px 16px; margin-bottom:-1px;
+  border:1px solid transparent; border-bottom:0;
+  color:var(--muted); text-decoration:none;
+  font:600 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  text-transform:uppercase; letter-spacing:.08em;
+}
+nav.tabs a.active {
+  color:var(--fg); background:var(--bg);
+  border-color:var(--fg);
+}
+main{padding:16px}
+.status{color:var(--muted);font-size:13px;margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.row label{font-weight:600}.row select{flex:1;max-width:520px}
+textarea{width:100%;min-height:200px;font:13px/1.45 ui-monospace,monospace;resize:vertical}
+.err{color:#c0392b;margin:8px 0;white-space:pre-wrap}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:14px;max-height:50vh}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card)}
+.graph-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);gap:12px;height:calc(100vh - 150px);min-height:420px}
+#graph{min-height:0;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+#side{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:12px;overflow:auto;font-size:13px;word-break:break-word}
+#side h3{margin:0 0 6px;font-size:14px}#side dt{color:var(--muted);margin-top:8px}#side dd{margin:0}
+@media(max-width:700px){.graph-layout{grid-template-columns:1fr;grid-template-rows:60vh auto;height:auto}}

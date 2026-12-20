@@ -1,0 +1,8 @@
+{
+  "users": [
+    { "id": "barbara", "label": "Bárbara Fernandes", "file": "data/Bárbara_Fernandes_dcaaca7d-ebef-039b-b092-75e8dbf4f849.ttl" },
+    { "id": "carlos", "label": "Carlos Tavares", "file": "data/Carlos_Tavares_ab0a028c-ee6d-3846-5427-9dce62b158a9.ttl" },
+    { "id": "fernanda", "label": "Fernanda Azevedo", "file": "data/Fernanda_Azevedo_3800c261-2187-5c81-7931-03e97df07901.ttl" },
+    { "id": "lucas", "label": "Lucas Coelho", "file": "data/Lucas_Coelho_fb0088c3-e213-c25a-7724-d432ac90782d.ttl" }
+  ]
+}

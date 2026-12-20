@@ -1502,7 +1502,7 @@ fhir:Location rdf:type owl:Class;
   rdfs:comment "Caracteriza de forma abrangente uma localização ou local, permitindo a existência de uma visão única relativamente aos atributos que o caracterizam e que se afiguram como relevantes no âmbito da partilha de informação entre sistemas. Esta caracterização possibilita a identificação do circuito do utente durante a prestação de cuidados de saúde. Em alternativa, possibilita a identificação do local em que cada cama ou dispositivo se encontram instalados."@pt,
     "Details and position information for a place where services are provided and resources and participants may be stored, found, contained, or accommodated.";
   rdfs:isDefinedBy fhir:;
-  rdfs:label "Localização"@pt, "Location".
+  rdfs:label "Localização"@pt, "Location"@en.
 
 ## fhir:Organization
 fhir:Organization rdf:type owl:Class;
