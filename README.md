@@ -1,6 +1,6 @@
 # Personal Health Ontology
 
-[![DOI](https://zenodo.org/badge/DOI/YOUR-DOI.svg)](https://doi.org/10.25747/DRV1-Z877)
+[![DOI](https://img.shields.io/badge/DOI-10.25747%2FDRV1--Z877-blue)](https://doi.org/10.25747/DRV1-Z877)
 
 The Personal Health Ontology (PHO) is a lightweight ontology built on Health Level Seven (HL7) Fast Healthcare Interoperability Resources (FHIR), an international standard for interoperable health data exchange. PHO supports the access, management, and retrieval of personal health information and provides a semantic foundation for its integration into LLM-based conversational systems.
 
