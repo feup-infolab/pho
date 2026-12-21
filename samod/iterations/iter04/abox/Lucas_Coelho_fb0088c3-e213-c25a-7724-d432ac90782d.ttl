@@ -16,7 +16,7 @@ pho_data:medAdmin_56e02eb2-3e57-0c76-4888-281b174f1675 a fhir:MedicationAdminist
     fhir:occurence pho_data:instant_2025-07-06T09%3A09%3A10%2B01%3A00 ;
     fhir:subject pho:self .
 
-pho_data:prescription_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:MedicationPrescription ;
+pho_data:prescription_fb0088c3-e213-c25a-8cfe-48f16a770a8f a pho:MedicationPrescription ;
     pho:id "fb0088c3-e213-c25a-8cfe-48f16a770a8f" ;
     fhir:dosageInstruction pho_data:dosage_fb0088c3-e213-c25a-8cfe-48f16a770a8f ;
     fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;

@@ -28,8 +28,8 @@ Then open `http://localhost:8000` in your browser.
 
 ## License
 
-This project is licensed under the [MIT LICENSE](LICENSE).
+This project is licensed under the [MIT LICENSE](LICENSE). Note that the user interface code was largely generated using AI tools.
 
 ## Acknowledgments
 
-The user interface was generated with assistance from [Anthropic Claude](https://anthropic.com).
+The user interface was generated with assistance from [Anthropic Claude](https://anthropic.com) and [OpenAI ChatGPT](https://chatgpt.com/) with custom data, queries, and minor manual adjustments.

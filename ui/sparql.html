@@ -1,48 +1,128 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PHKG – SPARQL</title><link rel="stylesheet" href="style.css"></head><body>
-<script>if(location.protocol==="file:")document.addEventListener("DOMContentLoaded",()=>{document.body.insertAdjacentHTML("afterbegin",'<p style="padding:16px;color:#c0392b"><b>This page must be served over HTTP.</b> Browsers block ES modules and data files on file://. Run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>, or publish to GitHub Pages.</p>')})</script>
+<!doctype html>
+<html lang="en">
 
-<div id="top"></div>
-<main>
-  <p class="status" id="status"></p>
-  <div class="row"><label for="ex">Query</label><select id="ex"></select></div>
-  <textarea id="q" spellcheck="false"></textarea>
-  <div class="row" style="margin-top:10px"><button id="run">RUN ▶</button><span class="status" id="info" style="margin:0"></span></div>
-  <div class="err" id="err"></div>
-  <div class="tablewrap" id="out" hidden></div>
-</main>
-<script type="module">
-import { header, setupUser, store, short } from './app.js';
-import { EXAMPLES } from './queries.js';
-document.getElementById('top').innerHTML = header('sparql');
-const $ = id => document.getElementById(id), q = $('q');
-$('ex').innerHTML = EXAMPLES.map((e,i)=>`<option value="${i}">${e.name}</option>`).join('');
-const pick = () => q.value = EXAMPLES[$('ex').value].q;
-$('ex').onchange = pick; pick();
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Personal Health Knowledge Graph Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-// Only SELECT allowed: strip comments, skip BASE/PREFIX, require SELECT.
-function isSelect(text) {
-  let t = text.replace(/#[^\n]*/g, '');
-  t = t.replace(/^\s*(?:(?:BASE\s*<[^>]*>)|(?:PREFIX\s+[^\s:]*:\s*<[^>]*>))\s*/i, m => m);
-  while (/^\s*(BASE\s*<[^>]*>|PREFIX\s+[^\s:]*:\s*<[^>]*>)/i.test(t)) t = t.replace(/^\s*(BASE\s*<[^>]*>|PREFIX\s+[^\s:]*:\s*<[^>]*>)/i, '');
-  return /^\s*SELECT\b/i.test(t);
-}
-const cell = t => t == null ? '' : t.termType === 'NamedNode' ? short(t.value) : t.value;
+<body>
+  <script>if (location.protocol === "file:") document.addEventListener("DOMContentLoaded", () => { document.body.insertAdjacentHTML("afterbegin", '<p style="padding:16px;color:#c0392b"><b>This page must be served over HTTP.</b> Browsers block ES modules and data files on file://. Run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>, or publish to GitHub Pages.</p>') })</script>
 
-$('run').onclick = async () => {
-  $('err').textContent = ''; $('out').hidden = true;
-  if (!isSelect(q.value)) { $('err').textContent = 'Only SELECT queries are allowed.'; return; }
-  try {
-    const s = await store(), t0 = performance.now();
-    const res = s.query(q.value);
-    if (!Array.isArray(res)) throw new Error('Only SELECT queries are allowed.');
-    const vars = res.length ? [...res[0].keys()] : [];
-    $('out').innerHTML = `<table><thead><tr>${vars.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${
-      res.map(r=>`<tr>${vars.map(v=>`<td>${esc(cell(r.get(v)))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    $('out').hidden = false;
-    $('info').textContent = `${res.length} rows · ${Math.round(performance.now()-t0)} ms`;
-  } catch (e) { $('err').textContent = e.message; }
-};
-const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-setupUser(() => {});
-</script></body></html>
+  <div id="top"></div>
+  <main>
+    <p class="status" id="status"></p>
+    <div class="row"><label for="ex">Query</label><select id="ex"></select></div>
+    <textarea id="q" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px"><button id="run">RUN ▶</button><span class="status" id="info"
+        style="margin:0"></span></div>
+    <div class="err" id="err"></div>
+    <div class="tablewrap" id="out" hidden></div>
+  </main>
+  <script type="module">
+    import { header, setupUser, store, short, PREFIXES } from './app.js';
+    import { QUERIES } from './queries.js';
+    document.getElementById('top').innerHTML = header('sparql');
+    const $ = id => document.getElementById(id), q = $('q');
+    const sortedQueries = [...QUERIES].sort((a, b) =>
+      a.name.localeCompare(b.name)
+    );
+    $('ex').innerHTML = sortedQueries
+      .map((e, i) => `<option value="${i}">${e.name}</option>`)
+      .join('');
+    const pick = () => q.value = sortedQueries[$('ex').value].q;
+    $('ex').onchange = pick;
+    pick();
+
+    // Only SELECT allowed: strip comments, skip BASE/PREFIX, require SELECT.
+    function isSelect(text) {
+      let t = text.replace(/#[^\n]*/g, '');
+      t = t.replace(/^\s*(?:(?:BASE\s*<[^>]*>)|(?:PREFIX\s+[^\s:]*:\s*<[^>]*>))\s*/i, m => m);
+      while (/^\s*(BASE\s*<[^>]*>|PREFIX\s+[^\s:]*:\s*<[^>]*>)/i.test(t)) t = t.replace(/^\s*(BASE\s*<[^>]*>|PREFIX\s+[^\s:]*:\s*<[^>]*>)/i, '');
+      return /^\s*SELECT\b/i.test(t);
+    }
+    const cell = t => t == null ? '' : t.termType === 'NamedNode' ? short(t.value) : t.value;
+
+    function addPrefixes(query) {
+      const declared = new Set(
+        [...query.matchAll(/\bPREFIX\s+([^\s:]+):\s*<[^>]*>/gi)]
+          .map(m => `${m[1]}:`)
+      );
+
+      const missing = Object.entries(PREFIXES)
+        .filter(([, prefix]) => !declared.has(prefix))
+        .map(([uri, prefix]) => `PREFIX ${prefix} <${uri}>`);
+
+      return [...missing, query].join('\n');
+    }
+
+    const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;'
+    }[c]));
+
+    $('run').onclick = async () => {
+      $('err').textContent = '';
+      $('info').textContent = '';
+      $('out').hidden = true;
+      $('out').innerHTML = '';
+
+      if (!isSelect(q.value)) {
+        $('err').textContent = 'Only SELECT queries are allowed.';
+        return;
+      }
+
+      try {
+        const s = await store();
+        const t0 = performance.now();
+
+        const res = s.query(addPrefixes(q.value));
+
+        res.forEach((row, i) => {console.log(`Row ${i}:`, [...row.entries()]);});
+        if (!Array.isArray(res)) {
+          throw new Error('Only SELECT queries are allowed.');
+        }
+
+        if (res.length === 0) {
+          $('out').innerHTML = '<p>No results found.</p>';
+        } else {
+          const vars = [...res[0].keys()];
+
+          $('out').innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              ${vars.map(v => `<th>${esc(v)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${res.map(r => `
+              <tr>
+                ${vars.map(v => `
+                  <td>${esc(cell(r.get(v)))}</td>
+                `).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+        }
+
+        $('out').hidden = false;
+
+        $('info').textContent =
+          `${res.length} rows · ${Math.round(performance.now() - t0)} ms`;
+
+      } catch (e) {
+        $('err').textContent = e.message;
+      }
+    };
+
+    setupUser(() => { });
+  </script>
+</body>
+
+</html>

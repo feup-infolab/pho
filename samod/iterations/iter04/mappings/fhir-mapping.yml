@@ -27,7 +27,7 @@ mappings:
             - [~jsonpath, "$.entry[?(@.resource.resourceType==\"MedicationRequest\")].resource"]
         s: pho_data:prescription_$(id)
         po:
-            - [a, fhir:MedicationPrescription]
+            - [a, pho:MedicationPrescription]
             - [pho:id, $(id), xsd:string]
             - [fhir:encounter, pho_data:encounter_$(encounter.reference)~iri]
             - [fhir:dosageInstruction, pho_data:dosage_$(id)~iri]

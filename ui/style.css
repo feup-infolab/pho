@@ -50,3 +50,90 @@ th{position:sticky;top:0;background:var(--card)}
 #side{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:12px;overflow:auto;font-size:13px;word-break:break-word}
 #side h3{margin:0 0 6px;font-size:14px}#side dt{color:var(--muted);margin-top:8px}#side dd{margin:0}
 @media(max-width:700px){.graph-layout{grid-template-columns:1fr;grid-template-rows:60vh auto;height:auto}}
+#side { font-size: 14px; line-height: 1.4; }
+#side h3 {
+  margin: 18px 0 8px; padding-bottom: 4px;
+  font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+  color: #555; border-bottom: 1px solid #ddd;
+}
+#side h3:first-child { margin-top: 0; }
+#q {
+  box-sizing: border-box; width: 100%; padding: 8px 10px;
+  border: 1px solid #ccc; border-radius: 6px; font-size: 14px;
+}
+#q:focus { outline: none; border-color: #4477AA; box-shadow: 0 0 0 2px rgba(68,119,170,.2); }
+#types { max-height: 240px; overflow-y: auto; padding-right: 4px; }
+#types label {
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 4px; border-radius: 4px; cursor: pointer;
+}
+#types label:hover { background: #f2f4f7; }
+#types input { margin: 0; }
+#details {
+  overflow-wrap: anywhere;
+}
+
+#details .detail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#details h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#details .detail-type {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #edf2f7;
+  color: #44546a;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+#details .detail-uri {
+  margin: 0 0 12px;
+  font-size: 11px;
+  color: #777;
+  overflow-wrap: anywhere;
+}
+
+#details .detail-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+#details .detail-property {
+  padding: 8px 0;
+  border-top: 1px solid #e5e5e5;
+}
+
+#details dt {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+}
+
+#details dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #222;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#details .status {
+  font-size: 12px;
+  color: #777;
+}

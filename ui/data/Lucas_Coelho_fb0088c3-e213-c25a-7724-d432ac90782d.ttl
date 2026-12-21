@@ -1,0 +1,567 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pho: <https://w3id.org/pho/> .
+@prefix pho_data: <https://w3id.org/pho/data/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rxnorm: <http://www.nlm.nih.gov/research/umls/rxnorm/> .
+@prefix snomed: <http://snomed.info/sct/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix w5: <http://hl7.org/fhir/w5#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/pho/data/> a owl:Ontology ;
+    owl:imports <https://w3id.org/pho/> .
+
+pho:self a fhir:Patient .
+
+pho_data:condition_fb0088c3-e213-c25a-d37d-4ccb1eeab6a3 a fhir:Condition ;
+    fhir:clinicalStatus pho_data:resolved ;
+    fhir:code snomed:109570002 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:onset pho_data:instant_2025-07-06T08%3A29%3A12%2B01%3A00 ;
+    fhir:subject pho:self ;
+    prov:generatedAtTime "2025-07-06T08:29:12+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-d37d-4ccb1eeab6a3" .
+
+pho_data:diagnosticReport_fb0088c3-e213-c25a-a9b4-aa6b14dfdfd0 a fhir:DiagnosticReport ;
+    fhir:code loinc:89206-7 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:result pho_data:observation_fb0088c3-e213-c25a-e368-4799e829a763 ;
+    fhir:subject pho:self ;
+    prov:generatedAtTime "2025-06-22T06:48:59.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-a9b4-aa6b14dfdfd0" .
+
+pho_data:medAdmin_56e02eb2-3e57-0c76-4888-281b174f1675 a fhir:MedicationAdministration ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:medication rxnorm:1535362 ;
+    fhir:occurence pho_data:instant_2025-07-06T09%3A09%3A10%2B01%3A00 ;
+    fhir:subject pho:self ;
+    pho:id "56e02eb2-3e57-0c76-4888-281b174f1675" .
+
+pho_data:observation_fb0088c3-e213-c25a-0110-4dd4439d5342 a fhir:Observation ;
+    fhir:category pho_data:social-history ;
+    fhir:code loinc:72166-2 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-0110-4dd4439d5342 ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-0110-4dd4439d5342" .
+
+pho_data:observation_fb0088c3-e213-c25a-0f18-f16a19c95618 a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:59576-9 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-0f18-f16a19c95618 ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-0f18-f16a19c95618" .
+
+pho_data:observation_fb0088c3-e213-c25a-4904-213202043638 a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:8302-2 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-4904-213202043638 ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-4904-213202043638" .
+
+pho_data:observation_fb0088c3-e213-c25a-49f6-736e11026e90 a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:8867-4 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-49f6-736e11026e90 ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-49f6-736e11026e90" .
+
+pho_data:observation_fb0088c3-e213-c25a-8749-d9b7a71045bd a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:29463-7 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-8749-d9b7a71045bd ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-8749-d9b7a71045bd" .
+
+pho_data:observation_fb0088c3-e213-c25a-9d1e-c752ec497c4a a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:85354-9 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-9d1e-c752ec497c4a ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-9d1e-c752ec497c4a" .
+
+pho_data:observation_fb0088c3-e213-c25a-b29f-a5f29c290f2a a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:39156-5 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-b29f-a5f29c290f2a ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-b29f-a5f29c290f2a" .
+
+pho_data:observation_fb0088c3-e213-c25a-e1db-fad034835a2a a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:72514-3 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-e1db-fad034835a2a ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-e1db-fad034835a2a" .
+
+pho_data:observation_fb0088c3-e213-c25a-e98e-418c811d27f1 a fhir:Observation ;
+    fhir:category pho_data:vital-signs ;
+    fhir:code loinc:9279-1 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-e98e-418c811d27f1 ;
+    prov:generatedAtTime "2025-06-22T06:09:48.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-e98e-418c811d27f1" .
+
+pho_data:prescription_fb0088c3-e213-c25a-8cfe-48f16a770a8f a pho:MedicationPrescription ;
+    fhir:dosageInstruction pho_data:dosage_fb0088c3-e213-c25a-8cfe-48f16a770a8f ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:medication rxnorm:1535362 ;
+    fhir:requester pho_data:practitioner_9999994194 ;
+    fhir:subject pho:self ;
+    prov:generatedAtTime "2025-07-06T09:09:10+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-8cfe-48f16a770a8f" .
+
+pho_data:procedure_fb0088c3-e213-c25a-1545-383532400f30 a fhir:Procedure ;
+    fhir:code snomed:715252007 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-1545-383532400f30 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-1545-383532400f30" .
+
+pho_data:procedure_fb0088c3-e213-c25a-4173-9d569784e5e3 a fhir:Procedure ;
+    fhir:code snomed:868187001 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-4173-9d569784e5e3 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-4173-9d569784e5e3" .
+
+pho_data:procedure_fb0088c3-e213-c25a-5a94-c132ca0d6204 a fhir:Procedure ;
+    fhir:code snomed:430193006 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-5a94-c132ca0d6204 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-5a94-c132ca0d6204" .
+
+pho_data:procedure_fb0088c3-e213-c25a-65cc-f9faca8fde01 a fhir:Procedure ;
+    fhir:code snomed:103697008 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-65cc-f9faca8fde01 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-65cc-f9faca8fde01" .
+
+pho_data:procedure_fb0088c3-e213-c25a-7370-9610bd3cff35 a fhir:Procedure ;
+    fhir:code snomed:274788003 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-7370-9610bd3cff35 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-7370-9610bd3cff35" .
+
+pho_data:procedure_fb0088c3-e213-c25a-73b5-ad91a760ea29 a fhir:Procedure ;
+    fhir:code snomed:1259293006 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-73b5-ad91a760ea29 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-73b5-ad91a760ea29" .
+
+pho_data:procedure_fb0088c3-e213-c25a-8ddc-d7f6b70c7344 a fhir:Procedure ;
+    fhir:code snomed:1260009003 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-8ddc-d7f6b70c7344 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-8ddc-d7f6b70c7344" .
+
+pho_data:procedure_fb0088c3-e213-c25a-9fdc-fc849dd7e6be a fhir:Procedure ;
+    fhir:code snomed:68071007 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-9fdc-fc849dd7e6be ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-9fdc-fc849dd7e6be" .
+
+pho_data:procedure_fb0088c3-e213-c25a-b58a-89e9e22c7289 a fhir:Procedure ;
+    fhir:code snomed:243085009 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-b58a-89e9e22c7289 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-b58a-89e9e22c7289" .
+
+pho_data:procedure_fb0088c3-e213-c25a-c528-d6b2e20179c4 a fhir:Procedure ;
+    fhir:code snomed:1260010008 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-c528-d6b2e20179c4 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-c528-d6b2e20179c4" .
+
+pho_data:procedure_fb0088c3-e213-c25a-d586-e522248c1065 a fhir:Procedure ;
+    fhir:code snomed:225362009 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-d586-e522248c1065 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-d586-e522248c1065" .
+
+pho_data:procedure_fb0088c3-e213-c25a-dd37-cc85999db886 a fhir:Procedure ;
+    fhir:code snomed:386516004 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-dd37-cc85999db886 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-dd37-cc85999db886" .
+
+pho_data:procedure_fb0088c3-e213-c25a-ebe9-aa2fd9300a5e a fhir:Procedure ;
+    fhir:code snomed:428211000124100 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-ebe9-aa2fd9300a5e ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-ebe9-aa2fd9300a5e" .
+
+pho_data:procedure_fb0088c3-e213-c25a-ee6e-1ca5568c5545 a fhir:Procedure ;
+    fhir:code snomed:171207006 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-ee6e-1ca5568c5545 ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-ee6e-1ca5568c5545" .
+
+pho_data:procedure_fb0088c3-e213-c25a-f009-0c2b1df97bab a fhir:Procedure ;
+    fhir:code snomed:34043003 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:occurence pho_data:interval_fb0088c3-e213-c25a-f009-0c2b1df97bab ;
+    fhir:subject pho:self ;
+    pho:id "fb0088c3-e213-c25a-f009-0c2b1df97bab" .
+
+loinc:29463-7 a pho:ObservationCode ;
+    rdfs:label "Body Weight" .
+
+loinc:39156-5 a pho:ObservationCode ;
+    rdfs:label "Body mass index (BMI) [Ratio]" .
+
+loinc:59576-9 a pho:ObservationCode ;
+    rdfs:label "Body mass index (BMI) [Percentile] Per age and sex" .
+
+loinc:72166-2 a pho:ObservationCode ;
+    rdfs:label "Tobacco smoking status" .
+
+loinc:72514-3 a pho:ObservationCode ;
+    rdfs:label "Pain severity - 0-10 verbal numeric rating [Score] - Reported" .
+
+loinc:8302-2 a pho:ObservationCode ;
+    rdfs:label "Body Height" .
+
+loinc:85354-9 a pho:ObservationCode ;
+    rdfs:label "Blood pressure panel with all children optional" .
+
+loinc:8867-4 a pho:ObservationCode ;
+    rdfs:label "Heart rate" .
+
+loinc:89204-2 a pho:ObservationCode ;
+    rdfs:label "Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]" .
+
+loinc:89206-7 a pho:DiagnosticReportCode ;
+    rdfs:label "Patient Health Questionnaire-9: Modified for Teens [Reported.PHQ.Teen]" .
+
+loinc:9279-1 a pho:ObservationCode ;
+    rdfs:label "Respiratory rate" .
+
+snomed:103697008 a pho:ProcedureCode ;
+    rdfs:label "Patient referral for dental care (procedure)" .
+
+snomed:109570002 a pho:ConditionCode ;
+    rdfs:label "Primary dental caries (disorder)" .
+
+snomed:1259293006 a pho:ProcedureCode ;
+    rdfs:label "Application of composite dental filling material to dentin of tooth following fracture of tooth (procedure)" .
+
+snomed:1260009003 a pho:ProcedureCode ;
+    rdfs:label "Removal of supragingival plaque and calculus from all teeth using dental instrument (procedure)" .
+
+snomed:1260010008 a pho:ProcedureCode ;
+    rdfs:label "Removal of subgingival plaque and calculus from all teeth using dental instrument (procedure)" .
+
+snomed:171207006 a pho:ProcedureCode ;
+    rdfs:label "Depression screening (procedure)" .
+
+snomed:225362009 a pho:ProcedureCode ;
+    rdfs:label "Dental care (regime/therapy)" .
+
+snomed:243085009 a pho:ProcedureCode ;
+    rdfs:label "Oral health education (procedure)" .
+
+snomed:274788003 a pho:ProcedureCode ;
+    rdfs:label "Examination of gingivae (procedure)" .
+
+snomed:34043003 a pho:ProcedureCode ;
+    rdfs:label "Dental consultation and report (procedure)" .
+
+snomed:386516004 a pho:ProcedureCode ;
+    rdfs:label "Anticipatory guidance (procedure)" .
+
+snomed:428211000124100 a pho:ProcedureCode ;
+    rdfs:label "Assessment of substance use (procedure)" .
+
+snomed:430193006 a pho:ProcedureCode ;
+    rdfs:label "Medication reconciliation (procedure)" .
+
+snomed:68071007 a pho:ProcedureCode ;
+    rdfs:label "Dental fluoride treatment (procedure)" .
+
+snomed:715252007 a pho:ProcedureCode ;
+    rdfs:label "Depression screening using Patient Health Questionnaire Nine Item score (procedure)" .
+
+snomed:868187001 a pho:ProcedureCode ;
+    rdfs:label "Assessment using Car, Relax, Alone, Forget, Friends, Trouble Screening Test (procedure)" .
+
+pho_data:association_fb0088c3-e213-c25a-8269-f48a262293a8 a prov:Association ;
+    prov:agent pho_data:practitioner_9999994194 ;
+    prov:hadRole pho_data:PPRF .
+
+pho_data:association_fb0088c3-e213-c25a-b590-0442ac9bc680 a prov:Association ;
+    prov:agent pho_data:practitioner_9999986893 ;
+    prov:hadRole pho_data:PPRF .
+
+pho_data:dosage_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:Dosage ;
+    fhir:doseAndRate pho_data:quant_fb0088c3-e213-c25a-8cfe-48f16a770a8f .
+
+pho_data:encounter_end_fb0088c3-e213-c25a-8269-f48a262293a8 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-07-06T09:58:45+01:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_end_fb0088c3-e213-c25a-b590-0442ac9bc680 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-06-22T06:24:48+01:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_period_fb0088c3-e213-c25a-8269-f48a262293a8 a time:ProperInterval ;
+    time:hasBeginning pho_data:encounter_start_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    time:hasEnd pho_data:encounter_end_fb0088c3-e213-c25a-8269-f48a262293a8 .
+
+pho_data:encounter_period_fb0088c3-e213-c25a-b590-0442ac9bc680 a time:ProperInterval ;
+    time:hasBeginning pho_data:encounter_start_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    time:hasEnd pho_data:encounter_end_fb0088c3-e213-c25a-b590-0442ac9bc680 .
+
+pho_data:encounter_start_fb0088c3-e213-c25a-8269-f48a262293a8 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-07-06T06:09:48+01:00"^^xsd:dateTimeStamp .
+
+pho_data:encounter_start_fb0088c3-e213-c25a-b590-0442ac9bc680 a time:Instant ;
+    time:inXSDDateTimeStamp "2025-06-22T06:09:48+01:00"^^xsd:dateTimeStamp .
+
+pho_data:instant_2025-06-22T06%3A24%3A48%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-06-22T07%3A51%3A58%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-07-06T06%3A09%3A48%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:instant_2025-07-06T09%3A58%3A45%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:interval_fb0088c3-e213-c25a-1545-383532400f30 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-06-22T06%3A24%3A29%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-06-22T06%3A48%3A59%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-4173-9d569784e5e3 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-06-22T07%3A03%3A36%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-06-22T07%3A33%3A29%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-5a94-c132ca0d6204 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-06-22T06%3A09%3A48%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-06-22T06%3A24%3A48%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-65cc-f9faca8fde01 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-06-22T07%3A43%3A19%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-06-22T07%3A51%3A58%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-7370-9610bd3cff35 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T07%3A52%3A03%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T08%3A29%3A12%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-73b5-ad91a760ea29 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T08%3A29%3A12%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T09%3A09%3A10%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-8ddc-d7f6b70c7344 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T07%3A03%3A19%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T07%3A19%3A49%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-9fdc-fc849dd7e6be a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T09%3A09%3A10%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T09%3A42%3A30%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-b58a-89e9e22c7289 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T09%3A42%3A30%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T09%3A58%3A45%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-c528-d6b2e20179c4 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T07%3A19%3A49%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T07%3A52%3A03%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-d586-e522248c1065 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T06%3A36%3A10%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T07%3A03%3A19%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-dd37-cc85999db886 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-06-22T07%3A33%3A29%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-06-22T07%3A43%3A19%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-ebe9-aa2fd9300a5e a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-06-22T06%3A48%3A59%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-06-22T07%3A03%3A36%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-ee6e-1ca5568c5545 a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-06-22T06%3A09%3A48%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-06-22T06%3A24%3A29%2B01%3A00 .
+
+pho_data:interval_fb0088c3-e213-c25a-f009-0c2b1df97bab a fhir:ProperInterval ;
+    time:hasBeginning pho_data:instant_2025-07-06T06%3A09%3A48%2B01%3A00 ;
+    time:hasEnd pho_data:instant_2025-07-06T06%3A36%3A10%2B01%3A00 .
+
+pho_data:observation_fb0088c3-e213-c25a-e368-4799e829a763 a fhir:Observation ;
+    fhir:category pho_data:survey ;
+    fhir:code loinc:89204-2 ;
+    fhir:encounter pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:subject pho:self ;
+    fhir:value pho_data:quantity_fb0088c3-e213-c25a-e368-4799e829a763 ;
+    prov:generatedAtTime "2025-06-22T06:48:59.614000+01:00"^^xsd:dateTime ;
+    pho:id "fb0088c3-e213-c25a-e368-4799e829a763" .
+
+pho_data:organization_23b0bb17-5315-3f3b-a12e-f059d9152190 a fhir:Organization ;
+    pho:name "Hospital de Vila do Conde" .
+
+pho_data:organization_82de63a4-e1c1-3737-9278-741f31d43b22 a fhir:Organization ;
+    pho:name "Hospital de Vila do Conde" .
+
+pho_data:practitioner_9999986893 a fhir:Practitioner ;
+    pho:humanName "Dr. André Monteiro" ;
+    pho:id "9999986893" .
+
+pho_data:quant_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:SimpleQuantity ;
+    fhir:timing pho_data:timing_fb0088c3-e213-c25a-8cfe-48f16a770a8f .
+
+pho_data:quantity_fb0088c3-e213-c25a-0110-4dd4439d5342 a fhir:Quantity .
+
+pho_data:quantity_fb0088c3-e213-c25a-0f18-f16a19c95618 a fhir:Quantity ;
+    pho:unit "%" ;
+    pho:value 18.727 .
+
+pho_data:quantity_fb0088c3-e213-c25a-4904-213202043638 a fhir:Quantity ;
+    pho:unit "cm" ;
+    pho:value 165.0 .
+
+pho_data:quantity_fb0088c3-e213-c25a-49f6-736e11026e90 a fhir:Quantity ;
+    pho:unit "/min" ;
+    pho:value 73.0 .
+
+pho_data:quantity_fb0088c3-e213-c25a-8749-d9b7a71045bd a fhir:Quantity ;
+    pho:unit "kg" ;
+    pho:value 52.2 .
+
+pho_data:quantity_fb0088c3-e213-c25a-9d1e-c752ec497c4a a fhir:Quantity .
+
+pho_data:quantity_fb0088c3-e213-c25a-b29f-a5f29c290f2a a fhir:Quantity ;
+    pho:unit "kg/m2" ;
+    pho:value 19.15 .
+
+pho_data:quantity_fb0088c3-e213-c25a-e1db-fad034835a2a a fhir:Quantity ;
+    pho:unit "{score}" ;
+    pho:value 3.0 .
+
+pho_data:quantity_fb0088c3-e213-c25a-e368-4799e829a763 a fhir:Quantity ;
+    pho:unit "{score}" ;
+    pho:value 1.0 .
+
+pho_data:quantity_fb0088c3-e213-c25a-e98e-418c811d27f1 a fhir:Quantity ;
+    pho:unit "/min" ;
+    pho:value 16.0 .
+
+pho_data:resolved a pho:ClinicalStatus .
+
+pho_data:social-history a pho:ObservationCategory ;
+    rdfs:label "Social history" .
+
+pho_data:survey a pho:ObservationCategory ;
+    rdfs:label "Survey" .
+
+pho_data:timingRepeat_fb0088c3-e213-c25a-8cfe-48f16a770a8f a pho:TimingRepeat .
+
+pho_data:timing_fb0088c3-e213-c25a-8cfe-48f16a770a8f a fhir:Timing ;
+    fhir:repeat pho_data:timingRepeat_fb0088c3-e213-c25a-8cfe-48f16a770a8f .
+
+rxnorm:1535362 a pho:MedicationCode ;
+    rdfs:label "sodium fluoride 0.0272 MG/MG Oral Gel" .
+
+pho_data:AMB a pho:Class .
+
+pho_data:PPRF a prov:Role ;
+    rdfs:label "primary performer" .
+
+pho_data:instant_2025-06-22T06%3A09%3A48%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-06-22T06%3A24%3A29%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-06-22T06%3A48%3A59%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-06-22T07%3A03%3A36%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-06-22T07%3A33%3A29%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-06-22T07%3A43%3A19%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-06-22"^^xsd:date .
+
+pho_data:instant_2025-07-06T06%3A36%3A10%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:instant_2025-07-06T07%3A03%3A19%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:instant_2025-07-06T07%3A19%3A49%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:instant_2025-07-06T07%3A52%3A03%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:instant_2025-07-06T09%3A42%3A30%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:practitioner_9999994194 a fhir:Practitioner ;
+    pho:humanName "Dra. Fabiana Ferreira";
+    pho:id "9999994194" .
+
+pho_data:instant_2025-07-06T08%3A29%3A12%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:instant_2025-07-06T09%3A09%3A10%2B01%3A00 a time:Instant ;
+    time:inXSDDate "2025-07-06"^^xsd:date .
+
+pho_data:vital-signs a pho:ObservationCategory ;
+    rdfs:label "Vital signs" .
+
+pho_data:encounter_fb0088c3-e213-c25a-8269-f48a262293a8 a fhir:Encounter ;
+    fhir:actualPeriod pho_data:encounter_period_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    fhir:serviceProvider pho_data:organization_23b0bb17-5315-3f3b-a12e-f059d9152190 ;
+    fhir:subject pho:self ;
+    w5:class pho_data:AMB ;
+    prov:qualifiedAssociation pho_data:association_fb0088c3-e213-c25a-8269-f48a262293a8 ;
+    pho:id "fb0088c3-e213-c25a-8269-f48a262293a8" .
+
+pho_data:encounter_fb0088c3-e213-c25a-b590-0442ac9bc680 a fhir:Encounter ;
+    fhir:actualPeriod pho_data:encounter_period_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    fhir:serviceProvider pho_data:organization_82de63a4-e1c1-3737-9278-741f31d43b22 ;
+    fhir:subject pho:self ;
+    w5:class pho_data:AMB ;
+    prov:qualifiedAssociation pho_data:association_fb0088c3-e213-c25a-b590-0442ac9bc680 ;
+    pho:id "fb0088c3-e213-c25a-b590-0442ac9bc680" .
+
+pho:self fhir:gender pho_data:male ;
+    pho:birthDate "2008-05-04"^^xsd:date ;
+    pho:humanName "Lucas Evandro Coelho" ;
+    pho:id "fb0088c3-e213-c25a-7724-d432ac90782d" .
+

@@ -8,7 +8,7 @@
 pho_data: a owl:Ontology ;
     owl:imports pho: .
 
-pho_data:prescription_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a fhir:MedicationPrescription ;
+pho_data:prescription_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a pho:MedicationPrescription ;
     pho:id "dcaaca7d-ebef-039b-82e7-f8a381cd1e18" ;
     fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 ;
     fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-4e58-5cc7f3d96ee5 ;
@@ -16,7 +16,7 @@ pho_data:prescription_dcaaca7d-ebef-039b-82e7-f8a381cd1e18 a fhir:MedicationPres
     fhir:requester pho_data:practitioner_9999993998 ;
     fhir:subject pho:self .
 
-pho_data:prescription_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a fhir:MedicationPrescription ;
+pho_data:prescription_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a pho:MedicationPrescription ;
     pho:id "dcaaca7d-ebef-039b-839f-5a7a35edaa76" ;
     fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-839f-5a7a35edaa76 ;
     fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
@@ -24,7 +24,7 @@ pho_data:prescription_dcaaca7d-ebef-039b-839f-5a7a35edaa76 a fhir:MedicationPres
     fhir:requester pho_data:practitioner_9999986695 ;
     fhir:subject pho:self .
 
-pho_data:prescription_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a fhir:MedicationPrescription ;
+pho_data:prescription_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a pho:MedicationPrescription ;
     pho:id "dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4" ;
     fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 ;
     fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;
@@ -32,7 +32,7 @@ pho_data:prescription_dcaaca7d-ebef-039b-dbb8-ccfcf5cbe0d4 a fhir:MedicationPres
     fhir:requester pho_data:practitioner_9999986695 ;
     fhir:subject pho:self .
 
-pho_data:prescription_dcaaca7d-ebef-039b-eed6-1ad6a022c893 a fhir:MedicationPrescription ;
+pho_data:prescription_dcaaca7d-ebef-039b-eed6-1ad6a022c893 a pho:MedicationPrescription ;
     pho:id "dcaaca7d-ebef-039b-eed6-1ad6a022c893" ;
     fhir:dosageInstruction pho_data:dosage_dcaaca7d-ebef-039b-eed6-1ad6a022c893 ;
     fhir:encounter pho_data:encounter_dcaaca7d-ebef-039b-9330-cf3bb3b92d85 ;

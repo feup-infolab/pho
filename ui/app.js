@@ -6,7 +6,12 @@ export const PREFIXES = {
   'http://www.w3.org/2000/01/rdf-schema#': 'rdfs:',
   'http://www.w3.org/2001/XMLSchema#': 'xsd:',
   'http://www.w3.org/2002/07/owl#': 'owl:',
-  'http://example.org/phkg#': 'ex:',   // add your own namespaces here
+  'https://w3id.org/pho/': 'pho:',
+  'https://w3id.org/pho/data/': 'pho_data:',
+  'http://hl7.org/fhir/': 'fhir:',
+  'http://www.w3.org/2006/time#': 'time:',
+  'http://hl7.org/fhir/w5#': 'w5:',
+  'http://www.w3.org/ns/prov#': 'prov:'
 };
 export const short = (iri) => {
   for (const [ns, p] of Object.entries(PREFIXES)) if (iri.startsWith(ns)) return p + iri.slice(ns.length);
@@ -29,16 +34,12 @@ export async function setupUser(onLoaded) {
   const status = document.getElementById('status');
   let manifest = { users: [] };
   try { manifest = await (await fetch('data/manifest.json')).json(); } catch (e) { status.textContent = 'Could not read data/manifest.json'; }
-  sel.innerHTML = manifest.users.map(u => `<option value="${u.file}">${u.label}</option>`).join('')
-    + '<option value="__local">Load local .ttl…</option>';
+  sel.innerHTML = manifest.users.map(u => `<option value="${u.file}">${u.label}</option>`).join('');
   const load = async () => {
     try {
       status.textContent = 'Loading…';
       let text;
-      if (sel.value === '__local') {
-        const f = document.getElementById('file'); f.click();
-        text = await new Promise(r => f.onchange = () => r(f.files[0].text()));
-      } else text = await (await fetch(sel.value)).text();
+      text = await (await fetch(sel.value)).text();
       const s = await loadTtl(text);
       status.textContent = `${s.size} triples loaded`;
       onLoaded(s);

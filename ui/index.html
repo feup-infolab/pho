@@ -1,54 +1,206 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Personal Health Knowledge Graph Explorer</title><link rel="stylesheet" href="style.css">
-<script src="lib/vis-network.min.js"></script></head><body>
-<script>if(location.protocol==="file:")document.addEventListener("DOMContentLoaded",()=>{document.body.insertAdjacentHTML("afterbegin",'<p style="padding:16px;color:#c0392b"><b>This page must be served over HTTP.</b> Browsers block ES modules and data files on file://. Run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>, or publish to GitHub Pages.</p>')})</script>
+<!doctype html>
+<html lang="en">
 
-<div id="top"></div>
-<main>
-  <p class="status" id="status"></p>
-  <div class="graph-layout"><div id="graph"></div><aside id="side"><h3>Details</h3><p class="status">Click a node to inspect it.</p></aside></div>
-</main>
-<script type="module">
-import { header, setupUser, short } from './app.js';
-document.getElementById('top').innerHTML = header('graph');
-const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
-const LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';
-const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let network;
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Personal Health Knowledge Graph Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/vis-network.min.js"></script>
+</head>
 
-function draw(store) {
-  const nodes = new Map(), edges = [], props = new Map(), types = new Map(), labels = new Map();
-  for (const q of store.match(null, null, null, null)) {
-    const s = q.subject.value, p = q.predicate.value, o = q.object;
-    if (p === LABEL && o.termType === 'Literal') labels.set(s, o.value);
-    if (p === RDF_TYPE) types.set(s, short(o.value));
-    if (o.termType === 'Literal') {
-      if (!props.has(s)) props.set(s, []); props.get(s).push([short(p), o.value]);
-      if (!nodes.has(s)) nodes.set(s, 1);
-    } else if (p !== RDF_TYPE) {
-      nodes.set(s, 1); nodes.set(o.value, 1);
-      edges.push({ from: s, to: o.value, label: short(p), arrows: 'to' });
-    } else nodes.set(s, 1);
-  }
-  const palette = ['#4477AA','#EE6677','#228833','#CCBB44','#66CCEE','#AA3377'];
-  const typeColor = {}; let ci = 0;
-  const vn = [...nodes.keys()].map(id => {
-    const t = types.get(id) || 'untyped'; typeColor[t] ??= palette[ci++ % palette.length];
-    return { id, label: labels.get(id) || short(id).replace(/^ex:/, ''), color: typeColor[t], font: { color: '#fff' }, shape: 'box' };
-  });
-  network?.destroy();
-  network = new vis.Network(document.getElementById('graph'),
-    { nodes: new vis.DataSet(vn), edges: new vis.DataSet(edges) },
-    { physics: { stabilization: true, barnesHut: { springLength: 140 } }, edges: { font: { size: 10, align: 'middle' }, smooth: true } });
-  const side = document.getElementById('side');
-  const legend = Object.entries(typeColor).map(([t,c]) => `<span style="color:${c}">■</span> ${esc(t)}`).join('<br>');
-  side.innerHTML = `<h3>Details</h3><p class="status">Click a node to inspect it.</p><h3>Legend</h3>${legend}`;
-  network.on('click', ev => {
-    if (!ev.nodes.length) return;
-    const id = ev.nodes[0], rows = props.get(id) || [];
-    side.innerHTML = `<h3>${esc(labels.get(id) || short(id))}</h3><p class="status">${esc(id)}<br>${esc(types.get(id) || '')}</p><dl>${
-      rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><h3>Legend</h3>${legend}`;
-  });
-}
-setupUser(draw);
-</script></body></html>
+<body>
+  <script>if (location.protocol === "file:") document.addEventListener("DOMContentLoaded", () => { document.body.insertAdjacentHTML("afterbegin", '<p style="padding:16px;color:#c0392b"><b>This page must be served over HTTP.</b> Browsers block ES modules and data files on file://. Run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>, or publish to GitHub Pages.</p>') })</script>
+
+  <div id="top"></div>
+  <main>
+    <p class="status" id="status"></p>
+    <div class="graph-layout">
+      <div id="graph"></div>
+      <aside id="side">
+        <h3>Details</h3>
+        <p class="status">Click a node to inspect it.</p>
+      </aside>
+    </div>
+  </main>
+  <script type="module">
+    import { header, setupUser, short } from './app.js';
+    document.getElementById('top').innerHTML = header('graph');
+    const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+    const LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';
+    const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    // Types hidden by default (adjust to your actual type names)
+    const BULK = /Instant|Class|Specialty|Quantity|Age|Timing|Interval|Code|Category|Status|Type|Gender|UnitsOfTime|Relationship|Modality|Outcome|Criticality|untyped/i;
+    const FADED = { background: '#e5e5e5', border: '#e5e5e5' };
+    let network;
+
+    function draw(store) {
+      const nodeIds = new Set(), edges = [], props = new Map(), types = new Map(), labels = new Map();
+      for (const q of store.match(null, null, null, null)) {
+        const s = q.subject.value;
+        const p = q.predicate.value;
+        const o = q.object;
+
+        // Ignore ontology metadata
+        if (p === 'http://www.w3.org/2002/07/owl#imports') continue;
+
+        // Store labels separately
+        if (p === LABEL && o.termType === 'Literal') {
+          labels.set(s, o.value);
+          nodeIds.add(s);
+          continue;
+        }
+
+        // Store class information
+        if (p === RDF_TYPE) {
+          types.set(s, short(o.value));
+          nodeIds.add(s);
+          continue;
+        }
+
+        // Store datatype properties
+        if (o.termType === 'Literal') {
+          if (!props.has(s)) props.set(s, []);
+
+          props.get(s).push({
+            property: short(p),
+            value: o.value
+          });
+
+          nodeIds.add(s);
+          continue;
+        }
+
+        // Store object properties as graph edges
+        nodeIds.add(s);
+        nodeIds.add(o.value);
+
+        edges.push({
+          from: s,
+          to: o.value,
+          arrows: 'to',
+          rel: short(p),
+          title: short(p)
+        });
+      }
+
+      const palette = ['#4477AA', '#EE6677', '#228833', '#CCBB44', '#66CCEE', '#AA3377', '#EE8866', '#77AADD', '#999933'];
+      const typeColor = {}, typeCount = {}; let ci = 0;
+      const visible = {};
+      const vn = [...nodeIds].map(id => {
+        const t = types.get(id) || 'untyped';
+        if (!(t in typeColor)) { typeColor[t] = palette[ci++ % palette.length]; typeCount[t] = 0; visible[t] = !BULK.test(t); }
+        typeCount[t]++;
+        const label = labels.get(id) || short(id).replace(/^ex:/, '');
+        return {
+          id, label, title: `${label} (${t})`, type: t, hidden: !visible[t],
+          color: { background: typeColor[t], border: typeColor[t] }, font: { color: '#fff', size: 12 }, shape: 'box'
+        };
+      });
+
+      const nodes = new vis.DataSet(vn);
+      const edgeSet = new vis.DataSet(edges.map((e, i) => ({ id: i, ...e, label: '' })));
+
+      network?.destroy();
+      network = new vis.Network(document.getElementById('graph'), { nodes, edges: edgeSet }, {
+        physics: { stabilization: { iterations: 300 }, barnesHut: { springLength: 160, gravitationalConstant: -8000, avoidOverlap: 0.3 } },
+        nodes: { scaling: { label: { enabled: true, drawThreshold: 7, maxVisible: 20 } } },
+        edges: { font: { size: 10, align: 'middle' }, smooth: false, color: { opacity: 0.4 } },
+        interaction: { hover: true, tooltipDelay: 150 }
+      });
+      network.once('stabilizationIterationsDone', () => network.setOptions({ physics: false }));
+
+      const side = document.getElementById('side');
+      side.innerHTML = `
+    <h3>Search</h3><input id="q" placeholder="Find a node…" style="width:100%">
+    <h3>Classes</h3><div id="types"></div>
+    <h3>Details</h3><div id="details"><p class="status">Click a node to inspect it.</p></div>`;
+      const details = document.getElementById('details');
+
+      document.getElementById('types').innerHTML = Object.keys(typeColor).sort().map(t =>
+        `<label style="display:block"><input type="checkbox" data-t="${esc(t)}" ${visible[t] ? 'checked' : ''}>
+     <span style="color:${typeColor[t]}">■</span> ${esc(t)} (${typeCount[t]})</label>`).join('');
+      document.getElementById('types').addEventListener('change', e => {
+        const t = e.target.dataset.t; visible[t] = e.target.checked;
+        nodes.update(nodes.get({ filter: n => n.type === t }).map(n => ({ id: n.id, hidden: !visible[t] })));
+      });
+
+      document.getElementById('q').addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        const term = e.target.value.toLowerCase();
+        const hit = nodes.get({ filter: n => n.label.toLowerCase().includes(term) })[0];
+        if (!hit) return;
+        if (hit.hidden) {
+          visible[hit.type] = true; nodes.update({ id: hit.id, hidden: false });
+          const cb = document.querySelector(`[data-t="${hit.type}"]`); if (cb) cb.checked = true;
+        }
+        network.selectNodes([hit.id]); network.focus(hit.id, { scale: 1.2, animation: true }); select(hit.id);
+      });
+
+      function reset() {
+        nodes.update(nodes.get().map(n => ({ id: n.id, color: { background: typeColor[n.type], border: typeColor[n.type] }, font: { color: '#fff' } })));
+        edgeSet.update(edgeSet.getIds().map(id => ({ id, label: '' })));
+      }
+      function select(id) {
+        const near = new Set(network.getConnectedNodes(id));
+        near.add(id);
+
+        nodes.update(nodes.get().map(n => near.has(n.id)
+          ? {
+            id: n.id,
+            color: {
+              background: typeColor[n.type],
+              border: typeColor[n.type]
+            },
+            font: { color: '#fff' }
+          }
+          : {
+            id: n.id,
+            color: FADED,
+            font: { color: '#bbb' }
+          }
+        ));
+
+        const mine = new Set(network.getConnectedEdges(id));
+
+        edgeSet.update(edgeSet.getIds().map(eid => ({
+          id: eid,
+          label: mine.has(eid) ? edgeSet.get(eid).rel : ''
+        })));
+
+        const label = labels.get(id) || short(id);
+        const type = types.get(id) || 'Untyped';
+        const rows = props.get(id) || [];
+
+        details.innerHTML = `
+    <div class="detail-header">
+      <h4>${esc(label)}</h4>
+      <span class="detail-type">${esc(type)}</span>
+    </div>
+
+    <p class="detail-uri">${esc(id)}</p>
+
+    ${rows.length ? `
+      <dl class="detail-properties">
+        ${rows.map(({ property, value }) => `
+          <div class="detail-property">
+            <dt>${esc(property)}</dt>
+            <dd>${esc(value)}</dd>
+          </div>
+        `).join('')}
+      </dl>
+    ` : `
+      <p class="status">No datatype properties.</p>
+    `}
+  `;
+      }
+      network.on('click', ev => {
+        if (!ev.nodes.length) { reset(); details.innerHTML = '<p class="status">Click a node to inspect it.</p>'; return; }
+        select(ev.nodes[0]);
+      });
+    }
+    setupUser(draw);
+  </script>
+</body>
+
+</html>
