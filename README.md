@@ -17,6 +17,8 @@ The Personal Health Ontology (PHO) is a lightweight ontology built on Health Lev
 
 ## Architecture
 
+PHO reuses the [HL7 FHIR R5](https://hl7.org/fhir/R5/downloads.html), W3C [PROV-O](http://www.w3.org/TR/prov-o/), and [OWL-Time](https://www.w3.org/TR/owl-time/) ontologies. The ontology is organized around eight top-level classes: **prov:Agent**, **prov:Activity**,  **prov:Location**, **prov:Influence**, **prov:Role**, **prov:Entity**, **time:TemporalEntity**, and **fhir:DataType**. The figure below shows a simplified high-level architecture of the ontology.
+
 ![PHO architecture](docs/assets/architecture.png)
 
 ## Repository structure
@@ -48,7 +50,7 @@ PHO was developed iteratively following the [Simplified Agile Methodology for On
 If you use PHO, please cite:
 
 ```bibtex
-@misc{doe2026pho,
+@misc{pho2026,
   author    = {Dias, Mariana and Teixeira Lopes, Carla},
   title     = {{Personal Health Ontology (PHO): A FHIR-Based Semantic Model for Personal Health Information Management}},
   year      = {2026},

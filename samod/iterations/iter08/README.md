@@ -18,13 +18,13 @@ Individuals with health needs need to know which allergies and intolerances they
 
 | Identifier | Competency question |
 | --- | --- |
-| [CQ08-01](cqs/cq08-01) | What are the identifiers of my allergies? |
-| [CQ08-02](cqs/cq08-02) | What is the clinical status of each of my allergies? |
-| [CQ08-03](cqs/cq08-03) | What allergies (code) do I have? |
-| [CQ08-04](cqs/cq08-04) | What is the type of each of my allergies? |
-| [CQ08-05](cqs/cq08-05) | What is the category of each of my allergies? |
-| [CQ08-06](cqs/cq08-06) | What is the criticality of each of my allergies? |
-| [CQ08-07](cqs/cq08-07) | When were each of my allergies recorded? |
+| [CQ08-01](cqs/cq08-01.md) | What are the identifiers of my allergies? |
+| [CQ08-02](cqs/cq08-02.md) | What is the clinical status of each of my allergies? |
+| [CQ08-03](cqs/cq08-03.md) | What allergies (code) do I have? |
+| [CQ08-04](cqs/cq08-04.md) | What is the type of each of my allergies? |
+| [CQ08-05](cqs/cq08-05.md) | What is the category of each of my allergies? |
+| [CQ08-06](cqs/cq08-06.md) | What is the criticality of each of my allergies? |
+| [CQ08-07](cqs/cq08-07.md) | When were each of my allergies recorded? |
 
 ## Conceptual model
 

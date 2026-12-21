@@ -20,24 +20,24 @@ Having this information available allows individuals to review their care histor
 
 | Identifier | Competency question |
 | --- | --- |
-| [CQ02-01](cqs/cq02-01) | What are the identifiers of my recorded appointments?|
-| [CQ02-02](cqs/cq02-02) | When do each of my appointments start and end?|
-| [CQ02-03](cqs/cq02-03) | Where do each of my appointments take place?|
-| [CQ02-04](cqs/cq02-04) | Who is the practitioner for each of my appointments?|
-| [CQ02-05](cqs/cq02-05) | What is the specialty of each of my appointments?|
-| [CQ02-06](cqs/cq02-06) | What is the service type of each of my appointments?|
-| [CQ02-07](cqs/cq02-07) | What is the appointment type of each of my appointments?|
-| [CQ02-08](cqs/cq02-08) | What is the class of each of my scheduled appointments?|
-| [CQ02-09](cqs/cq02-09) | What is the service category of each of my appointments?|
-| [CQ02-10](cqs/cq02-10) | What are the identifiers of my recorded encounters?|
-| [CQ02-11](cqs/cq02-11) | What is the class of each of my encounters?|
-| [CQ02-12](cqs/cq02-12) | What is the specialty of each of my encounters?|
-| [CQ02-13](cqs/cq02-13) | What is the service type of each of my encounters?|
-| [CQ02-14](cqs/cq02-14) | What are the appointments associated with my encounters?|
-| [CQ02-15](cqs/cq02-15) | When did my encounters take place?|
-| [CQ02-16](cqs/cq02-16) | Who are my encounters' service providers?|
-| [CQ02-17](cqs/cq02-17) | Where do my encounters take place?|
-| [CQ02-18](cqs/cq02-18) | Who is the practitioner for each of my encounters?|
+| [CQ02-01](cqs/cq02-01.md) | What are the identifiers of my recorded appointments?|
+| [CQ02-02](cqs/cq02-02.md) | When do each of my appointments start and end?|
+| [CQ02-03](cqs/cq02-03.md) | Where do each of my appointments take place?|
+| [CQ02-04](cqs/cq02-04.md) | Who is the practitioner for each of my appointments?|
+| [CQ02-05](cqs/cq02-05.md) | What is the specialty of each of my appointments?|
+| [CQ02-06](cqs/cq02-06.md) | What is the service type of each of my appointments?|
+| [CQ02-07](cqs/cq02-07.md) | What is the appointment type of each of my appointments?|
+| [CQ02-08](cqs/cq02-08.md) | What is the class of each of my scheduled appointments?|
+| [CQ02-09](cqs/cq02-09.md) | What is the service category of each of my appointments?|
+| [CQ02-10](cqs/cq02-10.md) | What are the identifiers of my recorded encounters?|
+| [CQ02-11](cqs/cq02-11.md) | What is the class of each of my encounters?|
+| [CQ02-12](cqs/cq02-12.md) | What is the specialty of each of my encounters?|
+| [CQ02-13](cqs/cq02-13.md) | What is the service type of each of my encounters?|
+| [CQ02-14](cqs/cq02-14.md) | What are the appointments associated with my encounters?|
+| [CQ02-15](cqs/cq02-15.md) | When did my encounters take place?|
+| [CQ02-16](cqs/cq02-16.md) | Who are my encounters' service providers?|
+| [CQ02-17](cqs/cq02-17.md) | Where do my encounters take place?|
+| [CQ02-18](cqs/cq02-18.md) | Who is the practitioner for each of my encounters?|
 
 ## Conceptual model
 

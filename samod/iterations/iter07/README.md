@@ -19,15 +19,15 @@ Having this information allows individuals to understand their hereditary risks,
 
 | Identifier | Competency question |
 | --- | --- |
-| [CQ07-01](cqs/cq07-01) | What are the identifiers of my family member history records? |
-| [CQ07-02](cqs/cq07-02) | When was each family member history recorded? |
-| [CQ07-03](cqs/cq07-03) | What is my relationship to each family member described in these records?|
-| [CQ07-04](cqs/cq07-04) | What is the sex of each family member described in these records?|
-| [CQ07-05](cqs/cq07-05) | At what age did each deceased family member die?|
-| [CQ07-06](cqs/cq07-06) | Which conditions have my family members had?|
-| [CQ07-07](cqs/cq07-07) | What were the outcomes of my family members' conditions?|
-| [CQ07-08](cqs/cq07-08) | Did any of my family members' condition contribute to their death?|
-| [CQ07-09](cqs/cq07-09) | At what age did each family member develop a condition?|
+| [CQ07-01](cqs/cq07-01.md) | What are the identifiers of my family member history records? |
+| [CQ07-02](cqs/cq07-02.md) | When was each family member history recorded? |
+| [CQ07-03](cqs/cq07-03.md) | What is my relationship to each family member described in these records?|
+| [CQ07-04](cqs/cq07-04.md) | What is the sex of each family member described in these records?|
+| [CQ07-05](cqs/cq07-05.md) | At what age did each deceased family member die?|
+| [CQ07-06](cqs/cq07-06.md) | Which conditions have my family members had?|
+| [CQ07-07](cqs/cq07-07.md) | What were the outcomes of my family members' conditions?|
+| [CQ07-08](cqs/cq07-08.md) | Did any of my family members' condition contribute to their death?|
+| [CQ07-09](cqs/cq07-09.md) | At what age did each family member develop a condition?|
 
 ## Conceptual model
 

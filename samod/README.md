@@ -34,4 +34,4 @@ The scripts and instructions to instantiate ABoxes, validate them against SHACL 
 The contents of this directory are distributed under the following licenses:
 
 * `samod/data/` and `samod/iterations/`: Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-* `samod/scripts/`: Licenses under the [MIT License](samod/scripts/LICENSE).
+* `samod/scripts/`: Licensed under the [MIT License](samod/scripts/LICENSE).

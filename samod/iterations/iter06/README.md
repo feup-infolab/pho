@@ -18,10 +18,10 @@ Having this information available allows individuals to keep a complete record o
 ## Competency questions
 | Identifier | Competency question |
 | --- | --- |
-| [CQ06-01](cqs/cq06-01) | What are the identifiers of my procedures?|
-| [CQ06-02](cqs/cq06-02) | When did each procedure performed start and end?|
-| [CQ06-03](cqs/cq06-03) | Which procedures (code) have been performed on me?|
-| [CQ06-04](cqs/cq06-04) | Which encounters are associated with each of my procedures?|
+| [CQ06-01](cqs/cq06-01.md) | What are the identifiers of my procedures?|
+| [CQ06-02](cqs/cq06-02.md) | When did each procedure performed start and end?|
+| [CQ06-03](cqs/cq06-03.md) | Which procedures (code) have been performed on me?|
+| [CQ06-04](cqs/cq06-04.md) | Which encounters are associated with each of my procedures?|
 
 ## Conceptual model
 

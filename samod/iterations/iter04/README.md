@@ -20,18 +20,18 @@ Having this information available allows individuals to follow their treatment, 
 
 | Identifier | Competency question |
 | --- | --- |
-| [CQ04-01](cqs/cq04-01) | What are the identifiers of my medication prescriptions? |
-| [CQ04-02](cqs/cq04-02) | Who requested each of my medication prescriptions?|
-| [CQ04-03](cqs/cq04-03) | What are the additional dosage instructions for each of my medication prescriptions? |
-| [CQ04-04](cqs/cq04-04) | What is the sequence of each dosage in my medication prescriptions? |
-| [CQ04-05](cqs/cq04-05) | What is the prescribed dose (value and unit) for each medication? |
-| [CQ04-06](cqs/cq04-06) | What is the prescribed dosage timing (frequency, period and period unit) for each medication? |
-| [CQ04-07](cqs/cq04-07) | Which encounters are associated with each of my medication prescriptions? |
-| [CQ04-08](cqs/cq04-08) | What medications (code) have been prescribed to me?|
-| [CQ04-09](cqs/cq04-09) | What are the identifiers of my medication administrations? | 
-| [CQ04-10](cqs/cq04-10) | Which medications (code) have been administered to me?|
-| [CQ04-11](cqs/cq04-11) | When were medications administered to me?|
-| [CQ04-12](cqs/cq04-12) | Which encounters are associated with each of my medication administrations? |
+| [CQ04-01](cqs/cq04-01.md) | What are the identifiers of my medication prescriptions? |
+| [CQ04-02](cqs/cq04-02.md) | Who requested each of my medication prescriptions?|
+| [CQ04-03](cqs/cq04-03.md) | What are the additional dosage instructions for each of my medication prescriptions? |
+| [CQ04-04](cqs/cq04-04.md) | What is the sequence of each dosage in my medication prescriptions? |
+| [CQ04-05](cqs/cq04-05.md) | What is the prescribed dose (value and unit) for each medication? |
+| [CQ04-06](cqs/cq04-06.md) | What is the prescribed dosage timing (frequency, period and period unit) for each medication? |
+| [CQ04-07](cqs/cq04-07.md) | Which encounters are associated with each of my medication prescriptions? |
+| [CQ04-08](cqs/cq04-08.md) | What medications (code) have been prescribed to me?|
+| [CQ04-09](cqs/cq04-09.md) | What are the identifiers of my medication administrations? | 
+| [CQ04-10](cqs/cq04-10.md) | Which medications (code) have been administered to me?|
+| [CQ04-11](cqs/cq04-11.md) | When were medications administered to me?|
+| [CQ04-12](cqs/cq04-12.md) | Which encounters are associated with each of my medication administrations? |
 
 **Note**: Some competency questions may return no results for a given patient because the corresponding ABox does not contain the data required to answer them.
 

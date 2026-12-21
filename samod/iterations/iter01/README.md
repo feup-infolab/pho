@@ -17,9 +17,9 @@ Individuals may wish to check their personal profile to ensure that the identify
 
 | Identifier | Competency question |
 | --- | --- |
-| [CQ01-01](cqs/cq01-01) | What is my recorded name?|
-| [CQ01-02](cqs/cq01-02) | What is my recorded age?|
-| [CQ01-03](cqs/cq01-03) | What is my recorded gender?|
+| [CQ01-01](cqs/cq01-01.md) | What is my recorded name?|
+| [CQ01-02](cqs/cq01-02.md) | What is my recorded age?|
+| [CQ01-03](cqs/cq01-03.md) | What is my recorded gender?|
 
 ## Conceptual model
 

@@ -20,12 +20,12 @@ Having this information available allows individuals to follow how they change o
 
 | Identifier | Competency question |
 | --- | --- |
-| [CQ03-01](cqs/cq03-01) | What are the identifiers of my recorded conditions?|
-| [CQ03-02](cqs/cq03-02) | What is the condition (code) of each of my recorded conditions?|
-| [CQ03-03](cqs/cq03-03) | What is the clinical status of each of my conditions?|
-| [CQ03-04](cqs/cq03-04) | When did each of my conditions start?|
-| [CQ03-05](cqs/cq03-05) | When was each of my conditions recorded?|
-| [CQ03-06](cqs/cq03-06) | Which conditions were recorded in each of my encounters?|
+| [CQ03-01](cqs/cq03-01.md) | What are the identifiers of my recorded conditions?|
+| [CQ03-02](cqs/cq03-02.md) | What is the condition (code) of each of my recorded conditions?|
+| [CQ03-03](cqs/cq03-03.md) | What is the clinical status of each of my conditions?|
+| [CQ03-04](cqs/cq03-04.md) | When did each of my conditions start?|
+| [CQ03-05](cqs/cq03-05.md) | When was each of my conditions recorded?|
+| [CQ03-06](cqs/cq03-06.md) | Which conditions were recorded in each of my encounters?|
 
 ## Conceptual model
 

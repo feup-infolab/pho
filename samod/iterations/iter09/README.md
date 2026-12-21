@@ -20,10 +20,10 @@ Having this information available allows individuals to verify the origin and re
 
 | Identifier | Competency question |
 | --- | --- |
-| [CQ09-01](cqs/cq09-01) | What activities are associated with me? |
-| [CQ09-02](cqs/cq09-02) | What entities are associated with me? |
-| [CQ09-03](cqs/cq09-03) | Which agents are the sources of entities associated with me? |
-| [CQ09-04](cqs/cq09-04) | When were entities associated with me generated? |
+| [CQ09-01](cqs/cq09-01.md) | What activities are associated with me? |
+| [CQ09-02](cqs/cq09-02.md) | What entities are associated with me? |
+| [CQ09-03](cqs/cq09-03.md) | Which agents are the sources of entities associated with me? |
+| [CQ09-04](cqs/cq09-04.md) | When were entities associated with me generated? |
 
 ## Conceptual model
 
