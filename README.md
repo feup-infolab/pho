@@ -15,12 +15,6 @@ The Personal Health Ontology (PHO) is a lightweight ontology built on Health Lev
 | Query interface | <https://w3id.org/pho/query> |
 | Latest version | 1.0.0 |
 
-## Architecture
-
-PHO reuses the [HL7 FHIR R5](https://hl7.org/fhir/R5/downloads.html), W3C [PROV-O](http://www.w3.org/TR/prov-o/), and [OWL-Time](https://www.w3.org/TR/owl-time/) ontologies. The ontology is organized around eight top-level classes: **prov:Agent**, **prov:Activity**,  **prov:Location**, **prov:Influence**, **prov:Role**, **prov:Entity**, **time:TemporalEntity**, and **fhir:DataType**. The figure below shows a simplified high-level architecture of the ontology.
-
-![PHO architecture](docs/assets/architecture.png)
-
 ## Repository structure
 
 ```text
@@ -33,6 +27,12 @@ PHO reuses the [HL7 FHIR R5](https://hl7.org/fhir/R5/downloads.html), W3C [PROV-
 └── ui/                # Web interface to explore and query knowledge graphs
 ```
 
+## Architecture
+
+PHO reuses the [HL7 FHIR R5](https://hl7.org/fhir/R5/downloads.html), W3C [PROV-O](http://www.w3.org/TR/prov-o/), and [OWL-Time](https://www.w3.org/TR/owl-time/) ontologies. The ontology is organized around eight top-level classes: **prov:Agent**, **prov:Activity**,  **prov:Location**, **prov:Influence**, **prov:Role**, **prov:Entity**, **time:TemporalEntity**, and **fhir:DataType**. The figure below shows a simplified high-level architecture of the ontology.
+
+![PHO architecture](docs/assets/architecture.png)
+
 ## Development and evaluation
 
 PHO was developed iteratively following the [Simplified Agile Methodology for Ontology Development (SAMOD)](https://github.com/essepuntato/samod). The [`samod/`](samod/README.md) folder contains the artefacts produced during development and the resources needed to reproduce the evaluation:
@@ -44,6 +44,12 @@ PHO was developed iteratively following the [Simplified Agile Methodology for On
 * Scripts for ABox generation, SHACL validation and competency question evaluation.
 
 **See [`samod/README.md`](samod/README.md) for the requirements and instructions on reproducing the evaluation.**
+
+## Query interface
+
+We provide a [query interface](https://w3id.org/pho/query) for exploring personal health knowledge graphs and querying them with predefined SPARQL queries.
+
+**See [`ui/README.md`](ui/README.md) for further details.**
 
 ## Citation
 
