@@ -1,5 +1,63 @@
 <h2 id="desc" class="list">Ontologia Pessoal de Saúde: Descri&ccedil;&atilde;o <span class="backlink"> de volta a <a href="#toc">&iacute;ndice</a></span></h2>
+<span class="markdown">
+A PHO está organizada em torno de oito classes de alto nível: `prov:Agent`, `prov:Activity`, `prov:Location`, `prov:Influence`, `prov:Role`, `prov:Entity`, `time:TemporalEntity`, and `fhir:DataType`. A Figure 1 apresenta uma arquitetura simplificada de alto nível da ontologia.
+</span>
 
-<span class="markdown">Descri&ccedil;&atilde;o completa da ontologia: um diagrama que explica como as classes est&atilde;o relacionadas, exemplos de utiliza&ccedil;&atilde;o, etc.
+<div style="align: left; text-align: center;">
+<img src="resources/architecture.png" alt="PHO architecture"/>
+<span style="display:block;">Figura 1: Arquitetura alto nível do esquema  PHO.</span>
+</div>
 
+<span class="markdown">
+<p> A PHO representa informações relacionadas com a saúde como entidades, tais como diagnósticos e prescrições, e atividades, tais como consultas e procedimentos. Estes estão ligadas ao proprietário do grafo de conhecimento de saúde pessoal, identificado como `pho:self`, através da propriedade do objeto `pho:aboutPerson`.
+A ontologia também epresenta agentes, tais como profissionais de saúde e o proprietário do grafo de conhecimento, e locais, principalmente para indicar onde se realizam as reservas e as consultas. Os agentes podem ser associados a atividades em funções específicas, enquanto que as entidades podem ser atribuídas aos agentes para registar a proveniência da informação. A informação temporal não relacionada com a proveniência é representada através de instantes e intervalos próprios.
+A PHO usa a classe abstrata `fhir:DataType` para representar informação estruturada, como moradas, intervalos, quantidades, horários, dosagens e conceitos codificáveis. Os conceitos codificáveis promovem interoperabilidade semântica ao organizar termos de vocabulários controlados através de conjuntos de valores.</p>
+
+<p>
+Os dados no formato FHIR, por exemplo, provenientes de portais de doentes, podem ser mapeados para a PHO. Os próprios indivíduos também podem adicionar informações. As entidades e atividades não relacionadas com a saúde podem ser representadas através das classes PROV-O. No que diz respeito às informações relacionadas com a saúde não abrangidas pelo FHIR, os indivíduos podem utilizar `pho:HealthEntity` e `prov:ClinicalActivity`.
+</p>
+<p>O exemplo seguinte mostra uma pessoa a registar uma intolerância à lactose e a importar um registo de 1997 relativo a uma alergia a penicilina a partir de um portal do utente. Ambos podem ser consultados para responder à pergunta "Tenho alguma alergia conhecida?".</p>
+</span>
+<pre>
+<code class="language-turtle">
+@prefix fhir:      &lt;http://hl7.org/fhir/&gt .
+@prefix prov:      &lt;http://www.w3.org/ns/prov#&gt .
+@prefix rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt .
+@prefix xsd:       &lt;http://www.w3.org/2001/XMLSchema#&gt .
+@prefix snomed:    &lt;http://snomed.info/id/&gt .
+@prefix pho:       &lt;http://w3id.org/pho/&gt .
+@prefix pho_data:  &lt;http://w3id.org/pho/data/&gt .
+
+pho_data:allergyb3405d59-35a6-4221-b12d-8b33b625d3e1 a fhir:AllergyIntolerance ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code snomed:47703008 ;
+    fhir:patient pho:self ;
+    prov:wasAttributedTo pho:self ;
+    prov:generatedAtTime "2026-12-01T11:22:07"^^xsd:dateTime .
+
+pho_data:allergy7f2c9a14-6b3e-4d58-9c21-5e8a0f4b7d63 a fhir:AllergyIntolerance ;
+    fhir:clinicalStatus pho_data:active ;
+    fhir:code snomed:91936005 ;
+    fhir:patient pho:self ;
+    prov:wasAttributedTo pho_data:patientPortal ;
+    prov:generatedAtTime "1997-11-15T09:40:00"^^xsd:dateTime 
+
+pho_data:active a pho:ClinicalStatus .
+
+snomed:47703008 a pho:AllergyIntoleranceCode ;
+    rdfs:label "Lactose" .
+
+snomed:91936005 a pho:AllergyIntoleranceCode ;
+    rdfs:label "Alergia à penicilina".
+
+pho_data:patientPortal a fhir:SoftwareAgent ;
+    pho:name "Portal de utente" .
+</code>
+</pre>
+<span class="markdown">
+
+<p>
+Para explorar mais a fundo os grafos de conhecimento PHO instanciados, está disponível uma interface interativa em [https://w3id.org/pho/query](https://w3id.org/pho/query)</a>.
+Esta interface utiliza dados sintéticos de utentes gerados pela [Synthea](https://synthea.mitre.org/) e disponibiliza consultas SPARQL predefinidas para explorar os dados.
+</p>
 </span>
